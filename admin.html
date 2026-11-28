@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Thermische Kraftwerke – Verwaltung</title><style>
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:#1d2430;background:#f6f8fb}
+.top{background:#1d2430;color:#fff;padding:18px}.top .in,.wrap{max-width:860px;margin:0 auto}.top h1{margin:0;font-size:26px}.top a{color:#b9c6d6}
+.wrap{padding:16px 18px 40px}.box{background:#fff;border:1px solid #d5dde7;border-radius:10px;padding:16px;margin:14px 0}
+label{font-weight:600}input[type=password],textarea{font:inherit;width:100%;padding:8px;border:1px solid #b9c6d6;border-radius:6px;margin:4px 0}
+button{font:inherit;font-weight:700;padding:9px 14px;border-radius:6px;border:1px solid #1d2430;background:#1d2430;color:#fff;cursor:pointer;min-height:42px}
+button.ghost{background:#fff;color:#1d2430;font-weight:500}button:disabled{opacity:.5;cursor:wait}
+table{border-collapse:collapse;width:100%}td,th{padding:8px 6px;border-bottom:1px solid #eef1f5;text-align:left;vertical-align:middle}
+.sw{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600;white-space:nowrap}
+.sw input{appearance:none;-webkit-appearance:none;width:46px;height:26px;border-radius:13px;background:#b03a2e;position:relative;cursor:pointer;margin:0;flex:none}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .15s}
+.sw input:checked{background:#1e8449}.sw input:checked::after{left:23px}
+.msg{padding:8px 12px;border-radius:6px;margin:10px 0}.ok{background:#eaf5ee;color:#1e8449}.err{background:#fbeeec;color:#b03a2e}.mut{color:#5b6675;font-size:14px}
+select.st3{font:inherit;padding:6px 8px;border:2px solid #1e8449;border-radius:6px;background:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}</style></head><body>
+<div class="top"><div class="in"><h1>🔐 Verwaltung · Thermische Kraftwerke</h1><a href="index.html">← zur Übersicht</a></div></div>
+<div class="wrap">
+<div class="box" id="login"><b>Anmelden</b><p class="mut">Mit Ihrem persönlichen GitHub-Zugangsschlüssel (fine-grained Token, nur für das Repository „Thermische_Kraftwerke“, Recht „Contents: Read and write“). Der Schlüssel wird nur in diesem Browser gespeichert und nur an github.com gesendet.</p>
+<label for="tok">Zugangsschlüssel</label><input type="password" id="tok" autocomplete="current-password" placeholder="github_pat_…">
+<div class="row"><label class="sw" style="font-weight:500"><input type="checkbox" id="keep" style="background:#c9ced6"> auf diesem Gerät angemeldet bleiben</label></div>
+<p><button id="bin">Anmelden</button></p><div id="lmsg"></div></div>
+<div id="admin" hidden>
+<div class="box"><div class="row" style="justify-content:space-between"><b>Freigaben</b><span class="mut" id="who"></span></div>
+<p class="mut"><b>Aufgaben + Material:</b> frei = mit Eingabefeldern und Abgabe · Papier-Modus = Aufgaben und Material sichtbar, aber ohne Eingabe, Zeichnen, Fotos und PDF · gesperrt = ausgeblendet. <b>Erklärungen:</b> grün frei, rot gesperrt.</p>
+<table><thead><tr><th>AB</th><th>Aufgaben + Material</th><th>Erklärungen</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="row" style="margin-top:10px"><button class="ghost" id="ball1">Alle freigeben</button><button class="ghost" id="ball0">Alle sperren</button></div>
+<p><label for="note">Hinweis auf gesperrten Seiten (optional)</label><textarea id="note" rows="2" placeholder="z. B. Freigabe in der nächsten Stunde"></textarea></p>
+<div class="row"><button id="bsave">Speichern</button><button class="ghost" id="bout">Abmelden</button></div><div id="smsg"></div>
+<p class="mut">Nach dem Speichern dauert es etwa 1–2 Minuten, bis GitHub Pages die Änderung ausliefert. Hinweis: Das Sperren blendet die Seiten aus; wer sich gut auskennt, kann es umgehen. Bereits heruntergeladene PDFs bleiben verfügbar.</p></div></div></div>
+<script>(function(){
+const OWNER="ulfwinkelmann",REPO="Thermische_Kraftwerke",API="https://api.github.com/repos/"+OWNER+"/"+REPO,TIT={"1": "Vom Kohleflöz zur Steckdose", "2": "Das Kraftwerk auf einen Blick", "3": "Die Sprache der Thermodynamik", "4": "Die Hauptsätze anwenden", "5": "Die Landkarte T-s-Diagramm", "6": "Unser Kraftwerk im T-s-Diagramm", "7": "Technische Arbeit aus dem T-s-Diagramm"};
+const $=s=>document.querySelector(s);let tok=null,sha=null,st=null;
+const store={get(){try{return sessionStorage.getItem("tk-adm")||localStorage.getItem("tk-adm")}catch(e){return null}},
+ set(t,keep){try{(keep?localStorage:sessionStorage).setItem("tk-adm",t)}catch(e){}},clr(){try{sessionStorage.removeItem("tk-adm");localStorage.removeItem("tk-adm")}catch(e){}}};
+const H=()=>({"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
+const b64e=s=>btoa(unescape(encodeURIComponent(s))),b64d=s=>decodeURIComponent(escape(atob(s.replace(/\n/g,""))));
+function msg(el,t,ok){el.innerHTML=t?'<div class="msg '+(ok?"ok":"err")+'">'+t+"</div>":"";}
+async function login(t){tok=t;msg($("#lmsg"),"");$("#bin").disabled=true;
+ try{const r=await fetch(API,{headers:H()});if(r.status===401)throw new Error("Zugangsschlüssel ungültig oder abgelaufen.");if(!r.ok)throw new Error("Repository nicht erreichbar ("+r.status+").");
+  const repo=await r.json();if(!repo.permissions||!repo.permissions.push)throw new Error("Dieser Schlüssel hat keine Schreibrechte für das Repository.");
+  await laden();$("#login").hidden=true;$("#admin").hidden=false;$("#who").textContent="angemeldet · "+OWNER+"/"+REPO;return true;}
+ catch(e){tok=null;store.clr();msg($("#lmsg"),e.message,false);return false;}finally{$("#bin").disabled=false;}}
+async function laden(){const r=await fetch(API+"/contents/status.json?ref=main&t="+Date.now(),{headers:H(),cache:"no-store"});
+ if(r.status===404){sha=null;st={ab:{},msg:""};}else if(!r.ok)throw new Error("status.json nicht lesbar ("+r.status+").");else{const j=await r.json();sha=j.sha;st=JSON.parse(b64d(j.content));}
+ st.ab=st.ab||{};Object.keys(TIT).forEach(n=>{st.ab[n]=Object.assign({a:true,e:true},st.ab[n]||{});});zeigen();}
+function zeigen(){$("#rows").innerHTML=Object.keys(TIT).map(n=>'<tr><td><b>AB '+n+'</b><br><span class="mut">'+TIT[n]+'</span></td>'+('<td><select class="st3" data-n="'+n+'">'+[["frei","frei"],["papier","Papier-Modus"],["gesperrt","gesperrt"]].map(o=>'<option value="'+o[0]+'"'+((st.ab[n].a===false?"gesperrt":st.ab[n].a==="papier"?"papier":"frei")===o[0]?" selected":"")+'>'+o[1]+'</option>').join("")+'</select></td>')+'<td><label class="sw"><input type="checkbox" data-n="'+n+'" data-p="e"'+(st.ab[n].e!==false?" checked":"")+'><span>'+(st.ab[n].e!==false?"frei":"gesperrt")+'</span></label></td>'+"</tr>").join("");
+ $("#note").value=st.msg||"";document.querySelectorAll("#rows input").forEach(i=>i.onchange=()=>{st.ab[i.dataset.n][i.dataset.p]=i.checked;i.nextElementSibling.textContent=i.checked?"frei":"gesperrt";});document.querySelectorAll("#rows select.st3").forEach(s=>{const f=()=>{s.style.borderColor=s.value==="frei"?"#1e8449":s.value==="papier"?"#c98b00":"#b03a2e";};f();s.onchange=()=>{st.ab[s.dataset.n].a=s.value==="frei"?true:s.value==="papier"?"papier":false;f();};});}
+async function speichern(){st.msg=$("#note").value.trim();st.stand=new Date().toISOString();$("#bsave").disabled=true;msg($("#smsg"),"");
+ const zu=Object.keys(st.ab).filter(n=>st.ab[n].a!==true||st.ab[n].e===false);
+ const body={message:"Freigaben geändert"+(zu.length?" (eingeschränkt: AB "+zu.join(", ")+")":" (alles frei)"),content:b64e(JSON.stringify(st,null,1)+"\n"),branch:"main"};if(sha)body.sha=sha;
+ try{const r=await fetch(API+"/contents/status.json",{method:"PUT",headers:Object.assign({"Content-Type":"application/json"},H()),body:JSON.stringify(body)});
+  if(r.status===409||r.status===422){await laden();throw new Error("Die Datei wurde zwischendurch geändert. Stand neu geladen – bitte noch einmal speichern.");}
+  if(!r.ok)throw new Error("Speichern fehlgeschlagen ("+r.status+").");const j=await r.json();sha=j.content.sha;
+  msg($("#smsg"),"Gespeichert ("+new Date().toLocaleTimeString("de-DE")+"). In etwa 1–2 Minuten sichtbar.",true);}
+ catch(e){msg($("#smsg"),e.message,false);}finally{$("#bsave").disabled=false;}}
+$("#bin").onclick=async()=>{const t=$("#tok").value.trim();if(!t)return;if(await login(t)){store.set(t,$("#keep").checked);$("#tok").value="";}};
+$("#tok").onkeydown=e=>{if(e.key==="Enter")$("#bin").click();};
+$("#bsave").onclick=speichern;$("#bout").onclick=()=>{store.clr();tok=null;location.reload();};
+$("#ball1").onclick=()=>{Object.keys(st.ab).forEach(n=>st.ab[n]={a:true,e:true});zeigen();};$("#ball0").onclick=()=>{Object.keys(st.ab).forEach(n=>st.ab[n]={a:false,e:false});zeigen();};
+const t0=store.get();if(t0)login(t0);
+})();</script></body></html>

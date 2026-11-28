@@ -1,0 +1,4 @@
+aus
+# Papier-Modus: oben eintragen, welche ABs nur auf Papier bearbeitet werden.
+# Beispiele:  aus   |   7   |   5 7   |   alle
+# Aufgaben und Material bleiben sichtbar, Eingabefelder, Zeichnen, Fotos und PDF sind ausgeblendet.
