@@ -5,7 +5,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
 header{padding:22px max(5vw,16px) 14px;border-bottom:3px solid var(--ink)}
-header .k{color:var(--mut);font-size:14px}h1{margin:4px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+header .k{color:var(--mut);font-size:14px}.dl{display:inline-block;margin-top:10px;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}.dl:hover{background:var(--ink);color:#fff}h1{margin:4px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
 nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
 nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:15px}nav a:hover{border-color:var(--ink)}
 main{max-width:980px;margin:0 auto;padding:10px max(4vw,14px) 60px}
@@ -24,7 +24,7 @@ button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border:1px s
 footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 @media(max-width:600px){.rg{grid-template-columns:1fr auto}.rg input{grid-column:1/3}table.t{font-size:13px}}
 </style></head><body>
-<header><div class="k">Technik Q1 · Thermische Kraftwerke · Erklärungen zum Arbeitsblatt</div><h1>AB 7: Technische Arbeit aus dem T-s-Diagramm</h1></header>
+<header><div class="k">Technik Q1 · Thermische Kraftwerke · Erklärungen zum Arbeitsblatt</div><h1>AB 7: Technische Arbeit aus dem T-s-Diagramm</h1><a class="dl" href="pdf/06_Technische_Arbeit_aus_dem_T-s-Diagramm_Erklaerungen.pdf" download>⬇ PDF herunterladen (Papierfassung, gleiche Abschnitte)</a></header>
 <nav><a href="#e1">E1 · Wärme und Arbeit als Flächen</a><a href="#e2">E2 · So zählt man Kästchen</a></nav><main><p class="mut" style="margin:14px 0 0">Allein lesen: Notieren Sie je Abschnitt einen Stichpunkt, den Sie Ihrem Partner bzw. Ihrer Partnerin erklären können, und eine Frage, die offen bleibt. Die Diagramme können Sie selbst bewegen.</p><section id="e1"><h2><span>E1</span> Wärme und Arbeit als Flächen</h2><p>Im T-s-Diagramm ist die Fläche unter einer Prozesslinie bis 0 K die übertragene Wärme (AB 5, E4). Für den Clausius-Rankine-Prozess (AB 6) gilt:</p><p>– q<sub>zu</sub> = Fläche unter der Wärmezufuhr 4 → 1 (bis 0 K)</p><p>– q<sub>ab</sub> = Fläche unter der Kondensation 2 → 3 (bis 0 K)</p><p>– w<sub>t</sub> = q<sub>zu</sub> − q<sub>ab</sub> = die vom Prozess umschlossene Fläche (AB 4, E1)</p><p>– η = w<sub>t</sub> / q<sub>zu</sub></p><div class="w" data-w="flaechen"></div></section><section id="e2"><h2><span>E2</span> So zählt man Kästchen</h2><div class="f">1 Kästchen = 0,5 kJ/(kg·K) · 50 K = 25 kJ/kg</div><p>Ganze Kästchen zählen voll, angeschnittene Kästchen zählen als halbe Kästchen. Zählen Sie spaltenweise und notieren Sie die Zahl unter jeder Spalte. Rechtecke zählt man nicht, sondern rechnet: Breite in Kästchen · Höhe in Kästchen. Abweichungen bis etwa 10 % vom genauen Wert sind beim Zählen normal; mit dieser Regel zählt man eher etwas zu wenig.</p><div class="w" data-w="zaehlen"></div></section></main>
 <footer>Dieselben Erklärungen gibt es auf Papier bei der Lehrkraft. Werte: Dampftafel nach IAPWS-IF97, vereinfachtes Modell.</footer>
 <script>{
