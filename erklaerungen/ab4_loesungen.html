@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>AB 4 Lösungen (Lehrkraft)</title><style>
+:root{color-scheme:light;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--acc:#c0392b;--blue:#1f5fbf;--bg:#ffffff;--soft:#f4f7fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.pg{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px max(5vw,16px);font-size:14px;background:#f3f5f8;border-bottom:1px solid var(--line)}.pg a{color:var(--ink);text-decoration:none;font-weight:600}.pg a:hover{text-decoration:underline}
+header{padding:22px max(5vw,16px) 14px;border-bottom:3px solid var(--ink)}
+header .k{color:var(--mut);font-size:14px}.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dl{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}.dl:hover{background:var(--ink);color:#fff}h1{margin:4px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:15px}nav a:hover{border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:10px max(4vw,14px) 60px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}h2{font-size:24px;margin:0 0 10px}h2 span{color:var(--acc)}
+.f{font-weight:700;background:var(--soft);border-left:4px solid var(--acc);padding:8px 12px;margin:10px 0;display:inline-block}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:var(--soft)}
+.w{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px;margin:14px 0}
+canvas.fig{width:100%;display:block;background:#fff;border-radius:4px;margin-top:8px;touch-action:none}
+.rg{display:grid;grid-template-columns:minmax(140px,1fr) 2fr auto;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.rg input{width:100%;accent-color:var(--acc);height:28px}.rg output{min-width:110px;text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}button.on{background:var(--ink);color:#fff}
+.ck{display:inline-flex;gap:6px;align-items:center;font-weight:600;margin-right:12px}.ck input{width:20px;height:20px}
+.kp{margin-top:10px;font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:15px}.bad{color:#b03a2e}.ok{color:#1e8449}.plus{color:#1e8449;font-weight:700}.minus{color:#b03a2e;font-weight:700}
+.bar{position:relative;height:30px;background:#fff;border:1px solid var(--line);border-radius:4px;margin:10px 0}.bar div{height:100%;background:var(--acc);opacity:.8;border-radius:4px 0 0 4px}.bar span{position:absolute;left:10px;top:4px;font-weight:700;color:#fff;text-shadow:0 0 3px #000}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.rg{grid-template-columns:1fr auto}.rg input{grid-column:1/3}table.t{font-size:13px}}
+
+#lock{max-width:420px;margin:30px auto;padding:20px;border:1px solid var(--line);border-radius:8px;background:var(--soft)}#lock input{font:inherit;padding:8px;width:100%;box-sizing:border-box;margin:8px 0;border:1px solid var(--line);border-radius:4px}
+main h2{margin-top:26px}</style></head><body>
+<div class="pg"><a href="ab4.html">← Erklärungen AB 4</a><a href="../index.html">Übersicht</a><span></span></div>
+<header><div class="k">Technik Q1 · Thermische Kraftwerke · nur für die Lehrkraft</div><h1>AB 4: Lösungen</h1></header>
+<main><form id="lock"><b>Passwort der Lehrkraft</b><input type="password" id="pw" autocomplete="current-password" autofocus><button type="submit">Lösungen anzeigen</button><div class="mut" id="msg"></div></form><div id="sol"></div></main>
+<footer><small>Erstellt von Dr.-Ing. Ulf Winkelmann mit Anthropic Claude Opus 5.5</small></footer>
+<script>const D={"s": "A29y3HdBG+JQ2sWSH473Zg==", "i": "xYGbuFzuS5TDCxp2", "c": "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"};const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function tryPw(pw){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+ const key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:b64(D.s),iterations:600000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);
+ const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.i)},key,b64(D.c));return new TextDecoder().decode(pt);}
+async function go(pw){const m=document.getElementById('msg');m.textContent='Prüfe …';
+ try{const h=await tryPw(pw);document.getElementById('lock').style.display='none';document.getElementById('sol').innerHTML=h;try{sessionStorage.setItem('lpw',pw);}catch(e){}}
+ catch(e){m.textContent='Passwort falsch.';}}
+document.getElementById('lock').onsubmit=e=>{e.preventDefault();go(document.getElementById('pw').value);};
+try{const p=sessionStorage.getItem('lpw');if(p)go(p);}catch(e){}</script></body></html>
