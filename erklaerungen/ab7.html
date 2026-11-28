@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AB 7 Erklärungen</title><style>
+:root{color-scheme:light;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--acc:#c0392b;--blue:#1f5fbf;--bg:#ffffff;--soft:#f4f7fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+header{padding:22px max(5vw,16px) 14px;border-bottom:3px solid var(--ink)}
+header .k{color:var(--mut);font-size:14px}h1{margin:4px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:15px}nav a:hover{border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:10px max(4vw,14px) 60px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}h2{font-size:24px;margin:0 0 10px}h2 span{color:var(--acc)}
+.f{font-weight:700;background:var(--soft);border-left:4px solid var(--acc);padding:8px 12px;margin:10px 0;display:inline-block}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:var(--soft)}
+.w{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px;margin:14px 0}
+canvas.fig{width:100%;display:block;background:#fff;border-radius:4px;margin-top:8px;touch-action:none}
+.rg{display:grid;grid-template-columns:minmax(140px,1fr) 2fr auto;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.rg input{width:100%;accent-color:var(--acc);height:28px}.rg output{min-width:110px;text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}button.on{background:var(--ink);color:#fff}
+.ck{display:inline-flex;gap:6px;align-items:center;font-weight:600;margin-right:12px}.ck input{width:20px;height:20px}
+.kp{margin-top:10px;font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:15px}.bad{color:#b03a2e}.ok{color:#1e8449}.plus{color:#1e8449;font-weight:700}.minus{color:#b03a2e;font-weight:700}
+.bar{position:relative;height:30px;background:#fff;border:1px solid var(--line);border-radius:4px;margin:10px 0}.bar div{height:100%;background:var(--acc);opacity:.8;border-radius:4px 0 0 4px}.bar span{position:absolute;left:10px;top:4px;font-weight:700;color:#fff;text-shadow:0 0 3px #000}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.rg{grid-template-columns:1fr auto}.rg input{grid-column:1/3}table.t{font-size:13px}}
+</style></head><body>
+<header><div class="k">Technik Q1 · Thermische Kraftwerke · Erklärungen zum Arbeitsblatt</div><h1>AB 7: Technische Arbeit aus dem T-s-Diagramm</h1></header>
+<nav><a href="#e1">E1 · Wärme und Arbeit als Flächen</a><a href="#e2">E2 · So zählt man Kästchen</a></nav><main><p class="mut" style="margin:14px 0 0">Allein lesen: Notieren Sie je Abschnitt einen Stichpunkt, den Sie Ihrem Partner bzw. Ihrer Partnerin erklären können, und eine Frage, die offen bleibt. Die Diagramme können Sie selbst bewegen.</p><section id="e1"><h2><span>E1</span> Wärme und Arbeit als Flächen</h2><p>Im T-s-Diagramm ist die Fläche unter einer Prozesslinie bis 0 K die übertragene Wärme (AB 5, E4). Für den Clausius-Rankine-Prozess (AB 6) gilt:</p><p>– q<sub>zu</sub> = Fläche unter der Wärmezufuhr 4 → 1 (bis 0 K)</p><p>– q<sub>ab</sub> = Fläche unter der Kondensation 2 → 3 (bis 0 K)</p><p>– w<sub>t</sub> = q<sub>zu</sub> − q<sub>ab</sub> = die vom Prozess umschlossene Fläche (AB 4, E1)</p><p>– η = w<sub>t</sub> / q<sub>zu</sub></p><div class="w" data-w="flaechen"></div></section><section id="e2"><h2><span>E2</span> So zählt man Kästchen</h2><div class="f">1 Kästchen = 0,5 kJ/(kg·K) · 50 K = 25 kJ/kg</div><p>Ganze Kästchen zählen voll, angeschnittene Kästchen zählen als halbe Kästchen. Zählen Sie spaltenweise und notieren Sie die Zahl unter jeder Spalte. Rechtecke zählt man nicht, sondern rechnet: Breite in Kästchen · Höhe in Kästchen. Abweichungen bis etwa 10 % vom genauen Wert sind beim Zählen normal; mit dieser Regel zählt man eher etwas zu wenig.</p><div class="w" data-w="zaehlen"></div></section></main>
+<footer>Dieselben Erklärungen gibt es auf Papier bei der Lehrkraft. Werte: Dampftafel nach IAPWS-IF97, vereinfachtes Modell.</footer>
+<script>{
+// ===================== WASSERDAMPF-STOFFWERTE (Tabellen, vereinfachte Interpolation) =====================
+// Sättigung: T[°C], p[bar], h'[kJ/kg], h''[kJ/kg], s'[kJ/kgK], s''[kJ/kgK]
+const SAT = [
+ [10,0.01228,42.0,2519.2,0.1511,8.8999],[20,0.02339,83.9,2537.4,0.2965,8.6661],[25,0.03170,104.8,2546.5,0.3672,8.5567],
+ [30,0.04247,125.7,2555.6,0.4368,8.4520],[35,0.05629,146.6,2564.6,0.5051,8.3517],[40,0.07384,167.5,2573.5,0.5724,8.2555],
+ [45,0.09595,188.4,2582.4,0.6386,8.1633],[50,0.1235,209.3,2591.3,0.7038,8.0748],[60,0.1995,251.2,2608.8,0.8313,7.9081],
+ [80,0.4741,335.0,2643.0,1.0756,7.6111],[100,1.0142,419.2,2675.6,1.3072,7.3541],[120,1.9867,503.8,2706.0,1.5279,7.1291],
+ [140,3.6154,589.2,2733.5,1.7392,6.9293],[160,6.1823,675.5,2757.4,1.9426,6.7491],[180,10.028,763.1,2777.2,2.1392,6.5841],
+ [200,15.549,852.3,2792.0,2.3305,6.4302],[220,23.196,943.6,2801.1,2.5177,6.2840],[240,33.469,1037.6,2803.0,2.7020,6.1423],
+ [250,39.76,1085.7,2800.9,2.7935,6.0721],[260,46.923,1135.0,2796.6,2.8849,6.0016],[270,55.03,1185.1,2789.7,2.9763,5.9304],
+ [280,64.166,1236.7,2779.9,3.0685,5.8565],[290,74.46,1289.8,2766.7,3.1594,5.7821],[300,85.879,1344.8,2749.6,3.2552,5.7059],
+ [310,98.65,1402.2,2727.0,3.3523,5.6198],[320,112.84,1461.2,2700.6,3.4494,5.5376],[330,128.65,1525.9,2665.0,3.5518,5.4352],
+ [340,145.99,1594.5,2622.2,3.6601,5.3359],[350,165.29,1670.9,2563.6,3.7784,5.2110],[360,186.66,1760.5,2481.0,3.9167,5.0536],
+ [370,210.43,1890.7,2334.5,4.1112,4.8012],[373.95,220.64,2084.3,2084.3,4.4070,4.4070]
+];
+// Überhitzter Dampf: p[bar] -> [[T,h,s]...], erster Eintrag = Sattdampf
+const SH = {
+ 0.1:[[45.81,2583.9,8.1488],[50,2592.0,8.1741],[100,2687.5,8.4489],[150,2783.0,8.6893],[200,2879.6,8.9049],[300,3076.7,9.2827],[400,3280.0,9.6094],[500,3489.7,9.8998]],
+ 1:[[99.61,2674.9,7.3588],[150,2776.6,7.6148],[200,2875.5,7.8356],[300,3074.5,8.2172],[400,3278.6,8.5452],[500,3488.7,8.8362],[600,3705.6,9.0999]],
+ 5:[[151.83,2748.1,6.8207],[200,2855.8,7.0610],[250,2961.0,7.2725],[300,3064.6,7.4614],[400,3272.4,7.7956],[500,3484.5,8.0893],[600,3702.5,8.3544]],
+ 10:[[179.88,2777.1,6.5850],[200,2828.3,6.6956],[250,2943.1,6.9265],[300,3051.6,7.1246],[350,3158.2,7.3029],[400,3264.5,7.4670],[500,3479.1,7.7642],[600,3698.6,8.0311]],
+ 20:[[212.38,2798.3,6.3390],[250,2903.3,6.5475],[300,3024.2,6.7684],[350,3137.7,6.9583],[400,3248.4,7.1292],[500,3468.3,7.4337],[600,3690.7,7.7043]],
+ 40:[[250.35,2800.8,6.0696],[275,2887.3,6.2312],[300,2961.7,6.3639],[350,3093.3,6.5843],[400,3214.5,6.7714],[500,3446.0,7.0922],[600,3674.9,7.3706]],
+ 60:[[275.59,2784.6,5.8902],[300,2885.6,6.0703],[350,3043.9,6.3357],[400,3178.3,6.5432],[500,3423.1,6.8826],[600,3658.8,7.1693]],
+ 80:[[295.01,2758.7,5.7450],[300,2786.5,5.7937],[350,2988.1,6.1321],[400,3139.4,6.3658],[500,3399.5,6.7266],[600,3642.4,7.0221]],
+ 100:[[311.00,2725.5,5.6159],[325,2810.3,5.7596],[350,2924.0,5.9460],[400,3097.5,6.2141],[500,3375.1,6.5995],[600,3625.8,6.9045]],
+ 125:[[327.81,2674.3,5.4638],[350,2826.6,5.7130],[400,3040.0,6.0433],[500,3343.6,6.4651],[600,3604.6,6.7885]],
+ 150:[[342.16,2610.8,5.3108],[350,2693.1,5.4438],[400,2975.7,5.8819],[450,3157.9,6.1434],[500,3310.8,6.3480],[600,3583.1,6.6796]],
+ 175:[[354.67,2529.5,5.1435],[400,2902.4,5.7211],[450,3111.4,6.0212],[500,3276.7,6.2424],[600,3561.3,6.5828]],
+ 200:[[365.75,2412.3,4.9310],[400,2816.9,5.5525],[450,3061.7,5.9043],[500,3241.2,6.1446],[600,3539.0,6.5075]]
+};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function satRow(i,t){const a=SAT[i],b=SAT[i+1];return {T:lerp(a[0],b[0],t),p:Math.exp(lerp(Math.log(a[1]),Math.log(b[1]),t)),hf:lerp(a[2],b[2],t),hg:lerp(a[3],b[3],t),sf:lerp(a[4],b[4],t),sg:lerp(a[5],b[5],t)};}
+function satT(T){T=clamp(T,SAT[0][0],373.9);let i=0;while(i<SAT.length-2&&SAT[i+1][0]<T)i++;return satRow(i,(T-SAT[i][0])/(SAT[i+1][0]-SAT[i][0]));}
+function satP(p){p=clamp(p,SAT[0][1],220);const lp=Math.log(p);let i=0;while(i<SAT.length-2&&Math.log(SAT[i+1][1])<lp)i++;
+ const t=(lp-Math.log(SAT[i][1]))/(Math.log(SAT[i+1][1])-Math.log(SAT[i][1]));return satRow(i,t);}
+const SHR=Object.entries(SH).map(([p,r])=>({p:+p,lp:Math.log(+p),rows:r.map(x=>[x[0]-r[0][0],x[1]-r[0][1],x[2]-r[0][2]])})).sort((a,b)=>a.p-b.p);
+function shDev(e,dT){const r=e.rows;let i=0;while(i<r.length-2&&r[i+1][0]<dT)i++;const t=(dT-r[i][0])/(r[i+1][0]-r[i][0]);return [lerp(r[i][1],r[i+1][1],t),lerp(r[i][2],r[i+1][2],t)];}
+function steamPT(p,T){ // Zustand bei p [bar], T [°C]
+ const s=satP(p);
+ if(T<=s.T){const l=satT(T);return {T,p,h:l.hf+0.00101*(p-l.p)*100,s:l.sf,x:0};}
+ const dT=T-s.T,lp=Math.log(p);let j=0;while(j<SHR.length-2&&SHR[j+1].lp<lp)j++;
+ const t=clamp((lp-SHR[j].lp)/(SHR[j+1].lp-SHR[j].lp),0,1);const a=shDev(SHR[j],dT),b=shDev(SHR[j+1],dT);
+ return {T,p,h:s.hg+lerp(a[0],b[0],t),s:s.sg+lerp(a[1],b[1],t),x:1,sup:true};
+}
+function bisect(f,a,b,n=50){let fa=f(a);for(let i=0;i<n;i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm;}else b=m;}return (a+b)/2;}
+function statePS(p,s){const st=satP(p);if(s<=st.sg){const x=clamp((s-st.sf)/(st.sg-st.sf),0,1);return {T:st.T,p,s,x,h:st.hf+x*(st.hg-st.hf)};}
+ const T=bisect(T=>steamPT(p,T).s-s,st.T,st.T+700);return steamPT(p,T);}
+function statePH(p,h){const st=satP(p);if(h<=st.hg){const x=clamp((h-st.hf)/(st.hg-st.hf),0,1);return {T:st.T,p,h,x,s:st.sf+x*(st.sg-st.sf)};}
+ const T=bisect(T=>steamPT(p,T).h-h,st.T,st.T+700);return steamPT(p,T);}
+function expansion(a,pout,eta,n=14){const L=[a];let st=a;for(let k=1;k<=n;k++){const p=a.p*Math.pow(pout/a.p,k/n);const hs=statePS(p,a.s).h;st=statePH(p,a.h-eta*(a.h-hs));L.push(st);}
+ const hs=statePS(pout,a.s).h;return {end:st,st:L,pts:L.map(q=>[q.s,q.T]),hs};}
+// ---- spezifisches Volumen (für das p-v-Diagramm) ----
+// Wasser: Dichte-Näherung; Sattdampf: Clausius-Clapeyron v'' - v' = r / (T · dp/dT) aus der Sättigungstafel;
+// überhitzter Dampf: ideales Gas mit Realgasfaktor, der vom Sattdampfwert mit zunehmender Überhitzung gegen 1 geht.
+const RW=0.4615;   // kJ/(kg K)
+function vf(T){return 1/Math.max(450,1000-0.0034*T*T);}
+function vg(T){T=Math.min(T,373.5);if(T>=373.4)return vf(T);const a=satT(T),dpdT=(satT(T+0.5).p-satT(T-0.5).p)*100;return vf(T)+(a.hg-a.hf)/((T+273.15)*dpdT);}
+function vOf(q){const st=satP(q.p);
+ if(q.sup){const Zs=q.p*100*vg(st.T)/(RW*(st.T+273.15));const Z=1-(1-Zs)*Math.exp(-(q.T-st.T)/150);return Z*RW*(q.T+273.15)/(q.p*100);}
+ if(q.x>0&&q.x<=1)return vf(st.T)+q.x*(vg(st.T)-vf(st.T));return vf(q.T);}
+const ZP=(s,T,h,p,x,sup)=>({s,T,h,p,x,sup:!!sup});
+function heatIsobar(p,Tfrom,Tto,startState){ // Zustände entlang einer Isobare (Wärmezufuhr)
+ const sat=satP(p),pts=[];
+ if(!startState||startState.x<1&&!startState.sup){
+  if(!startState){for(let T=Tfrom;T<sat.T;T+=Math.max(2,(sat.T-Tfrom)/30)){const l=satT(T);pts.push(ZP(l.sf,T,l.hf,p,0));}pts.push(ZP(sat.sf,sat.T,sat.hf,p,0));}
+  else pts.push(startState);
+  for(let k=1;k<=10;k++){const x=k/10;pts.push(ZP(sat.sf+x*(sat.sg-sat.sf),sat.T,sat.hf+x*(sat.hg-sat.hf),p,x));}Tfrom=sat.T;}
+ else pts.push(startState);
+ if(Tto>Tfrom+0.5)for(let i=1;i<=30;i++){const T=lerp(Tfrom,Tto,i/30);pts.push(steamPT(p,T));}
+ return pts;
+}
+function rankine(o){ // o: p, T, pc, etaT, etaP, rh {p,T}
+ const c=satP(o.pc),s1={T:c.T,p:o.pc,h:c.hf,s:c.sf,x:0};
+ const wp=0.00101*(o.p-o.pc)*100/o.etaP;const s2={T:c.T+wp/4.18*0.3,p:o.p,h:c.hf+wp,s:c.sf+0.002,x:0};
+ const ps=satP(o.p);let sup=o.T>ps.T+0.5;
+ const s3=sup?steamPT(o.p,o.T):{T:ps.T,p:o.p,h:ps.hg,s:ps.sg,x:1};
+ const path=[s1,s2];
+ path.push(...heatIsobar(o.p,c.T,sup?o.T:ps.T));
+ let wT=0,qin=s3.h-s2.h,end,states=[s1,s2,s3],xMid=null;
+ if(o.rh){const e1=expansion(s3,o.rh.p,o.etaT);path.push(...e1.st.slice(1));const s4=e1.end;wT+=s3.h-s4.h;xMid=s4.x;
+  const s5=steamPT(o.rh.p,Math.max(o.rh.T,s4.T));qin+=s5.h-s4.h;path.push(...heatIsobar(o.rh.p,s4.T,s5.T,s4).slice(1));
+  const e2=expansion(s5,o.pc,o.etaT);path.push(...e2.st.slice(1));end=e2.end;wT+=s5.h-end.h;states.push(s4,s5,end);}
+ else{const e=expansion(s3,o.pc,o.etaT);path.push(...e.st.slice(1));end=e.end;wT+=s3.h-end.h;states.push(end);}
+ for(let k=9;k>=0;k--){const x=end.x*k/10;path.push(ZP(c.sf+x*(c.sg-c.sf),c.T,c.hf+x*(c.hg-c.hf),o.pc,x));}   // Kondensation
+ const Tmax=Math.max(s3.T,o.rh?o.rh.T:0);
+ return {eta:(wT-wp)/qin,wT,wp,qin,qout:end.h-s1.h,end,path,states,sup,Tsat:ps.T,Tc:c.T,xEnd:end.x,xMid,Tmax,carnot:1-(c.T+273.15)/(Tmax+273.15)};
+}
+function domeSeries(){const L=SAT.map(r=>[r[4],r[0]]),V=SAT.map(r=>[r[5],r[0]]).reverse();return L.concat(V);}
+function domeDaten(){return SAT.map(r=>({T:r[0],p:r[1],hf:r[2],hg:r[3],sf:r[4],sg:r[5],vf:vf(r[0]),vg:vg(r[0])}));}
+
+// ===== Widgets für die Erklärseiten (T in K ab 0 K, Raster 0,5 x 50 K = 25 kJ/kg) =====
+const K0=273.15, $=s=>document.querySelector(s);
+const fmt=(v,d=0)=>isFinite(v)?v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const SIEDE=SAT.map(r=>[r[4],r[0]+K0]), TAU=SAT.map(r=>[r[5],r[0]+K0]);
+const DOME=SIEDE.concat(TAU.slice().reverse());
+function kreis(p,T,pc){return rankine({p,T,pc,etaT:1,etaP:1,rh:null});}
+function pfad(r){return r.path.map(q=>[q.s,q.T+K0]);}
+function canvasIn(el,h){const c=document.createElement('canvas');c.className='fig';c.style.height=(h||380)+'px';el.appendChild(c);return c;}
+function plot(cv,o){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const xm=o.xmax||10,ym=o.ymax||900;const L=52,R=12,T=10,B=40,pw=W-L-R,ph=H-T-B;const X=s=>L+s/xm*pw,Y=t=>T+ph-t/ym*ph;
+ c.lineWidth=1;for(let s=0;s<=xm+1e-6;s+=0.5){c.strokeStyle=Math.abs(s-Math.round(s))<1e-6?'#b9c6d6':'#e1e7ef';c.beginPath();c.moveTo(X(s),T);c.lineTo(X(s),T+ph);c.stroke();}
+ for(let t=0;t<=ym;t+=50){c.strokeStyle=t%100===0?'#b9c6d6':'#e1e7ef';c.beginPath();c.moveTo(L,Y(t));c.lineTo(L+pw,Y(t));c.stroke();}
+ c.strokeStyle='#5b6675';c.strokeRect(L,T,pw,ph);c.fillStyle='#5b6675';c.font='12px system-ui,sans-serif';c.textAlign='center';for(let s=0;s<=xm;s++)c.fillText(s,X(s),T+ph+15);
+ c.textAlign='right';for(let t=0;t<=ym;t+=100)c.fillText(t,L-6,Y(t)+4);c.textAlign='center';c.font='600 12px system-ui,sans-serif';c.fillText('spezifische Entropie s in kJ/(kg·K)',L+pw/2,H-5);
+ c.save();c.translate(13,T+ph/2);c.rotate(-Math.PI/2);c.fillText('Temperatur T in K',0,0);c.restore();
+ c.save();c.beginPath();c.rect(L,T,pw,ph);c.clip();
+ for(const f of o.fills||[]){c.beginPath();f.pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.closePath();c.fillStyle=f.c;c.fill();}
+ for(const q of o.cells||[]){c.fillStyle=q.c;c.fillRect(X(q.s)+1,Y(q.t+50)+1,X(0.5)-X(0)-2,Y(0)-Y(50)-2);}
+ if(o.dome!==false){c.strokeStyle='#1d2430';c.lineWidth=2;for(const L_ of [SIEDE,TAU]){c.beginPath();L_.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.stroke();}}
+ for(const s of o.lines||[]){c.beginPath();s.pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.strokeStyle=s.c;c.lineWidth=s.w||2;c.setLineDash(s.d||[]);c.stroke();c.setLineDash([]);}
+ c.restore();
+ for(const m of o.marks||[]){c.beginPath();c.arc(X(m.x),Y(m.y),m.r||5,0,7);c.fillStyle=m.c||'#c0392b';c.fill();if(m.lab){c.font='700 13px system-ui,sans-serif';c.textAlign=m.al||'left';c.fillText(m.lab,X(m.x)+(m.al==='right'?-8:8),Y(m.y)+(m.dy||-8));}}
+ for(const t of o.texts||[]){c.font=(t.b?'700 ':'')+'13px system-ui,sans-serif';c.textAlign=t.al||'center';c.fillStyle=t.c||'#1d2430';c.fillText(t.t,X(t.x),Y(t.y));}
+ return {X,Y,L,T,pw,ph,xm,ym};}
+function bindResize(f){let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(f,80);});f();}
+function region(s,T){ // Bereich zu (s,T in K)
+ const Tc=T-K0;if(Tc>=373.95)return 'überkritisch';if(Tc<0.01)return 'Eis/kalt (nicht im Diagramm)';const st=satT(Tc);if(s<st.sf)return 'Flüssigkeit';if(s>st.sg)return 'Heißdampf';return 'Nassdampf (x = '+fmt((s-st.sf)/(st.sg-st.sf),2)+')';}
+// Zählt Kästchen (>50 % bedeckt) eines Polygons
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function zellen(P){const out=[];const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);for(let s=Math.floor(Math.min(...xs)*2+1e-9)/2;s<Math.max(...xs)-1e-9;s+=0.5)for(let t=Math.floor(Math.min(...ys)/50+1e-9)*50;t<Math.max(...ys)-1e-9;t+=50){let n=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(inPoly(s+(a+0.5)/12,t+(b+0.5)*50/6,P))n++;if(n===36)out.push({s,t,v:1});else if(n>0)out.push({s,t,v:0.5});}return out;}
+const zsum=z=>z.reduce((a,q)=>a+q.v,0);
+const zcol=q=>q.v===1?'rgba(31,95,191,.40)':'rgba(31,95,191,.16)';
+function flaeche(P){let a=0;for(let i=0,j=P.length-1;i<P.length;j=i++)a+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);return Math.abs(a/2);}
+const W={
+ kelvin(el){el.innerHTML=`<label class="rg">Temperatur ϑ in °C <input type="range" min="-50" max="600" value="100" id="kv"><output></output></label><div class="kp" id="ko"></div>`;
+  const u=()=>{const v=+$('#kv').value;$('#kv').nextElementSibling.textContent=v+' °C';const T=v+K0;
+   $('#ko').innerHTML=`<div><b>T = ${fmt(T,2)} K</b></div><div>Beispiel Verdampfen, q = 2257 kJ/kg:<br>richtig: Δs = 2257 / ${fmt(T,2)} = <b>${fmt(2257/T,2)} kJ/(kg·K)</b><br>falsch mit °C: Δs = 2257 / ${v} = <b class="bad">${v===0?'Division durch null!':fmt(2257/v,2)}</b></div>`;};
+  $('#kv').oninput=u;u();},
+ kochtopf(el){el.innerHTML=`<label class="rg">zugeführte Wärme pro kg <input type="range" min="0" max="2800" step="10" value="0" id="qk"><output></output></label><div class="kp" id="kk"></div>`;const cv=canvasIn(el,260);
+  const st=q=>{if(q<=335)return {T:20+q/4.19,x:0,ph:'Wasser wird wärmer'};if(q<=2592)return {T:100,x:(q-335)/2257,ph:'Wasser verdampft – die Temperatur bleibt gleich'};return {T:100+(q-2592)/2.0,x:1,ph:'Dampf wird überhitzt'};};
+  const draw=()=>{const q=+$('#qk').value;$('#qk').nextElementSibling.textContent=q+' kJ/kg';const s=st(q);
+   $('#kk').innerHTML=`<div><b>${s.ph}</b></div><div>T = ${fmt(s.T,1)} °C · Dampfanteil x = ${fmt(s.x,2)} · Enthalpie h = ${fmt(83.9+q,0)} kJ/kg</div>`;
+   const dpr=window.devicePixelRatio||1,Wd=cv.clientWidth,H=cv.clientHeight;cv.width=Wd*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+   const L=46,B=34,T=10,pw=Wd-L-12,ph=H-T-B,X=v=>L+v/2800*pw,Y=v=>T+ph-v/220*ph;c.clearRect(0,0,Wd,H);
+   [[0,335,'#d6eaf8'],[335,2592,'#ebdef0'],[2592,2800,'#fadbd8']].forEach(([a,b,col])=>{c.fillStyle=col;c.fillRect(X(a),T,X(b)-X(a),ph);});
+   c.strokeStyle='#5b6675';c.strokeRect(L,T,pw,ph);c.fillStyle='#5b6675';c.font='12px system-ui';c.textAlign='right';[0,50,100,150,200].forEach(v=>c.fillText(v,L-5,Y(v)+4));c.textAlign='center';[0,500,1000,1500,2000,2500].forEach(v=>c.fillText(v,X(v),T+ph+14));
+   c.fillText('zugeführte Wärme in kJ/kg (= Zunahme von h)',L+pw/2,H-4);c.save();c.translate(12,T+ph/2);c.rotate(-Math.PI/2);c.fillText('T in °C',0,0);c.restore();
+   c.beginPath();for(let v=0;v<=2800;v+=10){const y=Y(st(v).T);v?c.lineTo(X(v),y):c.moveTo(X(v),y);}c.strokeStyle='#c0392b';c.lineWidth=2.5;c.stroke();
+   c.beginPath();c.arc(X(q),Y(s.T),6,0,7);c.fillStyle='#c0392b';c.fill();};
+  $('#qk').oninput=draw;bindResize(draw);},
+ rechteck(el,o){o=o||{};el.innerHTML=`<label class="rg">Temperatur T <input type="range" min="100" max="850" step="1" value="${o.T||373}" id="rt"><output></output></label><label class="rg">Entropieänderung Δs <input type="range" min="0.5" max="8" step="0.05" value="${o.ds||6.06}" id="rs"><output></output></label>${o.presets?'<div class="btns" id="rp"></div>':''}${o.zaehl?'<label class="ck"><input type="checkbox" id="rz"> Kästchen markieren und zählen</label>':''}<div class="kp" id="ro"></div>`;
+  const cv=canvasIn(el,380);if(o.presets){$('#rp').innerHTML=o.presets.map((p,i)=>`<button data-i="${i}">${p.n}</button>`).join('');el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{const p=o.presets[+b.dataset.i];$('#rt').value=p.T;$('#rs').value=p.ds;$('#rx').value=p.s0;draw();});}
+  el.insertAdjacentHTML('afterbegin',`<input type="hidden" id="rx" value="${o.s0||1.30}">`);
+  const draw=()=>{const T=+$('#rt').value,ds=+$('#rs').value,s0=+$('#rx').value;$('#rt').nextElementSibling.textContent=T+' K';$('#rs').nextElementSibling.textContent=fmt(ds,2)+' kJ/(kg·K)';
+   const R=[[s0,0],[s0,T],[s0+ds,T],[s0+ds,0]],q=T*ds,z=$('#rz')&&$('#rz').checked?zellen(R):[];
+   plot(cv,{fills:[{pts:R,c:'rgba(192,57,43,.28)'}],cells:z.map(q_=>({...q_,c:zcol(q_)})),lines:[{pts:R.concat([R[0]]),c:'#c0392b',w:2}],dome:o.dome!==false});
+   $('#ro').innerHTML=`q = T · Δs = ${fmt(T)} K · ${fmt(ds,2)} kJ/(kg·K) = <b>${fmt(q)} kJ/kg</b> ≈ <b>${fmt(q/25,1)} Kästchen</b>${z.length?` · gezählt: ${z.filter(q_=>q_.v===1).length} ganze + ${z.filter(q_=>q_.v<1).length} angeschnittene (halb) = <b>${fmt(zsum(z),1)} Kästchen</b> ≈ ${fmt(zsum(z)*25)} kJ/kg`:''}`;};
+  el.querySelectorAll('input').forEach(i=>i.oninput=i.onchange=draw);bindResize(draw);},
+ bilanz(el){const B=[['Kessel (4 → 1)',137.7,3502.0,3364.3,0],['Turbine (1 → 2)',3502.0,2051.9,0,-1450.1],['Kondensator (2 → 3)',2051.9,137.7,-1914.2,0],['Pumpe (3 → 4)',137.7,147.7,0,10]];
+  el.innerHTML=`<div class="btns">${B.map((b,i)=>`<button data-i="${i}">${b[0]}</button>`).join('')}</div><div class="kp" id="bo"></div>`;
+  const sg=v=>v>0?'<span class="plus">+'+fmt(v,1)+'</span>':v<0?'<span class="minus">−'+fmt(-v,1)+'</span>':'0';
+  const show=i=>{const b=B[i];el.querySelectorAll('[data-i]').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));
+   $('#bo').innerHTML=`<table class="t"><tr><th>h<sub>ein</sub></th><th>h<sub>aus</sub></th><th>Wärme q</th><th>Arbeit w<sub>t</sub></th></tr><tr><td>${fmt(b[1],1)}</td><td>${fmt(b[2],1)}</td><td>${sg(b[3])}</td><td>${sg(b[4])}</td></tr></table>
+   <p>q + w<sub>t</sub> = h<sub>aus</sub> − h<sub>ein</sub>: &nbsp; ${sg(b[3])} + (${sg(b[4])}) = ${fmt(b[2],1)} − ${fmt(b[1],1)} = <b>${fmt(b[2]-b[1],1)} kJ/kg</b>${i===3?'<br><i>Die Pumpenarbeit (≈ 10 kJ/kg) ist so klein, dass sie meist vernachlässigt wird.</i>':''}</p>
+   <p class="mut">Alle Werte in kJ/kg, unser Beispielkraftwerk (AB 3). Zugeführt +, abgeführt −.</p>`;};
+  el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(0);},
+ carnot(el){el.innerHTML=`<label class="rg">höchste Temperatur T<sub>zu</sub> <input type="range" min="400" max="900" value="823" id="cz"><output></output></label><label class="rg">Temperatur der Wärmeabgabe T<sub>ab</sub> <input type="range" min="280" max="450" value="306" id="ca"><output></output></label><div class="bar"><div id="cb"></div><span id="cl"></span></div><div class="kp" id="co"></div>`;
+  const u=()=>{const z=+$('#cz').value,a=+$('#ca').value,e=Math.max(0,1-a/z);$('#cz').nextElementSibling.textContent=z+' K';$('#ca').nextElementSibling.textContent=a+' K';$('#cb').style.width=(e*100)+'%';$('#cl').textContent='η_C = '+fmt(e*100,1)+' %';
+   $('#co').innerHTML=`Zum Vergleich: Unser <b>ideales Kraftwerk</b> (Clausius-Rankine-Prozess, 823 K / 306 K) erreicht η = 43,1 %, ein reales Kraftwerk mit Verlusten noch weniger. Carnot ist die Obergrenze einer gedachten Maschine.`;};
+  el.querySelectorAll('input').forEach(i=>i.oninput=u);u();},
+ aufbau(el){el.innerHTML=`<p class="mut">Fahren Sie mit der Maus über das Diagramm oder tippen Sie hinein: Jeder Punkt ist ein Zustand.</p><div class="kp" id="ao">–</div>`;const cv=canvasIn(el,380);let m=null;
+  const draw=()=>{const r=plot(cv,{marks:m?[{x:m[0],y:m[1],c:'#1f5fbf'}]:[]});cv._r=r;};
+  const mv=e=>{const r=cv._r,b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const s=(x-r.L)/r.pw*r.xm,T=(r.T+r.ph-y)/r.ph*r.ym;if(s<0||s>r.xm||T<0||T>r.ym)return;m=[s,T];draw();$('#ao').innerHTML=`T = <b>${fmt(T)} K</b> (${fmt(T-K0)} °C) · s = <b>${fmt(s,2)} kJ/(kg·K)</b> · Bereich: <b>${region(s,T)}</b>`;};
+  cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);bindResize(draw);},
+ glocke(el){el.innerHTML=`<label class="rg">Wärme zuführen bei 100 bar <input type="range" min="0" max="1000" value="0" id="gv"><output></output></label><div class="kp" id="go"></div>`;const cv=canvasIn(el,380);
+  const r=kreis(100,550,0.05),P=r.path.slice(1).filter(q=>q.p>=99).map(q=>[q.s,q.T+K0]);
+  const len=[0];for(let i=1;i<P.length;i++)len.push(len[i-1]+Math.hypot((P[i][0]-P[i-1][0])/10,(P[i][1]-P[i-1][1])/900));
+  const draw=()=>{const f=+$('#gv').value/1000*len[len.length-1];let i=1;while(i<P.length-1&&len[i]<f)i++;const t=(f-len[i-1])/((len[i]-len[i-1])||1);const pt=[P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t];
+   $('#gv').nextElementSibling.textContent='';plot(cv,{lines:[{pts:P,c:'#1f5fbf',w:3}],marks:[{x:pt[0],y:pt[1],c:'#c0392b',r:7}],texts:[{x:0.9,y:430,t:'Flüssigkeit',b:1},{x:4.4,y:420,t:'Nassdampf',b:1},{x:8.3,y:620,t:'Heißdampf',b:1},{x:4.41,y:675,t:'K'}]});
+   $('#go').innerHTML=`T = <b>${fmt(pt[1])} K</b> · s = ${fmt(pt[0],2)} kJ/(kg·K) · <b>${region(pt[0],pt[1])}</b>`;};
+  $('#gv').oninput=draw;bindResize(draw);},
+ linien(el){const L=[['iso','Isobaren (p = konstant)','#1f5fbf'],['it','Isothermen (T = konstant)','#d35400'],['ie','Isentropen (s = konstant)','#27ae60'],['x','Linien gleichen Dampfgehalts x','#8e44ad']];
+  el.innerHTML=`<div class="btns">${L.map(l=>`<label class="ck" style="color:${l[2]}"><input type="checkbox" data-l="${l[0]}" checked> ${l[1]}</label>`).join('')}</div>`;const cv=canvasIn(el,400);
+  const draw=()=>{const on=k=>el.querySelector(`[data-l="${k}"]`).checked;const lines=[],texts=[];
+   if(on('iso'))for(const p of [0.05,1,20,100]){const r=kreis(p,600,0.05);const st=satP(p);const pts=[[st.sf,st.T+K0],[st.sg,st.T+K0]];for(let T=st.T+5;T<=600;T+=10){const q=steamPT(p,T);pts.push([q.s,T+K0]);}lines.push({pts,c:'#1f5fbf',w:2});texts.push({x:Math.min(9.6,pts[pts.length-1][0]),y:pts[pts.length-1][1]+12,t:String(p).replace('.',',')+' bar',c:'#1f5fbf'});}
+   if(on('it'))for(const T of [400,600,800])lines.push({pts:[[0,T],[10,T]],c:'#d35400',w:1.5,d:[6,4]});
+   if(on('ie'))for(const s of [2,4,6,8])lines.push({pts:[[s,0],[s,900]],c:'#27ae60',w:1.5,d:[6,4]});
+   if(on('x'))for(const x of [0.2,0.4,0.6,0.8])lines.push({pts:SAT.filter(r=>r[0]>=10).map(r=>[r[4]+x*(r[5]-r[4]),r[0]+K0]),c:'#8e44ad',w:1.3,d:[3,3]});
+   plot(cv,{lines,texts});};
+  el.querySelectorAll('input').forEach(i=>i.onchange=draw);bindResize(draw);},
+ schritte(el){const r=kreis(100,550,0.05),st=r.states,P=pfad(r),e=r.end;const p1=[st[2].s,st[2].T+K0],p2=[e.s,e.T+K0],p3=[st[0].s,st[0].T+K0];
+  const heat=P.slice(0,P.findIndex(p=>Math.abs(p[0]-p1[0])<1e-6&&Math.abs(p[1]-p1[1])<1e-6)+1);
+  const S=[{t:'Punkt 1: Schnittpunkt der 100-bar-Isobare mit 823 K.',l:[],m:[p1]},{t:'Punkt 2: senkrecht nach unten bis 306 K (Turbine, isentrop).',l:[[p1,p2]],m:[p1,p2]},{t:'Punkt 3: waagerecht nach links bis zur Siedelinie (Kondensator).',l:[[p1,p2],[p2,p3]],m:[p1,p2,p3]},{t:'Punkt 4 = Punkt 3: Die Pumpenarbeit ist vernachlässigbar klein.',l:[[p1,p2],[p2,p3]],m:[p1,p2,p3]},{t:'Zurück zu 1 entlang der 100-bar-Isobare: Siedelinie hoch, waagerecht verdampfen, steil überhitzen.',l:[[p1,p2],[p2,p3],heat],m:[p1,p2,p3]}];
+  let k=0;el.innerHTML=`<div class="btns"><button id="sb">← zurück</button><span id="sn" class="mut"></span><button id="sf">weiter →</button></div><div class="kp" id="so"></div>`;const cv=canvasIn(el,380);
+  const lab=['1','2','3 = 4'];
+  const draw=()=>{const s=S[k];plot(cv,{lines:[{pts:(()=>{const st_=satP(100),pts=[[st_.sf,st_.T+K0],[st_.sg,st_.T+K0]];for(let T=st_.T+5;T<=600;T+=10)pts.push([steamPT(100,T).s,T+K0]);return pts;})(),c:'#9bb4d8',w:1.5,d:[5,4]}].concat(s.l.map(pts=>({pts,c:'#c0392b',w:3}))),marks:s.m.map((m,i)=>({x:m[0],y:m[1],c:'#c0392b',lab:lab[i],dy:i?18:-8}))});
+   $('#so').innerHTML=`<b>Schritt ${k+1}:</b> ${s.t}`;$('#sn').textContent=` ${k+1} / ${S.length} `;};
+  $('#sb').onclick=()=>{k=Math.max(0,k-1);draw();};$('#sf').onclick=()=>{k=Math.min(S.length-1,k+1);draw();};bindResize(draw);},
+ dampfgehalt(el){const st=satP(0.05),T=st.T+K0;el.innerHTML=`<label class="rg">Entropie s bei 0,05 bar <input type="range" min="${st.sf}" max="${st.sg}" step="0.01" value="6.76" id="dv"><output></output></label><div class="btns"><button id="dt">Turbinenende unseres Kraftwerks (s = 6,76)</button></div><div class="kp" id="do"></div>`;const cv=canvasIn(el,380);
+  const draw=()=>{const s=+$('#dv').value,x=(s-st.sf)/(st.sg-st.sf);$('#dv').nextElementSibling.textContent=fmt(s,2);const s88=st.sf+0.88*(st.sg-st.sf);
+   plot(cv,{lines:[{pts:[[st.sf,T],[st.sg,T]],c:'#1f5fbf',w:3},{pts:[[s88,T-60],[s88,T+60]],c:'#27ae60',w:2,d:[5,4]}],marks:[{x:s,y:T,c:x<0.88?'#c0392b':'#27ae60',r:7}],texts:[{x:s88,y:T+75,t:'x = 0,88',c:'#27ae60'}]});
+   $('#do').innerHTML=`x = (${fmt(s,2)} − ${fmt(st.sf,2)}) / (${fmt(st.sg,2)} − ${fmt(st.sf,2)}) = <b>${fmt(x,2)}</b> → ${fmt(x*100)} % Dampf, <b>${fmt((1-x)*100)} % Wasser</b> ${x<0.88?'<span class="bad">– zu nass für die Turbinenschaufeln</span>':'<span class="ok">– unkritisch</span>'}`;};
+  $('#dv').oninput=draw;$('#dt').onclick=()=>{$('#dv').value=6.7585;draw();};bindResize(draw);},
+ flaechen(el){el.innerHTML=`<div class="btns"><button data-k="zu">q<sub>zu</sub></button><button data-k="ab">q<sub>ab</sub></button><button data-k="w">w<sub>t</sub></button></div><div class="kp" id="fo"></div>`;const cv=canvasIn(el,380);
+  const r=kreis(100,550,0.05),P=pfad(r),st=r.states,e=r.end;const s3=st[0].s,T3=st[0].T+K0,s1=st[2].s;let k='zu';
+  const heat=P.slice(0,P.findIndex(p=>Math.abs(p[0]-s1)<1e-6&&p[1]>800)+1);
+  const F={zu:{pts:[[s3,0]].concat(heat,[[s1,0]]),c:'rgba(192,57,43,.30)',t:'q<sub>zu</sub>: die ganze Fläche unter der Wärmezufuhr 4 → 1 bis 0 K.'},ab:{pts:[[s3,0],[s3,T3],[s1,T3],[s1,0]],c:'rgba(31,95,191,.30)',t:'q<sub>ab</sub>: das Rechteck unter der Kondensation 2 → 3 bis 0 K.'},w:{pts:heat.concat([[s1,T3]]),c:'rgba(39,174,96,.35)',t:'w<sub>t</sub> = q<sub>zu</sub> − q<sub>ab</sub>: die vom Prozess umschlossene Fläche.'}};
+  const draw=()=>{el.querySelectorAll('[data-k]').forEach(b=>b.classList.toggle('on',b.dataset.k===k));plot(cv,{fills:[F[k]],lines:[{pts:P,c:'#c0392b',w:3}],marks:[{x:s1,y:st[2].T+K0,lab:'1'},{x:e.s,y:e.T+K0,lab:'2',dy:18},{x:s3,y:T3,lab:'3 = 4',dy:18}]});$('#fo').innerHTML=F[k].t;};
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{k=b.dataset.k;draw();});bindResize(draw);},
+ zaehlen(el){el.innerHTML=`<p class="mut">Beispiel (nicht aus der Aufgabe): die Fläche unter einer schrägen Linie von (1 | 300 K) nach (4 | 500 K) bis 0 K.</p><label class="ck"><input type="checkbox" id="zz"> Kästchen markieren und zählen</label><div class="kp" id="zo"></div>`;const cv=canvasIn(el,360);
+  const R=[[1,0],[1,300],[4,500],[4,0]];
+  const draw=()=>{const z=$('#zz').checked?zellen(R):[];plot(cv,{dome:false,xmax:6,ymax:600,fills:[{pts:R,c:'rgba(192,57,43,.22)'}],cells:z.map(q=>({...q,c:zcol(q)})),lines:[{pts:R.concat([R[0]]),c:'#c0392b',w:2}]});
+   const A=flaeche(R);$('#zo').innerHTML=z.length?`${z.filter(q=>q.v===1).length} ganze (dunkel) + ${z.filter(q=>q.v<1).length} angeschnittene (hell, je halb) = <b>${fmt(zsum(z),1)} Kästchen</b> ≈ ${fmt(zsum(z)*25)} kJ/kg · genau: ${fmt(A)} kJ/kg (${fmt(A/25,1)} Kästchen)`:'Setze den Haken, um zu sehen, welche Kästchen nach der Regel zählen.';};
+  $('#zz').onchange=draw;bindResize(draw);}
+};
+W.flaeche=el=>W.rechteck(el,{T:373,ds:6.06,s0:1.30,zaehl:true,presets:[{n:'Verdampfen bei 1 bar',T:373,ds:6.06,s0:1.30},{n:'Verdampfen bei 100 bar',T:584,ds:2.26,s0:3.36}]});
+document.querySelectorAll('[data-w]').forEach(el=>W[el.dataset.w](el));
+
+}</script></body></html>
