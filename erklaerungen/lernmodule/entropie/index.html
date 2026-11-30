@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lernmodul: Entropie: warum das Kraftwerk Wärme abgeben muss – Thermische Kraftwerke</title><style>
+/* VOICE  ruhig, schulisch, wie die übrigen Seiten der Reihe
+   IDEA   die Folie aus dem Unterricht, die sich selbst erklärt und zwischendurch nachfragt
+   PICTURE das Blockschaltbild, das sich synchron zur Stimme aufbaut; Quizfragen erscheinen im Player
+   COLOUR/TYPE Farben und Schrift der Website (Tinte #1d2430, Bauteilfarben der Folie)
+   LAYOUT Navigation der Reihe, Player oben, darunter die Schrittliste */
+:root{color-scheme:light;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--soft:#f4f7fa;--blue:#1f5fbf;--ok:#1e8449;--bad:#b03a2e;--q:#8e44ad}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(4vw,14px);background:#1d2430;color:#fff;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.sn a{color:#fff;text-decoration:none}.sn .home{font-weight:700;margin-right:6px}
+.snk{display:flex;flex-wrap:wrap;gap:6px 14px}.kg{display:inline-flex;align-items:center;gap:4px}
+.kl{font-size:12px;color:#b9c6d6;margin-right:2px}
+.abn{display:inline-block;min-width:28px;text-align:center;padding:3px 6px;border:1px solid #5b6675;border-radius:5px}
+.abn:hover{border-color:#fff}.abn.on{background:#fff;color:#1d2430!important;font-weight:700}
+header{padding:18px max(5vw,16px) 12px}header .k{color:var(--mut);font-size:14px}
+h1{margin:4px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.frei{background:#f8f3fb;border-left:5px solid #8e44ad;padding:8px 12px;border-radius:4px;max-width:980px;font-size:16px}
+main{max-width:1040px;margin:0 auto;padding:6px max(4vw,14px) 50px}
+/* Player */
+.player{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(29,36,48,.06)}
+.stage{position:relative;aspect-ratio:16/9;background:#fff;cursor:pointer}
+.stage[hidden]{display:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.stage img.on{opacity:1}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;background:rgba(29,36,48,.86);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.big[hidden]{display:none}
+/* Quizfeld im Player: ersetzt das Bild, wächst bei Bedarf */
+.qp{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,3vw,34px) clamp(14px,4vw,48px);background:var(--soft)}
+.qp[hidden]{display:none}
+.qk{font-size:14px;font-weight:700;color:var(--q);margin-bottom:4px}
+.qp h3{margin:0 0 12px;font-size:clamp(18px,2.2vw,22px);line-height:1.3}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.opt{font:inherit;font-size:16px;text-align:left;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.r{border-color:var(--ok);background:#eaf5ee;font-weight:600}.opt.f{border-color:var(--bad);background:#fbeeec}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:16px}.fb[hidden]{display:none}
+.fb.r{background:#eaf5ee;border-left:4px solid var(--ok)}.fb.f{background:#fbeeec;border-left:4px solid var(--bad)}
+.qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.qa button,.ctl button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+.qa button.main,.ctl button.main{background:var(--ink);color:#fff;font-weight:600}
+.qa button[hidden]{display:none}
+.qa .skip{border-color:transparent;color:var(--mut);text-decoration:underline;padding-inline:6px}
+.score b{font-size:clamp(26px,4vw,36px);display:block;line-height:1.1}
+.res{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:15px}
+.res li::before{content:attr(data-m);display:inline-block;width:1.4em;font-weight:700}
+.res .r::before{color:var(--ok)}.res .f::before,.res .o::before{color:var(--bad)}.res .o{color:var(--mut)}
+.cap{min-height:5.2em;padding:12px 16px;background:var(--soft);border-top:1px solid var(--line);font-size:17px}
+.cap[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.ctl button.main{min-width:112px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;white-space:nowrap;margin-left:auto}
+.track{display:flex;gap:3px;padding:0 12px 12px;align-items:center}
+.track button{flex:1 1 0;height:14px;border:0;border-radius:3px;background:#e3e8ef;padding:0;cursor:pointer;position:relative;overflow:hidden}
+.track button i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+.track .qm{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--q)}
+.track .qm.done{background:var(--q)}
+/* Schritte */
+.ch{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.ch button{width:100%;text-align:left;font:inherit;font-size:15px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-left:6px solid var(--c,#1d2430);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.ch button b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.ch button.on{border-color:var(--ink);border-left-color:var(--c,#1d2430);background:var(--soft);font-weight:700}
+.tip{color:var(--mut);font-size:15px;margin:10px 0 0}
+.fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
+.fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.cap{font-size:16px}.big{width:68px;height:68px;font-size:26px}.time{margin-left:0;width:100%}.qp{aspect-ratio:auto;min-height:56vw}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style></head><body>
+<div class="sn"><a class="home" href="../../../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg"><span class="kl">K1</span><a class="abn" href="../../ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="../../ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg"><span class="kl">K2</span><a class="abn" href="../../ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="../../ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg"><span class="kl">K3</span><a class="abn" href="../../ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="../../ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="../../ab7.html" title="AB 7: Technische Arbeit aus dem T-s-Diagramm">7</a></span><span class="kg"><span class="kl">K4</span><a class="abn" href="../../ab8.html" title="AB 8: Vom Brennstoff zur Steckdose">8</a><a class="abn" href="../../ab9.html" title="AB 9: Kraftwerke in der Region">9</a><a class="abn" href="../../ab10.html" title="AB 10: Mehr Strom aus derselben Kohle">10</a></span><span class="kg"><span class="kl">K5</span><a class="abn" href="../../ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="../../ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="../../ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="../../zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div>
+<header><div class="k">Zusatzmaterial · Kapitel 2 · passt zu AB 4</div><h1>Entropie: warum das Kraftwerk Wärme abgeben muss</h1>
+<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zu den Folien an (ca. 3½ Minuten). Am Ende stellt Ihnen das Video 8 Quizfragen. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
+<main>
+<div class="player">
+ <div class="stage" id="stage">
+  <img src="bild0.jpg" alt="Folie: Einleitung – Warum Abwärme?" class="on">
+  <img src="bild1.jpg" alt="Folie: Unordnung – Schrödinger">
+  <img src="bild2.jpg" alt="Folie: Das Chaos nimmt zu – Clausius">
+  <img src="bild3.jpg" alt="Folie: Zahl der Möglichkeiten – Boltzmann">
+  <img src="bild4.jpg" alt="Folie: Entwertete Energie – Kelvin">
+  <img src="bild5.jpg" alt="Folie: Pfeil der Zeit – Eddington">
+  <img src="bild6.jpg" alt="Folie: Fehlende Information – von Neumann">
+  <img src="bild7.jpg" alt="Folie: Hilft nicht weiter – rechnen können">
+  <img src="bild8.jpg" alt="Folie: Eine Zustandsgröße – wie T">
+  <img src="bild9.jpg" alt="Folie: An jedem Punkt – fester Wert">
+  <img src="bild10.jpg" alt="Folie: Nach einem Umlauf – Änderung null">
+  <img src="bild11.jpg" alt="Folie: Nur rein, nie raus? – kein Kreisprozess">
+  <img src="bild12.jpg" alt="Folie: Merksatz – rein = raus">
+  <img src="bild13.jpg" alt="Folie: Definition – ds = δqrev / T">
+  <img src="bild14.jpg" alt="Folie: Konstante Temperatur – Δs = q / T">
+  <img src="bild15.jpg" alt="Folie: Einheit und Richtung – Wärme zu / ab">
+  <img src="bild16.jpg" alt="Folie: Zweiter Hauptsatz – ΔS ≥ 0">
+  <img src="bild17.jpg" alt="Folie: Nicht zu vernichten – Eigenschaft 2">
+  <img src="bild18.jpg" alt="Folie: Dampferzeuger – 4 → 1 · Wärme rein">
+  <img src="bild19.jpg" alt="Folie: Turbine und Pumpe – Arbeit">
+  <img src="bild20.jpg" alt="Folie: Kondensator – 2 → 3 · Wärme raus">
+  <img src="bild21.jpg" alt="Folie: Folgerung – qab = T · Δs">
+  <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
+ </div>
+ <div class="qp" id="qp" hidden aria-live="polite"></div>
+ <div class="ctl">
+  <button type="button" id="prev" aria-label="Vorheriger Schritt">⏮</button>
+  <button type="button" id="play" class="main">▶ Abspielen</button>
+  <button type="button" id="next" aria-label="Nächster Schritt">⏭</button>
+  <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
+  <span class="time" id="time">0:00 / 3:40</span>
+ </div>
+ <div class="track" id="track"></div>
+ <div class="cap" id="cap" aria-live="polite"></div>
+</div>
+<ol class="ch" id="ch"></ol>
+<p class="tip">Der violette Punkt am Ende der Leiste zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: Schritt zurück/vor.</p>
+</main>
+<div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab4.html#e2">AB 4: Die Hauptsätze anwenden →</a></div>
+<footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
+<script>{
+const SEG=[
+ {t:"Einleitung",s:"Warum Abwärme?",img:0,c:"#1d2430",d:15.2,
+  x:"In der Energiebilanz eines Kraftwerks sieht man: Mehr als die Hälfte der Energie geht als Abwärme weg. Warum ist das so? Um das zu verstehen, brauchen wir die Entropie. Wenn man nachschlägt, was Entropie ist, findet man viele berühmte Antworten."},
+ {t:"Unordnung",s:"Schrödinger",img:1,c:"#c9a6dd",d:6.4,
+  x:"Erwin Schrödinger sprach 1944 von der Neigung, von Ordnung in Unordnung überzugehen."},
+ {t:"Das Chaos nimmt zu",s:"Clausius",img:2,c:"#c9a6dd",d:8.2,
+  x:"Rudolf Clausius, der den Begriff erfunden hat, schrieb 1865: Die Entropie der Welt strebt einem Maximum zu."},
+ {t:"Zahl der Möglichkeiten",s:"Boltzmann",img:3,c:"#c9a6dd",d:7.6,
+  x:"Ludwig Boltzmann deutete sie 1877 als Zahl der Möglichkeiten, wie die Teilchen angeordnet sein können."},
+ {t:"Entwertete Energie",s:"Kelvin",img:4,c:"#c9a6dd",d:5.4,
+  x:"Lord Kelvin sprach 1852 von der Zerstreuung mechanischer Energie."},
+ {t:"Pfeil der Zeit",s:"Eddington",img:5,c:"#c9a6dd",d:6.4,
+  x:"Arthur Eddington nannte sie 1928 den Pfeil der Zeit: Die Entropie gibt der Zeit eine Richtung."},
+ {t:"Fehlende Information",s:"von Neumann",img:6,c:"#c9a6dd",d:7.0,
+  x:"Und John von Neumann soll um 1948 gesagt haben: Niemand weiß, was Entropie wirklich ist."},
+ {t:"Hilft nicht weiter",s:"rechnen können",img:7,c:"#1d2430",d:7.5,
+  x:"Das stimmt alles. Aber für unser Kraftwerk hilft es uns nicht weiter. Wir brauchen einen Begriff, mit dem wir rechnen können."},
+ {t:"Eine Zustandsgröße",s:"wie T",img:8,c:"#f2d48a",d:7.9,
+  x:"Deshalb betrachten wir die Entropie ganz nüchtern: Sie ist eine Zustandsgröße – genau wie die Temperatur. Vergleichen wir beide."},
+ {t:"An jedem Punkt",s:"fester Wert",img:9,c:"#f2d48a",d:11.3,
+  x:"An jedem Punkt hat die Entropie einen festen Wert. Am Punkt 1 zum Beispiel sind es 550 °C und 6,76 kJ/(kg·K)."},
+ {t:"Nach einem Umlauf",s:"Änderung null",img:10,c:"#f2d48a",d:6.3,
+  x:"Nach einem Umlauf hat sie wieder denselben Wert. Ihre Änderung über einen ganzen Umlauf ist also null."},
+ {t:"Nur rein, nie raus?",s:"kein Kreisprozess",img:11,c:"#f2d48a",d:13.8,
+  x:"Und jetzt der entscheidende Punkt: Würde die Temperatur bei jedem Umlauf steigen, würde die Anlage überhitzen. Genauso bei der Entropie: Würde sie bei jedem Umlauf steigen, würde der Zustand davonlaufen. Das wäre kein Kreisprozess mehr."},
+ {t:"Merksatz",s:"rein = raus",img:12,c:"#a9c4ea",d:4.9,
+  x:"Also gilt: Was in einem Umlauf hineinkommt, muss im selben Umlauf auch wieder hinaus."},
+ {t:"Definition",s:"ds = δq<sub>rev</sub> / T",img:13,c:"#f2d48a",d:13.5,
+  x:"Wie ist die Entropie definiert? Für einen idealen, also reversiblen Prozess gilt: ds = δq<sub>rev</sub> / T. Die Änderung der Entropie ist die übertragene Wärme geteilt durch die absolute Temperatur."},
+ {t:"Konstante Temperatur",s:"Δs = q / T",img:14,c:"#f2d48a",d:5.5,
+  x:"Wenn die Temperatur konstant bleibt, wird es noch einfacher: Δs = q / T."},
+ {t:"Einheit und Richtung",s:"Wärme zu / ab",img:15,c:"#f2d48a",d:13.6,
+  x:"Die spezifische Entropie hat die Einheit kJ/(kg·K), und die Temperatur setzen wir immer in Kelvin ein. Wird Wärme zugeführt, steigt die Entropie. Wird Wärme abgeführt, sinkt sie."},
+ {t:"Zweiter Hauptsatz",s:"ΔS ≥ 0",img:16,c:"#e8a49c",d:15.6,
+  x:"Dazu kommen zwei wichtige Eigenschaften. Erstens: In einem abgeschlossenen System, also ohne Austausch von Wärme und Masse mit der Umgebung, wird die Entropie nie kleiner: ΔS ≥ 0. Sie bleibt gleich oder sie wächst. Das ist der zweite Hauptsatz der Thermodynamik."},
+ {t:"Nicht zu vernichten",s:"Eigenschaft 2",img:17,c:"#e8a49c",d:12.6,
+  x:"Zweitens: Entropie kann nicht vernichtet werden. Sie kann neu entstehen, zum Beispiel durch Reibung oder wenn Wärme von warm nach kalt fließt, und sie kann mit Wärme weitergegeben werden. Aber verschwinden kann sie nicht."},
+ {t:"Dampferzeuger",s:"4 → 1 · Wärme rein",img:18,c:"#e8a49c",d:10.8,
+  x:"Was folgt daraus für unser Kraftwerk? Im Dampferzeuger, von Punkt 4 nach Punkt 1, fließt Wärme hinein. Mit der Wärme kommt Entropie in den Kreislauf – die Entropie steigt."},
+ {t:"Turbine und Pumpe",s:"Arbeit",img:19,c:"#9fd0ad",d:8.8,
+  x:"In der Turbine und in der Pumpe fließt Arbeit. Arbeit trägt aber keine Entropie. Im idealen Fall bleibt die Entropie hier gleich."},
+ {t:"Kondensator",s:"2 → 3 · Wärme raus",img:20,c:"#a9c4ea",d:12.0,
+  x:"Die Entropie muss den Kreislauf aber wieder verlassen – vernichten können wir sie nicht. Also bleibt nur ein Weg: Wir müssen sie mit Wärme abgeben. Genau das passiert im Kondensator, von Punkt 2 nach Punkt 3."},
+ {t:"Folgerung",s:"q<sub>ab</sub> = T · Δs",img:21,c:"#1d2430",d:20.0,
+  x:"Die Menge an Entropie, die hinaus muss, liegt fest. Die Wärme, die wir dafür abgeben müssen, ist q<sub>ab</sub> = T · Δs. Das heißt: Je niedriger die Temperatur im Kondensator, desto weniger Wärme verlieren wir dabei. Deshalb wird im Kondensator ein Vakuum erzeugt und mit möglichst kaltem Wasser gekühlt."}
+];
+/* Fragen: a = nach welchem Schritt sie kommen; erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
+const Q=[
+ {a:21,q:"Warum helfen uns die berühmten Deutungen (Unordnung, Pfeil der Zeit …) im Kraftwerk nicht weiter?",
+  o:["Mit ihnen kann man nicht rechnen.", "Sie sind alle falsch.", "Sie gelten nur für Gase.", "Sie widersprechen dem ersten Hauptsatz."],
+  e:"Die Deutungen stimmen, aber für das Kraftwerk brauchen wir eine Größe, mit der wir rechnen können."},
+ {a:21,q:"Wie groß ist die Änderung der Entropie des Wassers über einen ganzen Umlauf?",
+  o:["Null", "Positiv – sie wächst mit jedem Umlauf", "Negativ – sie sinkt mit jedem Umlauf", "6,76 kJ/(kg·K)"],
+  e:"Die Entropie ist eine Zustandsgröße: Nach einem Umlauf hat sie wieder denselben Wert, die Änderung ist null."},
+ {a:21,q:"Wie berechnet man die Entropieänderung bei konstanter Temperatur?",
+  o:["Δs = q / T mit T in Kelvin", "Δs = q · T", "Δs = q / T mit T in °C", "Δs = w / T"],
+  e:"Bei konstanter Temperatur gilt Δs = q / T. Die Temperatur muss als absolute Temperatur in Kelvin eingesetzt werden."},
+ {a:21,q:"Was passiert mit der Entropie des Wassers, wenn ihm Wärme zugeführt wird?",
+  o:["Sie steigt.", "Sie sinkt.", "Sie bleibt gleich.", "Sie wird null."],
+  e:"Wärme zu: s steigt. Wärme ab: s sinkt."},
+ {a:21,q:"Was besagt der zweite Hauptsatz für ein abgeschlossenes System?",
+  o:["Die Entropie wird nie kleiner – sie bleibt gleich oder wächst.", "Die Entropie bleibt immer gleich.", "Die Entropie wird immer kleiner.", "Die Energie wird immer kleiner."],
+  e:"In einem abgeschlossenen System gilt ΔS ≥ 0."},
+ {a:21,q:"Wie kann die Entropie den Wasser-Dampf-Kreislauf wieder verlassen?",
+  o:["Nur mit der abgeführten Wärme im Kondensator", "Mit der Arbeit, die die Turbine abgibt", "Sie wird in der Speisewasserpumpe vernichtet", "Gar nicht – sie sammelt sich im Wasser"],
+  e:"Arbeit trägt keine Entropie, und vernichten lässt sie sich nicht. Bleibt nur die Wärmeabgabe im Kondensator."},
+ {a:21,q:"Warum kühlt man den Kondensator möglichst stark (Vakuum, kaltes Kühlwasser)?",
+  o:["Weil bei niedrigerer Temperatur weniger Wärme abgegeben werden muss: q_ab = T · Δs.", "Damit dort die Entropie vernichtet wird.", "Damit die Speisewasserpumpe weniger Arbeit braucht.", "Damit das Wasser schneller verdampft."],
+  e:"Die Entropie, die hinaus muss, liegt fest. Je kleiner T, desto kleiner die Wärme q_ab = T · Δs, die verloren geht."},
+ {a:21,q:"Welche Aussage über die Turbine stimmt (idealer Fall)?",
+  o:["Arbeit trägt keine Entropie – die Entropie bleibt gleich.", "Die Turbine gibt mit der Arbeit Entropie ab.", "In der Turbine steigt die Entropie stark.", "Die Turbine vernichtet Entropie."],
+  e:"Im idealen Fall bleibt die Entropie in Turbine und Pumpe gleich: Arbeit transportiert keine Entropie."}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const imgs=[...document.querySelectorAll('#stage img')];
+const au=new Audio();au.preload="auto";
+let cur=0,playing=false,gapT=null,inQuiz=false;
+let ans=Q.map(()=>null);            /* null = offen, true/false = Ergebnis */
+const TOT=SEG.reduce((a,s)=>a+s.d,0);
+const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+$("track").innerHTML=SEG.map((s,i)=>`<button type="button" style="flex-grow:${s.d}" aria-label="Schritt ${i+1}: ${s.t}"><i></i></button>`+
+ (Q.some(q=>q.a===i)?`<span class="qm" data-seg="${i}" title="Quizfrage"></span>`:"")).join("");
+$("ch").innerHTML=SEG.map((s,i)=>`<li><button type="button" style="--c:${s.c}"><b>${i+1} · ${s.s}</b>${s.t}</button></li>`).join("");
+const bars=[...document.querySelectorAll("#track i")],chs=[...document.querySelectorAll("#ch button")],qms=[...document.querySelectorAll(".qm")];
+function show(i){
+ imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));
+ chs.forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});
+ $("cap").innerHTML=SEG[i].x;
+}
+function upd(){
+ const t=au.currentTime||0;
+ bars.forEach((b,k)=>b.style.width=k<cur?"100%":k>cur?"0":Math.min(100,t/SEG[k].d*100)+"%");
+ const done=SEG.slice(0,cur).reduce((a,s)=>a+s.d,0)+Math.min(t,SEG[cur].d);
+ $("time").textContent=fmt(done)+" / "+fmt(TOT);
+ qms.forEach(m=>m.classList.toggle("done",Q.every((q,n)=>q.a!==+m.dataset.seg||ans[n]!==null)));
+}
+function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;
+ ["play","prev","next"].forEach(id=>$(id).disabled=inQuiz);}
+function closeQuiz(){inQuiz=false;$("qp").hidden=true;$("stage").hidden=false;$("cap").hidden=$("ccBtn").getAttribute("aria-pressed")!=="true";setBtn()}
+function go(i,autoplay){
+ clearTimeout(gapT);if(inQuiz)closeQuiz();
+ cur=Math.max(0,Math.min(SEG.length-1,i));
+ au.src="ton"+cur+".mp3";show(cur);upd();
+ if(autoplay){au.play().then(()=>{playing=true;setBtn()}).catch(()=>{playing=false;setBtn()})}
+ else{playing=false;setBtn()}
+}
+function toggle(){
+ if(inQuiz)return;
+ if(playing){au.pause();clearTimeout(gapT);playing=false;setBtn();return}
+ if(!au.src)go(cur,true);
+ else au.play().then(()=>{playing=true;setBtn()}).catch(()=>{});
+}
+function openPanel(html){
+ inQuiz=true;playing=false;au.pause();
+ $("stage").hidden=true;$("cap").hidden=true;$("qp").hidden=false;$("qp").innerHTML=html;setBtn();
+ const f=$("qp").querySelector("button");if(f)f.focus({preventScroll:true});
+ $("qp").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* stellt alle offenen Fragen nach Schritt seg nacheinander, dann then() */
+function askAfter(seg,then){
+ const open=Q.map((q,n)=>n).filter(n=>Q[n].a===seg&&ans[n]===null);
+ if(!open.length){then();return}
+ const n=open[0],q=Q[n],last=open.length===1;
+ openPanel(`<div class="qk">Quizfrage ${n+1} von ${Q.length}</div><h3>${esc(q.q)}</h3><div class="opts">${
+  shuffle(q.o.map((a,k)=>({a,k}))).map(o=>`<button type="button" class="opt" data-k="${o.k}">${esc(o.a)}</button>`).join("")
+ }</div><div class="fb" hidden></div><div class="qa"><button type="button" class="main" id="qGo" hidden>${last&&seg<SEG.length-1?"Weiter im Video ▶":"Weiter ▶"}</button><button type="button" class="skip" id="qSkip">Frage überspringen</button></div>`);
+ const fb=$("qp").querySelector(".fb");
+ $("qp").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.k==="0";ans[n]=ok;
+  $("qp").querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.k==="0")o.classList.add("r")});
+  if(!ok)b.classList.add("f");
+  fb.className="fb "+(ok?"r":"f");fb.hidden=false;
+  fb.innerHTML="<b>"+(ok?"Richtig.":"Nicht ganz.")+"</b> "+esc(q.e);
+  $("qSkip").hidden=true;$("qGo").hidden=false;$("qGo").focus({preventScroll:true});upd();
+ });
+ $("qSkip").onclick=()=>{ans[n]=false;upd();askAfter(seg,then)};
+ $("qGo").onclick=()=>askAfter(seg,then);
+}
+function finish(){
+ const r=ans.filter(a=>a===true).length;
+ const msg=r===Q.length?"Sehr gut – Sie haben alles sicher verstanden.":
+  r>=Math.ceil(Q.length*0.7)?"Gut gemacht! Schauen Sie sich die Schritte zu den falschen Antworten noch einmal an.":
+  "Schauen Sie sich das Video noch einmal an und versuchen Sie es dann erneut.";
+ openPanel(`<div class="qk">Auswertung</div><div class="score"><b>${r} von ${Q.length} richtig</b><p style="margin:6px 0 0">${msg}</p></div>
+ <ul class="res">${Q.map((q,n)=>`<li class="${ans[n]===true?"r":ans[n]===false?"f":"o"}" data-m="${ans[n]===true?"✓":ans[n]===false?"✗":"–"}">${esc(q.q)}${ans[n]===null?" <i>(nicht beantwortet)</i>":""}</li>`).join("")}</ul>
+ <div class="qa"><button type="button" class="main" id="again">↺ Video und Quiz neu starten</button><button type="button" id="close">Zum Video</button></div>`);
+ $("again").onclick=()=>{ans=Q.map(()=>null);go(0,true)};
+ $("close").onclick=()=>{closeQuiz();upd()};
+}
+au.addEventListener("timeupdate",upd);
+au.addEventListener("ended",()=>{
+ playing=false;setBtn();
+ const seg=cur;
+ askAfter(seg,()=>{
+  if(seg<SEG.length-1){ if(inQuiz)go(seg+1,true); else gapT=setTimeout(()=>go(seg+1,true),500) }
+  else{upd();bars.forEach(b=>b.style.width="100%");finish()}
+ });
+});
+$("play").onclick=toggle;$("big").onclick=e=>{e.stopPropagation();toggle()};$("stage").onclick=toggle;
+$("prev").onclick=()=>go(cur-1,playing);$("next").onclick=()=>go(cur+1,playing);
+document.querySelectorAll("#track button").forEach((b,i)=>b.onclick=()=>go(i,true));
+chs.forEach((b,i)=>b.onclick=()=>go(i,true));
+$("ccBtn").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);if(!inQuiz)$("cap").hidden=!on};
+document.addEventListener("keydown",e=>{
+ if(inQuiz||e.target.closest("button,input,a,textarea"))return;
+ if(e.key===" "){e.preventDefault();toggle()}
+ else if(e.key==="ArrowRight")go(cur+1,playing);
+ else if(e.key==="ArrowLeft")go(cur-1,playing);
+});
+show(0);upd();
+}</script>
+</body></html>

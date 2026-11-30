@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lernmodul: Enthalpie: die Energie im Arbeitsmedium – Thermische Kraftwerke</title><style>
+/* VOICE  ruhig, schulisch, wie die übrigen Seiten der Reihe
+   IDEA   die Folie aus dem Unterricht, die sich selbst erklärt und zwischendurch nachfragt
+   PICTURE das Blockschaltbild, das sich synchron zur Stimme aufbaut; Quizfragen erscheinen im Player
+   COLOUR/TYPE Farben und Schrift der Website (Tinte #1d2430, Bauteilfarben der Folie)
+   LAYOUT Navigation der Reihe, Player oben, darunter die Schrittliste */
+:root{color-scheme:light;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--soft:#f4f7fa;--blue:#1f5fbf;--ok:#1e8449;--bad:#b03a2e;--q:#8e44ad}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(4vw,14px);background:#1d2430;color:#fff;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.sn a{color:#fff;text-decoration:none}.sn .home{font-weight:700;margin-right:6px}
+.snk{display:flex;flex-wrap:wrap;gap:6px 14px}.kg{display:inline-flex;align-items:center;gap:4px}
+.kl{font-size:12px;color:#b9c6d6;margin-right:2px}
+.abn{display:inline-block;min-width:28px;text-align:center;padding:3px 6px;border:1px solid #5b6675;border-radius:5px}
+.abn:hover{border-color:#fff}.abn.on{background:#fff;color:#1d2430!important;font-weight:700}
+header{padding:18px max(5vw,16px) 12px}header .k{color:var(--mut);font-size:14px}
+h1{margin:4px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.frei{background:#f8f3fb;border-left:5px solid #8e44ad;padding:8px 12px;border-radius:4px;max-width:980px;font-size:16px}
+main{max-width:1040px;margin:0 auto;padding:6px max(4vw,14px) 50px}
+/* Player */
+.player{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(29,36,48,.06)}
+.stage{position:relative;aspect-ratio:16/9;background:#fff;cursor:pointer}
+.stage[hidden]{display:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.stage img.on{opacity:1}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;background:rgba(29,36,48,.86);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.big[hidden]{display:none}
+/* Quizfeld im Player: ersetzt das Bild, wächst bei Bedarf */
+.qp{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center;padding:clamp(14px,3vw,34px) clamp(14px,4vw,48px);background:var(--soft)}
+.qp[hidden]{display:none}
+.qk{font-size:14px;font-weight:700;color:var(--q);margin-bottom:4px}
+.qp h3{margin:0 0 12px;font-size:clamp(18px,2.2vw,22px);line-height:1.3}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.opt{font:inherit;font-size:16px;text-align:left;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.r{border-color:var(--ok);background:#eaf5ee;font-weight:600}.opt.f{border-color:var(--bad);background:#fbeeec}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:16px}.fb[hidden]{display:none}
+.fb.r{background:#eaf5ee;border-left:4px solid var(--ok)}.fb.f{background:#fbeeec;border-left:4px solid var(--bad)}
+.qa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.qa button,.ctl button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:6px 14px;border:1px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+.qa button.main,.ctl button.main{background:var(--ink);color:#fff;font-weight:600}
+.qa button[hidden]{display:none}
+.qa .skip{border-color:transparent;color:var(--mut);text-decoration:underline;padding-inline:6px}
+.score b{font-size:clamp(26px,4vw,36px);display:block;line-height:1.1}
+.res{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:4px;font-size:15px}
+.res li::before{content:attr(data-m);display:inline-block;width:1.4em;font-weight:700}
+.res .r::before{color:var(--ok)}.res .f::before,.res .o::before{color:var(--bad)}.res .o{color:var(--mut)}
+.cap{min-height:5.2em;padding:12px 16px;background:var(--soft);border-top:1px solid var(--line);font-size:17px}
+.cap[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.ctl button.main{min-width:112px}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;white-space:nowrap;margin-left:auto}
+.track{display:flex;gap:3px;padding:0 12px 12px;align-items:center}
+.track button{flex:1 1 0;height:14px;border:0;border-radius:3px;background:#e3e8ef;padding:0;cursor:pointer;position:relative;overflow:hidden}
+.track button i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+.track .qm{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--q)}
+.track .qm.done{background:var(--q)}
+/* Schritte */
+.ch{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.ch button{width:100%;text-align:left;font:inherit;font-size:15px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-left:6px solid var(--c,#1d2430);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.ch button b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.ch button.on{border-color:var(--ink);border-left-color:var(--c,#1d2430);background:var(--soft);font-weight:700}
+.tip{color:var(--mut);font-size:15px;margin:10px 0 0}
+.fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
+.fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.cap{font-size:16px}.big{width:68px;height:68px;font-size:26px}.time{margin-left:0;width:100%}.qp{aspect-ratio:auto;min-height:56vw}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style></head><body>
+<div class="sn"><a class="home" href="../../../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg"><span class="kl">K1</span><a class="abn" href="../../ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="../../ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg"><span class="kl">K2</span><a class="abn" href="../../ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="../../ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg"><span class="kl">K3</span><a class="abn" href="../../ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="../../ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="../../ab7.html" title="AB 7: Technische Arbeit aus dem T-s-Diagramm">7</a></span><span class="kg"><span class="kl">K4</span><a class="abn" href="../../ab8.html" title="AB 8: Vom Brennstoff zur Steckdose">8</a><a class="abn" href="../../ab9.html" title="AB 9: Kraftwerke in der Region">9</a><a class="abn" href="../../ab10.html" title="AB 10: Mehr Strom aus derselben Kohle">10</a></span><span class="kg"><span class="kl">K5</span><a class="abn" href="../../ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="../../ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="../../ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="../../zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div>
+<header><div class="k">Zusatzmaterial · Kapitel 2 · passt zu AB 3</div><h1>Enthalpie: die Energie im Arbeitsmedium</h1>
+<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zu den Folien an (ca. 2 Minuten). Am Ende stellt Ihnen das Video 7 Quizfragen. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
+<main>
+<div class="player">
+ <div class="stage" id="stage">
+  <img src="bild0.jpg" alt="Folie: Einleitung – Was ist Enthalpie?" class="on">
+  <img src="bild1.jpg" alt="Folie: Zwei Teile – H = U + p · V">
+  <img src="bild2.jpg" alt="Folie: Pro Kilogramm – h = H / m">
+  <img src="bild3.jpg" alt="Folie: Innere Energie U – 1. Teil">
+  <img src="bild4.jpg" alt="Folie: Verschiebearbeit p · V – 2. Teil">
+  <img src="bild5.jpg" alt="Folie: Innere Energie genauer – vier Anteile">
+  <img src="bild6.jpg" alt="Folie: Bewegung der Teilchen – → Temperatur">
+  <img src="bild7.jpg" alt="Folie: Anziehung der Teilchen – → Aggregatzustand">
+  <img src="bild8.jpg" alt="Folie: Chemische Bindungen – → Energie der Kohle">
+  <img src="bild9.jpg" alt="Folie: Atomkerne – → Kernenergie">
+  <img src="bild10.jpg" alt="Folie: Nur Änderungen zählen – Zusammenfassung">
+  <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
+ </div>
+ <div class="qp" id="qp" hidden aria-live="polite"></div>
+ <div class="ctl">
+  <button type="button" id="prev" aria-label="Vorheriger Schritt">⏮</button>
+  <button type="button" id="play" class="main">▶ Abspielen</button>
+  <button type="button" id="next" aria-label="Nächster Schritt">⏭</button>
+  <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
+  <span class="time" id="time">0:00 / 2:10</span>
+ </div>
+ <div class="track" id="track"></div>
+ <div class="cap" id="cap" aria-live="polite"></div>
+</div>
+<ol class="ch" id="ch"></ol>
+<p class="tip">Der violette Punkt am Ende der Leiste zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: Schritt zurück/vor.</p>
+</main>
+<div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab3.html#e4">AB 3: Die Sprache der Thermodynamik →</a></div>
+<footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
+<script>{
+const SEG=[
+ {t:"Einleitung",s:"Was ist Enthalpie?",img:0,c:"#1d2430",d:9.2,
+  x:"Jetzt kommen wir zur Enthalpie. In einfacher Sprache: Die Enthalpie ist die Energie, die im Arbeitsmedium steckt – bei uns also im Wasser und im Dampf."},
+ {t:"Zwei Teile",s:"H = U + p · V",img:1,c:"#f2d48a",d:4.4,
+  x:"Sie setzt sich aus zwei Teilen zusammen: H = U + p · V."},
+ {t:"Pro Kilogramm",s:"h = H / m",img:2,c:"#f2d48a",d:9.8,
+  x:"Im Kraftwerk rechnen wir pro Kilogramm. Deshalb nehmen wir die spezifische Enthalpie: h = H / m, in kJ/kg."},
+ {t:"Innere Energie U",s:"1. Teil",img:3,c:"#e8a49c",d:11.0,
+  x:"Der erste Teil, U, ist die innere Energie. Das ist die Energie, die in den Teilchen selbst steckt. Im Kraftwerk merkt man sie an der Temperatur und am Aggregatzustand."},
+ {t:"Verschiebearbeit p · V",s:"2. Teil",img:4,c:"#a9c4ea",d:25.4,
+  x:"Der zweite Teil, p · V, ist die Verschiebearbeit. Wenn Wasser in ein Bauteil hineinströmt, muss es gegen den Druck geschoben werden – es muss sich sozusagen Platz schaffen. Ein Beispiel ist die Speisewasserpumpe von Punkt 3 nach Punkt 4: Die Temperatur bleibt bei etwa 33 °C, die innere Energie ändert sich kaum. Trotzdem steigt die Enthalpie um etwa 10 kJ/kg – das ist reine Verschiebearbeit."},
+ {t:"Warum Enthalpie?",s:"alles strömt",img:4,c:"#1d2430",d:5.8,
+  x:"Weil im Kraftwerk alles strömt, zählen beide Teile. Deshalb rechnen wir hier mit der Enthalpie."},
+ {t:"Innere Energie genauer",s:"vier Anteile",img:5,c:"#1d2430",d:5.0,
+  x:"Was steckt eigentlich alles in der inneren Energie? Wir sehen uns vier Anteile an."},
+ {t:"Bewegung der Teilchen",s:"→ Temperatur",img:6,c:"#9fd0ad",d:10.4,
+  x:"Erstens die Bewegung der Teilchen. Je heißer das Wasser ist, desto schneller bewegen sich die Teilchen. Diesen Teil merken wir an der Temperatur – und er ändert sich im Kreislauf."},
+ {t:"Anziehung der Teilchen",s:"→ Aggregatzustand",img:7,c:"#9fd0ad",d:15.3,
+  x:"Zweitens die Anziehung zwischen den Teilchen. Beim Verdampfen werden die Teilchen voneinander gelöst. Die innere Energie steigt, obwohl die Temperatur gleich bleibt. Diesen Teil merken wir am Aggregatzustand. Auch er ändert sich im Kreislauf."},
+ {t:"Chemische Bindungen",s:"→ Energie der Kohle",img:8,c:"#c8ccd2",d:13.9,
+  x:"Drittens die chemischen Bindungen, zum Beispiel die Energie in der Kohle. Sie wird im Dampferzeuger bei der Verbrennung frei. Aber Vorsicht: Sie steckt in der Kohle, nicht im Wasser. Im Wasser-Dampf-Kreislauf bleibt dieser Teil gleich."},
+ {t:"Atomkerne",s:"→ Kernenergie",img:9,c:"#c8ccd2",d:11.5,
+  x:"Viertens die Atomkerne. Im Kernkraftwerk wird diese Energie durch Kernspaltung frei. Die Wasserteilchen selbst bleiben dabei unverändert – auch dieser Teil bleibt im Kreislauf gleich."},
+ {t:"Nur Änderungen zählen",s:"Zusammenfassung",img:10,c:"#1d2430",d:8.4,
+  x:"In der Thermodynamik rechnen wir nur mit Änderungen. Und im Wasser-Dampf-Kreislauf ändern sich nur zwei Dinge: die Temperatur und der Aggregatzustand."}
+];
+/* Fragen: a = nach welchem Schritt sie kommen; erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
+const Q=[
+ {a:11,q:"Wie setzt sich die Enthalpie zusammen?",
+  o:["H = U + p · V", "H = U − p · V", "H = Q + W", "H = m · T"],
+  e:"Die Enthalpie ist die innere Energie U plus die Verschiebearbeit p · V."},
+ {a:11,q:"Welche Einheit hat die spezifische Enthalpie h?",
+  o:["kJ/kg", "kJ", "kJ/(kg·K)", "kW"],
+  e:"h = H / m ist die Enthalpie pro Kilogramm, also kJ/kg. kJ/(kg·K) ist die Einheit der spezifischen Entropie."},
+ {a:11,q:"In der Speisewasserpumpe bleibt die Temperatur bei etwa 33 °C. Warum steigt die Enthalpie trotzdem um etwa 10 kJ/kg?",
+  o:["Wegen der Verschiebearbeit: Das Wasser wird gegen den hohen Druck geschoben.", "Weil das Wasser in der Pumpe verdampft.", "Weil die innere Energie in der Pumpe stark steigt.", "Weil in der Pumpe Wärme zugeführt wird."],
+  e:"Die innere Energie ändert sich kaum. Der Anstieg kommt vom Anteil p · V – reine Verschiebearbeit."},
+ {a:11,q:"Beim Verdampfen bleibt die Temperatur gleich. Was passiert mit der inneren Energie?",
+  o:["Sie steigt, weil die Teilchen voneinander gelöst werden.", "Sie bleibt gleich, weil die Temperatur gleich bleibt.", "Sie sinkt, weil Dampf leichter ist.", "Sie steigt, weil sich die Teilchen schneller bewegen."],
+  e:"Beim Verdampfen ändert sich der Anteil „Anziehung zwischen den Teilchen“ – man merkt ihn am Aggregatzustand, nicht an der Temperatur."},
+ {a:11,q:"Welche Anteile der inneren Energie ändern sich im Wasser-Dampf-Kreislauf?",
+  o:["Bewegung und Anziehung der Teilchen (Temperatur und Aggregatzustand)", "Chemische Bindungen und Atomkerne", "Nur die Atomkerne", "Alle vier Anteile"],
+  e:"Im Kreislauf ändern sich nur Temperatur und Aggregatzustand des Wassers. Chemische Bindungen und Atomkerne der Wasserteilchen bleiben gleich."},
+ {a:11,q:"Wo steckt die chemische Energie, die im Dampferzeuger bei der Verbrennung frei wird?",
+  o:["In der Kohle, nicht im Wasser", "Im Wasser des Kreislaufs", "Im Kühlwasser", "Im Dampf hinter der Turbine"],
+  e:"Die chemische Energie steckt im Brennstoff. Das Wasser nimmt nur die frei werdende Wärme auf."},
+ {a:11,q:"Warum rechnen wir im Kraftwerk mit der Enthalpie statt nur mit der inneren Energie?",
+  o:["Weil das Wasser strömt und dabei auch die Verschiebearbeit zählt.", "Weil man die innere Energie nicht messen kann.", "Weil die Enthalpie im Kreislauf immer gleich bleibt.", "Weil es im Kraftwerk keine Temperaturänderungen gibt."],
+  e:"In allen Bauteilen strömt das Wasser hinein und hinaus – deshalb gehören U und p · V zusammen."}
+];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const imgs=[...document.querySelectorAll('#stage img')];
+const au=new Audio();au.preload="auto";
+let cur=0,playing=false,gapT=null,inQuiz=false;
+let ans=Q.map(()=>null);            /* null = offen, true/false = Ergebnis */
+const TOT=SEG.reduce((a,s)=>a+s.d,0);
+const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+$("track").innerHTML=SEG.map((s,i)=>`<button type="button" style="flex-grow:${s.d}" aria-label="Schritt ${i+1}: ${s.t}"><i></i></button>`+
+ (Q.some(q=>q.a===i)?`<span class="qm" data-seg="${i}" title="Quizfrage"></span>`:"")).join("");
+$("ch").innerHTML=SEG.map((s,i)=>`<li><button type="button" style="--c:${s.c}"><b>${i+1} · ${s.s}</b>${s.t}</button></li>`).join("");
+const bars=[...document.querySelectorAll("#track i")],chs=[...document.querySelectorAll("#ch button")],qms=[...document.querySelectorAll(".qm")];
+function show(i){
+ imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));
+ chs.forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});
+ $("cap").innerHTML=SEG[i].x;
+}
+function upd(){
+ const t=au.currentTime||0;
+ bars.forEach((b,k)=>b.style.width=k<cur?"100%":k>cur?"0":Math.min(100,t/SEG[k].d*100)+"%");
+ const done=SEG.slice(0,cur).reduce((a,s)=>a+s.d,0)+Math.min(t,SEG[cur].d);
+ $("time").textContent=fmt(done)+" / "+fmt(TOT);
+ qms.forEach(m=>m.classList.toggle("done",Q.every((q,n)=>q.a!==+m.dataset.seg||ans[n]!==null)));
+}
+function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;
+ ["play","prev","next"].forEach(id=>$(id).disabled=inQuiz);}
+function closeQuiz(){inQuiz=false;$("qp").hidden=true;$("stage").hidden=false;$("cap").hidden=$("ccBtn").getAttribute("aria-pressed")!=="true";setBtn()}
+function go(i,autoplay){
+ clearTimeout(gapT);if(inQuiz)closeQuiz();
+ cur=Math.max(0,Math.min(SEG.length-1,i));
+ au.src="ton"+cur+".mp3";show(cur);upd();
+ if(autoplay){au.play().then(()=>{playing=true;setBtn()}).catch(()=>{playing=false;setBtn()})}
+ else{playing=false;setBtn()}
+}
+function toggle(){
+ if(inQuiz)return;
+ if(playing){au.pause();clearTimeout(gapT);playing=false;setBtn();return}
+ if(!au.src)go(cur,true);
+ else au.play().then(()=>{playing=true;setBtn()}).catch(()=>{});
+}
+function openPanel(html){
+ inQuiz=true;playing=false;au.pause();
+ $("stage").hidden=true;$("cap").hidden=true;$("qp").hidden=false;$("qp").innerHTML=html;setBtn();
+ const f=$("qp").querySelector("button");if(f)f.focus({preventScroll:true});
+ $("qp").scrollIntoView({block:"nearest",behavior:"smooth"});
+}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+/* stellt alle offenen Fragen nach Schritt seg nacheinander, dann then() */
+function askAfter(seg,then){
+ const open=Q.map((q,n)=>n).filter(n=>Q[n].a===seg&&ans[n]===null);
+ if(!open.length){then();return}
+ const n=open[0],q=Q[n],last=open.length===1;
+ openPanel(`<div class="qk">Quizfrage ${n+1} von ${Q.length}</div><h3>${esc(q.q)}</h3><div class="opts">${
+  shuffle(q.o.map((a,k)=>({a,k}))).map(o=>`<button type="button" class="opt" data-k="${o.k}">${esc(o.a)}</button>`).join("")
+ }</div><div class="fb" hidden></div><div class="qa"><button type="button" class="main" id="qGo" hidden>${last&&seg<SEG.length-1?"Weiter im Video ▶":"Weiter ▶"}</button><button type="button" class="skip" id="qSkip">Frage überspringen</button></div>`);
+ const fb=$("qp").querySelector(".fb");
+ $("qp").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+  const ok=b.dataset.k==="0";ans[n]=ok;
+  $("qp").querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.k==="0")o.classList.add("r")});
+  if(!ok)b.classList.add("f");
+  fb.className="fb "+(ok?"r":"f");fb.hidden=false;
+  fb.innerHTML="<b>"+(ok?"Richtig.":"Nicht ganz.")+"</b> "+esc(q.e);
+  $("qSkip").hidden=true;$("qGo").hidden=false;$("qGo").focus({preventScroll:true});upd();
+ });
+ $("qSkip").onclick=()=>{ans[n]=false;upd();askAfter(seg,then)};
+ $("qGo").onclick=()=>askAfter(seg,then);
+}
+function finish(){
+ const r=ans.filter(a=>a===true).length;
+ const msg=r===Q.length?"Sehr gut – Sie haben alles sicher verstanden.":
+  r>=Math.ceil(Q.length*0.7)?"Gut gemacht! Schauen Sie sich die Schritte zu den falschen Antworten noch einmal an.":
+  "Schauen Sie sich das Video noch einmal an und versuchen Sie es dann erneut.";
+ openPanel(`<div class="qk">Auswertung</div><div class="score"><b>${r} von ${Q.length} richtig</b><p style="margin:6px 0 0">${msg}</p></div>
+ <ul class="res">${Q.map((q,n)=>`<li class="${ans[n]===true?"r":ans[n]===false?"f":"o"}" data-m="${ans[n]===true?"✓":ans[n]===false?"✗":"–"}">${esc(q.q)}${ans[n]===null?" <i>(nicht beantwortet)</i>":""}</li>`).join("")}</ul>
+ <div class="qa"><button type="button" class="main" id="again">↺ Video und Quiz neu starten</button><button type="button" id="close">Zum Video</button></div>`);
+ $("again").onclick=()=>{ans=Q.map(()=>null);go(0,true)};
+ $("close").onclick=()=>{closeQuiz();upd()};
+}
+au.addEventListener("timeupdate",upd);
+au.addEventListener("ended",()=>{
+ playing=false;setBtn();
+ const seg=cur;
+ askAfter(seg,()=>{
+  if(seg<SEG.length-1){ if(inQuiz)go(seg+1,true); else gapT=setTimeout(()=>go(seg+1,true),500) }
+  else{upd();bars.forEach(b=>b.style.width="100%");finish()}
+ });
+});
+$("play").onclick=toggle;$("big").onclick=e=>{e.stopPropagation();toggle()};$("stage").onclick=toggle;
+$("prev").onclick=()=>go(cur-1,playing);$("next").onclick=()=>go(cur+1,playing);
+document.querySelectorAll("#track button").forEach((b,i)=>b.onclick=()=>go(i,true));
+chs.forEach((b,i)=>b.onclick=()=>go(i,true));
+$("ccBtn").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);if(!inQuiz)$("cap").hidden=!on};
+document.addEventListener("keydown",e=>{
+ if(inQuiz||e.target.closest("button,input,a,textarea"))return;
+ if(e.key===" "){e.preventDefault();toggle()}
+ else if(e.key==="ArrowRight")go(cur+1,playing);
+ else if(e.key==="ArrowLeft")go(cur-1,playing);
+});
+show(0);upd();
+}</script>
+</body></html>

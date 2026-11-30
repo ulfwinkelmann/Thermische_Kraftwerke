@@ -73,7 +73,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 </style></head><body>
 <div class="sn"><a class="home" href="../../../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg"><span class="kl">K1</span><a class="abn" href="../../ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="../../ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg"><span class="kl">K2</span><a class="abn" href="../../ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="../../ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg"><span class="kl">K3</span><a class="abn" href="../../ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="../../ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="../../ab7.html" title="AB 7: Technische Arbeit aus dem T-s-Diagramm">7</a></span><span class="kg"><span class="kl">K4</span><a class="abn" href="../../ab8.html" title="AB 8: Vom Brennstoff zur Steckdose">8</a><a class="abn" href="../../ab9.html" title="AB 9: Kraftwerke in der Region">9</a><a class="abn" href="../../ab10.html" title="AB 10: Mehr Strom aus derselben Kohle">10</a></span><span class="kg"><span class="kl">K5</span><a class="abn" href="../../ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="../../ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="../../ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="../../zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div>
 <header><div class="k">Zusatzmaterial · Kapitel 1 · passt zu AB 2</div><h1>Der Kraftwerksprozess: ein Kreislauf</h1>
-<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zum Blockschaltbild an (ca. 1½ Minuten). Zwischendurch hält das Video an und stellt Ihnen eine Frage – erst wenn Sie geantwortet haben, geht es weiter. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
+<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zum Blockschaltbild an (ca. 1½ Minuten). Am Ende stellt Ihnen das Video 7 Quizfragen. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
 <main>
 <div class="player">
  <div class="stage" id="stage">
@@ -96,7 +96,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
  <div class="cap" id="cap" aria-live="polite"></div>
 </div>
 <ol class="ch" id="ch"></ol>
-<p class="tip">Die violetten Punkte in der Leiste zeigen, wo eine Frage kommt. Leertaste: Start/Pause · Pfeiltasten ← →: Schritt zurück/vor.</p>
+<p class="tip">Der violette Punkt am Ende der Leiste zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: Schritt zurück/vor.</p>
 </main>
 <div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab2.html">AB 2: Das Kraftwerk auf einen Blick →</a></div>
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
@@ -115,18 +115,18 @@ const SEG=[
  {t:"Der Kreis schließt sich",s:"Zusammenfassung",img:4,c:"#1d2430",d:9.7,
   x:"Damit sind wir wieder am Anfang. Das Wasser durchläuft immer wieder denselben Kreis: Nach einem Umlauf ist es wieder genau im selben Zustand wie vorher."}
 ];
-/* Fragen: a = nach welchem Schritt sie kommen; erste Antwort ist die richtige (wird gemischt) */
+/* Fragen: a = nach welchem Schritt sie kommen; erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
- {a:1,q:"In welchem Zustand ist das Wasser an Punkt 1?",
+ {a:5,q:"In welchem Zustand ist das Wasser an Punkt 1?",
   o:["Heißdampf mit 100 bar und 550 °C","Nassdampf mit 0,05 bar und knapp 33 °C","Siedendes Wasser mit 0,05 bar und knapp 33 °C","Wasser mit 100 bar und etwa 33 °C"],
   e:"Punkt 1 liegt hinter dem Dampferzeuger: Dort hat das Wasser die meiste Energie – überhitzter Dampf mit 100 bar und 550 °C."},
- {a:2,q:"In welchem Bauteil wird Arbeit an den Generator abgegeben?",
+ {a:5,q:"In welchem Bauteil wird Arbeit an den Generator abgegeben?",
   o:["Turbine","Dampferzeuger","Kondensator","Speisewasserpumpe"],
   e:"In der Turbine entspannt sich der Dampf und treibt über die Welle den Generator an."},
- {a:3,q:"Was passiert im Kondensator (2 → 3)?",
+ {a:5,q:"Was passiert im Kondensator (2 → 3)?",
   o:["Der Dampf gibt Wärme an das Kühlwasser ab und wird wieder zu Wasser.","Das Wasser nimmt Wärme auf und verdampft.","Der Druck wird auf 100 bar erhöht.","Der Dampf wird überhitzt."],
   e:"Im Kondensator wird Wärme abgeführt: Der Nassdampf kondensiert bei 0,05 bar und knapp 33 °C zu siedendem Wasser. Die Wärme geht über das Kühlwasser zum Kühlturm."},
- {a:4,q:"Welche Aufgabe hat die Speisewasserpumpe?",
+ {a:5,q:"Welche Aufgabe hat die Speisewasserpumpe?",
   o:["Sie nimmt Arbeit auf und hebt den Druck des Wassers auf 100 bar.","Sie pumpt das Kühlwasser zum Kühlturm.","Sie gibt Arbeit an den Generator ab.","Sie kühlt das Wasser auf 33 °C ab."],
   e:"Die Speisewasserpumpe bringt das Wasser von 0,05 bar auf 100 bar. Das Kühlwasser zum Kühlturm fördert eine andere Pumpe: die Kühlwasserpumpe."},
  {a:5,q:"In welcher Reihenfolge durchläuft das Wasser die Bauteile, wenn man beim Dampferzeuger beginnt?",
@@ -154,7 +154,7 @@ const bars=[...document.querySelectorAll("#track i")],chs=[...document.querySele
 function show(i){
  imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));
  chs.forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});
- $("cap").textContent=SEG[i].x;
+ $("cap").innerHTML=SEG[i].x;
 }
 function upd(){
  const t=au.currentTime||0;
@@ -209,7 +209,7 @@ function askAfter(seg,then){
 function finish(){
  const r=ans.filter(a=>a===true).length;
  const msg=r===Q.length?"Sehr gut – Sie haben den Kreislauf sicher verstanden.":
-  r>=5?"Gut gemacht! Schauen Sie sich die Schritte zu den falschen Antworten noch einmal an.":
+  r>=Math.ceil(Q.length*0.7)?"Gut gemacht! Schauen Sie sich die Schritte zu den falschen Antworten noch einmal an.":
   "Schauen Sie sich das Video noch einmal an und versuchen Sie es dann erneut.";
  openPanel(`<div class="qk">Auswertung</div><div class="score"><b>${r} von ${Q.length} richtig</b><p style="margin:6px 0 0">${msg}</p></div>
  <ul class="res">${Q.map((q,n)=>`<li class="${ans[n]===true?"r":ans[n]===false?"f":"o"}" data-m="${ans[n]===true?"✓":ans[n]===false?"✗":"–"}">${esc(q.q)}${ans[n]===null?" <i>(nicht beantwortet)</i>":""}</li>`).join("")}</ul>
