@@ -54,16 +54,14 @@ main{max-width:1040px;margin:0 auto;padding:6px max(4vw,14px) 50px}
 .ctl button:disabled{opacity:.4;cursor:default}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;white-space:nowrap;margin-left:auto}
-.track{display:flex;gap:3px;padding:0 12px 12px;align-items:center}
-.track button{flex:1 1 0;height:14px;border:0;border-radius:3px;background:#e3e8ef;padding:0;cursor:pointer;position:relative;overflow:hidden}
-.track button i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
-.track .qm{flex:none;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--q)}
-.track .qm.done{background:var(--q)}
-/* Schritte */
-.ch{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
-.ch button{width:100%;text-align:left;font:inherit;font-size:15px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-left:6px solid var(--c,#1d2430);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
-.ch button b{display:block;font-size:13px;color:var(--mut);font-weight:600}
-.ch button.on{border-color:var(--ink);border-left-color:var(--c,#1d2430);background:var(--soft);font-weight:700}
+/* Fortschrittsleiste: klicken oder ziehen */
+.seek{padding:12px 21px 16px;cursor:pointer;touch-action:none;outline:none}
+.seek:focus-visible .rail{outline:3px solid var(--blue);outline-offset:4px}
+.rail{position:relative;height:10px;background:#e3e8ef;border-radius:5px}
+.rail i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink);border-radius:5px}
+.rail b{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink),0 1px 4px rgba(0,0,0,.25);z-index:2}
+.rail .qm{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid var(--q);z-index:1}
+.rail .qm.done{background:var(--q)}
 .tip{color:var(--mut);font-size:15px;margin:10px 0 0}
 .fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
 .fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
@@ -92,48 +90,36 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
  </div>
  <div class="qp" id="qp" hidden aria-live="polite"></div>
  <div class="ctl">
-  <button type="button" id="prev" aria-label="Vorheriger Schritt">⏮</button>
   <button type="button" id="play" class="main">▶ Abspielen</button>
-  <button type="button" id="next" aria-label="Nächster Schritt">⏭</button>
+  <button type="button" id="back" aria-label="10 Sekunden zurück">↺ 10 s</button>
   <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
-  <span class="time" id="time">0:00 / 2:10</span>
+  <span class="time" id="time">0:00 / 2:13</span>
  </div>
- <div class="track" id="track"></div>
+ <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="133" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
  <div class="cap" id="cap" aria-live="polite"></div>
 </div>
-<ol class="ch" id="ch"></ol>
-<p class="tip">Der violette Punkt am Ende der Leiste zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: Schritt zurück/vor.</p>
+<p class="tip">Klicken oder ziehen Sie in der Leiste, um an eine beliebige Stelle zu springen. Der violette Punkt am Ende zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: 5 Sekunden zurück/vor.</p>
 </main>
 <div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab3.html#e4">AB 3: Die Sprache der Thermodynamik →</a></div>
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
+/* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild, x = Untertitel */
+const TOT=133.24;
 const SEG=[
- {t:"Einleitung",s:"Was ist Enthalpie?",img:0,c:"#1d2430",d:9.2,
-  x:"Jetzt kommen wir zur Enthalpie. In einfacher Sprache: Die Enthalpie ist die Energie, die im Arbeitsmedium steckt – bei uns also im Wasser und im Dampf."},
- {t:"Zwei Teile",s:"H = U + p · V",img:1,c:"#f2d48a",d:4.4,
-  x:"Sie setzt sich aus zwei Teilen zusammen: H = U + p · V."},
- {t:"Pro Kilogramm",s:"h = H / m",img:2,c:"#f2d48a",d:9.8,
-  x:"Im Kraftwerk rechnen wir pro Kilogramm. Deshalb nehmen wir die spezifische Enthalpie: h = H / m, in kJ/kg."},
- {t:"Innere Energie U",s:"1. Teil",img:3,c:"#e8a49c",d:11.0,
-  x:"Der erste Teil, U, ist die innere Energie. Das ist die Energie, die in den Teilchen selbst steckt. Im Kraftwerk merkt man sie an der Temperatur und am Aggregatzustand."},
- {t:"Verschiebearbeit p · V",s:"2. Teil",img:4,c:"#a9c4ea",d:25.4,
-  x:"Der zweite Teil, p · V, ist die Verschiebearbeit. Wenn Wasser in ein Bauteil hineinströmt, muss es gegen den Druck geschoben werden – es muss sich sozusagen Platz schaffen. Ein Beispiel ist die Speisewasserpumpe von Punkt 3 nach Punkt 4: Die Temperatur bleibt bei etwa 33 °C, die innere Energie ändert sich kaum. Trotzdem steigt die Enthalpie um etwa 10 kJ/kg – das ist reine Verschiebearbeit."},
- {t:"Warum Enthalpie?",s:"alles strömt",img:4,c:"#1d2430",d:5.8,
-  x:"Weil im Kraftwerk alles strömt, zählen beide Teile. Deshalb rechnen wir hier mit der Enthalpie."},
- {t:"Innere Energie genauer",s:"vier Anteile",img:5,c:"#1d2430",d:5.0,
-  x:"Was steckt eigentlich alles in der inneren Energie? Wir sehen uns vier Anteile an."},
- {t:"Bewegung der Teilchen",s:"→ Temperatur",img:6,c:"#9fd0ad",d:10.4,
-  x:"Erstens die Bewegung der Teilchen. Je heißer das Wasser ist, desto schneller bewegen sich die Teilchen. Diesen Teil merken wir an der Temperatur – und er ändert sich im Kreislauf."},
- {t:"Anziehung der Teilchen",s:"→ Aggregatzustand",img:7,c:"#9fd0ad",d:15.3,
-  x:"Zweitens die Anziehung zwischen den Teilchen. Beim Verdampfen werden die Teilchen voneinander gelöst. Die innere Energie steigt, obwohl die Temperatur gleich bleibt. Diesen Teil merken wir am Aggregatzustand. Auch er ändert sich im Kreislauf."},
- {t:"Chemische Bindungen",s:"→ Energie der Kohle",img:8,c:"#c8ccd2",d:13.9,
-  x:"Drittens die chemischen Bindungen, zum Beispiel die Energie in der Kohle. Sie wird im Dampferzeuger bei der Verbrennung frei. Aber Vorsicht: Sie steckt in der Kohle, nicht im Wasser. Im Wasser-Dampf-Kreislauf bleibt dieser Teil gleich."},
- {t:"Atomkerne",s:"→ Kernenergie",img:9,c:"#c8ccd2",d:11.5,
-  x:"Viertens die Atomkerne. Im Kernkraftwerk wird diese Energie durch Kernspaltung frei. Die Wasserteilchen selbst bleiben dabei unverändert – auch dieser Teil bleibt im Kreislauf gleich."},
- {t:"Nur Änderungen zählen",s:"Zusammenfassung",img:10,c:"#1d2430",d:8.4,
-  x:"In der Thermodynamik rechnen wir nur mit Änderungen. Und im Wasser-Dampf-Kreislauf ändern sich nur zwei Dinge: die Temperatur und der Aggregatzustand."}
+ {t0:0.0,img:0,x:"Jetzt kommen wir zur Enthalpie. In einfacher Sprache: Die Enthalpie ist die Energie, die im Arbeitsmedium steckt – bei uns also im Wasser und im Dampf."},
+ {t0:9.53,img:1,x:"Sie setzt sich aus zwei Teilen zusammen: H = U + p · V."},
+ {t0:14.24,img:2,x:"Im Kraftwerk rechnen wir pro Kilogramm. Deshalb nehmen wir die spezifische Enthalpie: h = H / m, in kJ/kg."},
+ {t0:24.36,img:3,x:"Der erste Teil, U, ist die innere Energie. Das ist die Energie, die in den Teilchen selbst steckt. Im Kraftwerk merkt man sie an der Temperatur und am Aggregatzustand."},
+ {t0:35.61,img:4,x:"Der zweite Teil, p · V, ist die Verschiebearbeit. Wenn Wasser in ein Bauteil hineinströmt, muss es gegen den Druck geschoben werden – es muss sich sozusagen Platz schaffen. Ein Beispiel ist die Speisewasserpumpe von Punkt 3 nach Punkt 4: Die Temperatur bleibt bei etwa 33 °C, die innere Energie ändert sich kaum. Trotzdem steigt die Enthalpie um etwa 10 kJ/kg – das ist reine Verschiebearbeit."},
+ {t0:61.3,img:4,x:"Weil im Kraftwerk alles strömt, zählen beide Teile. Deshalb rechnen wir hier mit der Enthalpie."},
+ {t0:67.4,img:5,x:"Was steckt eigentlich alles in der inneren Energie? Wir sehen uns vier Anteile an."},
+ {t0:72.73,img:6,x:"Erstens die Bewegung der Teilchen. Je heißer das Wasser ist, desto schneller bewegen sich die Teilchen. Diesen Teil merken wir an der Temperatur – und er ändert sich im Kreislauf."},
+ {t0:83.41,img:7,x:"Zweitens die Anziehung zwischen den Teilchen. Beim Verdampfen werden die Teilchen voneinander gelöst. Die innere Energie steigt, obwohl die Temperatur gleich bleibt. Diesen Teil merken wir am Aggregatzustand. Auch er ändert sich im Kreislauf."},
+ {t0:98.98,img:8,x:"Drittens die chemischen Bindungen, zum Beispiel die Energie in der Kohle. Sie wird im Dampferzeuger bei der Verbrennung frei. Aber Vorsicht: Sie steckt in der Kohle, nicht im Wasser. Im Wasser-Dampf-Kreislauf bleibt dieser Teil gleich."},
+ {t0:113.16,img:9,x:"Viertens die Atomkerne. Im Kernkraftwerk wird diese Energie durch Kernspaltung frei. Die Wasserteilchen selbst bleiben dabei unverändert – auch dieser Teil bleibt im Kreislauf gleich."},
+ {t0:124.92,img:10,x:"In der Thermodynamik rechnen wir nur mit Änderungen. Und im Wasser-Dampf-Kreislauf ändern sich nur zwei Dinge: die Temperatur und der Aggregatzustand."}
 ];
-/* Fragen: a = nach welchem Schritt sie kommen; erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
+/* Fragen: a = nach welchem Schritt sie kommen (letzter Schritt = am Ende); erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
  {a:11,q:"Wie setzt sich die Enthalpie zusammen?",
   o:["H = U + p · V", "H = U − p · V", "H = Q + W", "H = m · T"],
@@ -160,43 +146,44 @@ const Q=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
-const au=new Audio();au.preload="auto";
-let cur=0,playing=false,gapT=null,inQuiz=false;
+const au=new Audio("ton.mp3");au.preload="auto";
+const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
+let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
+const now=()=>pend!==null?pend:(au.currentTime||0);
 let ans=Q.map(()=>null);            /* null = offen, true/false = Ergebnis */
-const TOT=SEG.reduce((a,s)=>a+s.d,0);
 const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
-$("track").innerHTML=SEG.map((s,i)=>`<button type="button" style="flex-grow:${s.d}" aria-label="Schritt ${i+1}: ${s.t}"><i></i></button>`+
- (Q.some(q=>q.a===i)?`<span class="qm" data-seg="${i}" title="Quizfrage"></span>`:"")).join("");
-$("ch").innerHTML=SEG.map((s,i)=>`<li><button type="button" style="--c:${s.c}"><b>${i+1} · ${s.s}</b>${s.t}</button></li>`).join("");
-const bars=[...document.querySelectorAll("#track i")],chs=[...document.querySelectorAll("#ch button")],qms=[...document.querySelectorAll(".qm")];
-function show(i){
- imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));
- chs.forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});
- $("cap").innerHTML=SEG[i].x;
+$("rail").insertAdjacentHTML("beforeend",[...new Set(QT)].map(t=>`<span class="qm" data-t="${t}" style="left:${t/TOT*100}%" title="Quizfrage"></span>`).join(""));
+const qms=[...document.querySelectorAll(".qm")];
+const segAt=t=>{let i=0;while(i<SEG.length-1&&SEG[i+1].t0<=t+0.05)i++;return i};
+function show(i){imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));$("cap").innerHTML=SEG[i].x}
+function render(){
+ const t=Math.min(now(),TOT),p=t/TOT*100;
+ $("fill").style.width=p+"%";$("knob").style.left=p+"%";
+ $("time").textContent=fmt(t)+" / "+fmt(TOT);
+ $("seek").setAttribute("aria-valuenow",Math.round(t));$("seek").setAttribute("aria-valuetext",fmt(t));
+ const i=segAt(t);if(i!==cur){cur=i;show(i)}
+ qms.forEach(m=>m.classList.toggle("done",Q.every((q,n)=>QT[n]!==+m.dataset.t||ans[n]!==null)));
 }
-function upd(){
- const t=au.currentTime||0;
- bars.forEach((b,k)=>b.style.width=k<cur?"100%":k>cur?"0":Math.min(100,t/SEG[k].d*100)+"%");
- const done=SEG.slice(0,cur).reduce((a,s)=>a+s.d,0)+Math.min(t,SEG[cur].d);
- $("time").textContent=fmt(done)+" / "+fmt(TOT);
- qms.forEach(m=>m.classList.toggle("done",Q.every((q,n)=>q.a!==+m.dataset.seg||ans[n]!==null)));
-}
-function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;
- ["play","prev","next"].forEach(id=>$(id).disabled=inQuiz);}
+function loop(){render();if(playing)raf=requestAnimationFrame(loop)}
+function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;["play","back"].forEach(id=>$(id).disabled=inQuiz)}
+function play(){if(inQuiz)return;if(pend===null&&(au.ended||au.currentTime>=TOT-0.05)){au.currentTime=0;lastT=0}
+ au.play().then(()=>{playing=true;setBtn();cancelAnimationFrame(raf);loop()}).catch(()=>{playing=false;setBtn()})}
+function pause(){au.pause();playing=false;setBtn();render()}
+function toggle(){if(inQuiz)return;playing?pause():play()}
+function seekTo(t){t=Math.max(0,Math.min(TOT,t));lastT=t;
+ if(au.readyState<1){pend=t;au.load()}else{pend=null;au.currentTime=t}
+ render()}
+au.addEventListener("loadedmetadata",()=>{if(pend!==null){au.currentTime=pend;pend=null}});
+/* Fortschrittsleiste: klicken oder ziehen */
+const seek=$("seek");
+const posT=e=>{const r=$("rail").getBoundingClientRect();return (e.clientX-r.left)/r.width*TOT};
+seek.addEventListener("pointerdown",e=>{if(inQuiz)return;drag=true;seek.setPointerCapture(e.pointerId);seekTo(posT(e))});
+seek.addEventListener("pointermove",e=>{if(drag)seekTo(posT(e))});
+const up=()=>{drag=false};seek.addEventListener("pointerup",up);seek.addEventListener("pointercancel",up);
+seek.addEventListener("keydown",e=>{if(inQuiz)return;const k={ArrowRight:5,ArrowLeft:-5,ArrowUp:5,ArrowDown:-5}[e.key];
+ if(k){e.preventDefault();seekTo(now()+k)}else if(e.key==="Home"){e.preventDefault();seekTo(0)}else if(e.key==="End"){e.preventDefault();seekTo(TOT-0.1)}});
+/* Quiz */
 function closeQuiz(){inQuiz=false;$("qp").hidden=true;$("stage").hidden=false;$("cap").hidden=$("ccBtn").getAttribute("aria-pressed")!=="true";setBtn()}
-function go(i,autoplay){
- clearTimeout(gapT);if(inQuiz)closeQuiz();
- cur=Math.max(0,Math.min(SEG.length-1,i));
- au.src="ton"+cur+".mp3";show(cur);upd();
- if(autoplay){au.play().then(()=>{playing=true;setBtn()}).catch(()=>{playing=false;setBtn()})}
- else{playing=false;setBtn()}
-}
-function toggle(){
- if(inQuiz)return;
- if(playing){au.pause();clearTimeout(gapT);playing=false;setBtn();return}
- if(!au.src)go(cur,true);
- else au.play().then(()=>{playing=true;setBtn()}).catch(()=>{});
-}
 function openPanel(html){
  inQuiz=true;playing=false;au.pause();
  $("stage").hidden=true;$("cap").hidden=true;$("qp").hidden=false;$("qp").innerHTML=html;setBtn();
@@ -204,14 +191,14 @@ function openPanel(html){
  $("qp").scrollIntoView({block:"nearest",behavior:"smooth"});
 }
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-/* stellt alle offenen Fragen nach Schritt seg nacheinander, dann then() */
-function askAfter(seg,then){
- const open=Q.map((q,n)=>n).filter(n=>Q[n].a===seg&&ans[n]===null);
+/* stellt alle offenen Fragen zum Zeitpunkt qt nacheinander, dann then() */
+function askAt(qt,then){
+ const open=Q.map((q,n)=>n).filter(n=>QT[n]===qt&&ans[n]===null);
  if(!open.length){then();return}
  const n=open[0],q=Q[n],last=open.length===1;
  openPanel(`<div class="qk">Quizfrage ${n+1} von ${Q.length}</div><h3>${esc(q.q)}</h3><div class="opts">${
   shuffle(q.o.map((a,k)=>({a,k}))).map(o=>`<button type="button" class="opt" data-k="${o.k}">${esc(o.a)}</button>`).join("")
- }</div><div class="fb" hidden></div><div class="qa"><button type="button" class="main" id="qGo" hidden>${last&&seg<SEG.length-1?"Weiter im Video ▶":"Weiter ▶"}</button><button type="button" class="skip" id="qSkip">Frage überspringen</button></div>`);
+ }</div><div class="fb" hidden></div><div class="qa"><button type="button" class="main" id="qGo" hidden>${last&&qt<TOT?"Weiter im Video ▶":"Weiter ▶"}</button><button type="button" class="skip" id="qSkip">Frage überspringen</button></div>`);
  const fb=$("qp").querySelector(".fb");
  $("qp").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
   const ok=b.dataset.k==="0";ans[n]=ok;
@@ -219,42 +206,40 @@ function askAfter(seg,then){
   if(!ok)b.classList.add("f");
   fb.className="fb "+(ok?"r":"f");fb.hidden=false;
   fb.innerHTML="<b>"+(ok?"Richtig.":"Nicht ganz.")+"</b> "+esc(q.e);
-  $("qSkip").hidden=true;$("qGo").hidden=false;$("qGo").focus({preventScroll:true});upd();
+  $("qSkip").hidden=true;$("qGo").hidden=false;$("qGo").focus({preventScroll:true});render();
  });
- $("qSkip").onclick=()=>{ans[n]=false;upd();askAfter(seg,then)};
- $("qGo").onclick=()=>askAfter(seg,then);
+ $("qSkip").onclick=()=>{ans[n]=false;render();askAt(qt,then)};
+ $("qGo").onclick=()=>askAt(qt,then);
 }
 function finish(){
  const r=ans.filter(a=>a===true).length;
  const msg=r===Q.length?"Sehr gut – Sie haben alles sicher verstanden.":
-  r>=Math.ceil(Q.length*0.7)?"Gut gemacht! Schauen Sie sich die Schritte zu den falschen Antworten noch einmal an.":
+  r>=Math.ceil(Q.length*0.7)?"Gut gemacht! Schauen Sie sich die Stellen zu den falschen Antworten noch einmal an.":
   "Schauen Sie sich das Video noch einmal an und versuchen Sie es dann erneut.";
  openPanel(`<div class="qk">Auswertung</div><div class="score"><b>${r} von ${Q.length} richtig</b><p style="margin:6px 0 0">${msg}</p></div>
  <ul class="res">${Q.map((q,n)=>`<li class="${ans[n]===true?"r":ans[n]===false?"f":"o"}" data-m="${ans[n]===true?"✓":ans[n]===false?"✗":"–"}">${esc(q.q)}${ans[n]===null?" <i>(nicht beantwortet)</i>":""}</li>`).join("")}</ul>
  <div class="qa"><button type="button" class="main" id="again">↺ Video und Quiz neu starten</button><button type="button" id="close">Zum Video</button></div>`);
- $("again").onclick=()=>{ans=Q.map(()=>null);go(0,true)};
- $("close").onclick=()=>{closeQuiz();upd()};
+ $("again").onclick=()=>{ans=Q.map(()=>null);closeQuiz();seekTo(0);play()};
+ $("close").onclick=()=>{closeQuiz();render()};
 }
-au.addEventListener("timeupdate",upd);
-au.addEventListener("ended",()=>{
- playing=false;setBtn();
- const seg=cur;
- askAfter(seg,()=>{
-  if(seg<SEG.length-1){ if(inQuiz)go(seg+1,true); else gapT=setTimeout(()=>go(seg+1,true),500) }
-  else{upd();bars.forEach(b=>b.style.width="100%");finish()}
- });
+au.addEventListener("timeupdate",()=>{
+ const t=au.currentTime;
+ if(playing&&!drag&&t-lastT<2){
+  const hit=QT.find((qt,n)=>qt<TOT&&ans[n]===null&&lastT<qt&&qt<=t);
+  if(hit!==undefined){lastT=t;askAt(hit,()=>{closeQuiz();play()});return}
+ }
+ lastT=t;if(!playing)render();
 });
+au.addEventListener("ended",()=>{playing=false;setBtn();render();askAt(TOT,finish)});
 $("play").onclick=toggle;$("big").onclick=e=>{e.stopPropagation();toggle()};$("stage").onclick=toggle;
-$("prev").onclick=()=>go(cur-1,playing);$("next").onclick=()=>go(cur+1,playing);
-document.querySelectorAll("#track button").forEach((b,i)=>b.onclick=()=>go(i,true));
-chs.forEach((b,i)=>b.onclick=()=>go(i,true));
+$("back").onclick=()=>seekTo(now()-10);
 $("ccBtn").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);if(!inQuiz)$("cap").hidden=!on};
 document.addEventListener("keydown",e=>{
- if(inQuiz||e.target.closest("button,input,a,textarea"))return;
+ if(inQuiz||e.target.closest("button,input,a,textarea,[role=slider]"))return;
  if(e.key===" "){e.preventDefault();toggle()}
- else if(e.key==="ArrowRight")go(cur+1,playing);
- else if(e.key==="ArrowLeft")go(cur-1,playing);
+ else if(e.key==="ArrowRight")seekTo(now()+5);
+ else if(e.key==="ArrowLeft")seekTo(now()-5);
 });
-show(0);upd();
+render();setBtn();
 }</script>
 </body></html>
