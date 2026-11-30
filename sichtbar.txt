@@ -1,0 +1,4 @@
+1-7
+# Sichtbarkeit: oben eintragen, welche ABs die Klasse sieht.
+# Beispiele:  1-7   |   1-8   |   1-7, 9   |   alle
+# Nicht sichtbare ABs fehlen in Übersicht und Navigation; ihre Seiten zeigen „noch nicht freigegeben“.

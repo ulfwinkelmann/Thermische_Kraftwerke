@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AB 9: Kraftwerke in der Region – Aufgaben und Material</title><style>
+:root{--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--acc:#c0392b;--soft:#f4f7fa}
+*{box-sizing:border-box}body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.pg{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px max(5vw,16px);font-size:14px;background:#f3f5f8;border-bottom:1px solid var(--line)}.pg a{color:var(--ink);text-decoration:none;font-weight:600}.pg a:hover{text-decoration:underline}
+header{padding:22px max(5vw,16px) 14px;border-bottom:3px solid var(--ink)}header .k{color:var(--mut);font-size:14px}h1{margin:4px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dl{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}.dl:hover{background:var(--ink);color:#fff}
+
+main{max-width:980px;margin:0 auto;padding:10px max(4vw,14px) 60px}section{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:60px}
+h2{font-size:24px;margin:0 0 10px}h3{font-size:18px;margin:22px 0 6px;padding-top:8px;border-top:2px solid var(--ink)}h3.za{border-top:1px solid #8c8c8c}
+p{margin:8px 0;text-align:justify}main a{color:#1f5fbf}
+.task{display:grid;grid-template-columns:2.2em 1fr;margin:8px 0}.task .n{font-weight:700}
+.za,.za a{color:#6e6e6e}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0;display:block;overflow-x:auto}table.t td,table.t th{border:1px solid #b9c6d6;padding:6px 8px;text-align:left;vertical-align:top;min-width:60px}table.t th{background:var(--soft)}
+table.t td:empty::after{content:"\00a0"}
+figure{margin:12px 0;text-align:center}figure img{max-width:100%;height:auto;border:1px solid var(--line);border-radius:4px}
+.cap{font-size:13px;color:var(--mut);text-align:left}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media print{nav,.pg,.dls{display:none}section{break-inside:auto}}
+
+.ipanel{background:#fff8e6;border:1px solid #f0d28c;border-radius:8px;padding:12px 14px;margin:16px 0;font-size:15px}
+.ipanel .ih,.ibox .ih{font-weight:700;margin-bottom:6px}
+.names{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}.names label{display:flex;gap:6px;align-items:center;font-weight:600}.names input{font:inherit;padding:6px 8px;border:1px solid #b9c6d6;border-radius:5px;width:200px;max-width:60vw}
+.ibox{border:1px dashed #c0392b;border-radius:8px;padding:10px 12px;margin:6px 0 16px 2.2em;background:#fffdfc}.ibox.za{border-color:#9a9a9a;background:#fbfbfb}
+.fr{display:grid;grid-template-columns:minmax(150px,1.3fr) auto 1fr;gap:4px 10px;align-items:center;padding:4px 0;border-bottom:1px solid #f0f0f0;font-size:15px;color:#1d2430}
+.fc{display:flex;gap:6px;align-items:center}
+.fr input{font:inherit;font-size:16px;width:130px;padding:6px 8px;border:1px solid #b9c6d6;border-radius:5px;text-align:right}
+.fr select{font:inherit;font-size:16px;padding:6px;border:1px solid #b9c6d6;border-radius:5px;max-width:330px;background:#fff}
+.fr .u{color:#5b6675}.fb{font-weight:700;font-size:14px}
+.fb.ok{color:#1e8449}.fb.no{color:#b03a2e}.fb .sl{font-weight:400;color:#5b6675}
+.fr.ok input,.fr.ok select{border-color:#1e8449;background:#eaf5ee}.fr.no input,.fr.no select{border-color:#b03a2e;background:#fbeeec}
+.tal{display:block;margin-top:8px;font-size:14px;font-weight:600;color:#5b6675}
+.tal textarea{display:block;width:100%;min-height:70px;margin-top:4px;font:16px/1.45 inherit;font-family:inherit;padding:8px;border:1px solid #b9c6d6;border-radius:6px;resize:vertical;color:#1d2430;background:#fff}
+.up{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.upb{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #1d2430;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;background:#fff;min-height:40px}
+.upb input{position:absolute;width:1px;height:1px;opacity:0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.th{position:relative}.th img{height:80px;border:1px solid #d5dde7;border-radius:4px;display:block}
+.th button{position:absolute;top:-8px;right:-8px;width:26px;height:26px;border-radius:13px;border:1px solid #b03a2e;background:#fff;color:#b03a2e;font-weight:700;cursor:pointer;line-height:1}
+.draw{margin-top:8px;border:1px solid #d5dde7;border-radius:6px;background:#fff}
+.dt{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px;border-bottom:1px solid #eef1f5;position:sticky;top:0}
+.dt button{min-width:40px;min-height:40px;border:1px solid #d5dde7;border-radius:6px;background:#fff;font:inherit;font-size:14px;cursor:pointer;padding:0 8px;color:#1d2430}
+.dt button.on{border-color:#1d2430;box-shadow:inset 0 0 0 2px #1d2430}
+.dt .dc{width:40px;padding:0;background:radial-gradient(circle,var(--c) 0 9px,#fff 10px)}.dt .sep{width:8px}
+.cv{position:relative;width:100%;line-height:0;overflow:hidden;border-radius:0 0 6px 6px}
+.cv.grid{aspect-ratio:4/3;background-color:#fff;background-image:linear-gradient(#e6ebf2 1px,transparent 1px),linear-gradient(90deg,#e6ebf2 1px,transparent 1px);background-size:5% 6.667%}
+.cv img.bg{width:100%;display:block;user-select:none;-webkit-user-select:none;pointer-events:none}
+.cv canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.dh{font-size:12.5px;color:#5b6675;padding:4px 8px}
+.shr{font-size:14px;color:#5b6675;margin:6px 0}
+.ml{margin-top:10px;border:1px solid #1e8449;background:#f3faf5;border-radius:6px;padding:8px 12px;font-size:15px}.ml .mlh{font-weight:700;color:#1e8449;margin-bottom:4px}
+.ml img{max-width:100%;border:1px solid #d5dde7;border-radius:4px;margin-top:6px}
+.steps{margin:4px 0 6px 18px;padding:0}.steps li{margin:6px 0}
+.ipanel button{font:inherit;font-weight:700;padding:9px 14px;border-radius:6px;border:1px solid #1d2430;background:#1d2430;color:#fff;cursor:pointer;min-height:42px}
+.ipanel button[disabled]{background:#c9ced6;border-color:#c9ced6;cursor:not-allowed}
+.ipanel button.ghost{background:#fff;color:#1d2430;font-weight:500}.btns2{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.score{font-weight:700;font-size:17px;margin-top:4px}
+#lp{display:none}
+.pbanner{display:none}.papier .pbanner{display:block;margin:16px 0;padding:12px 14px;border:2px solid #c98b00;background:#fff6dc;border-radius:8px;font-size:16px}
+.papier .ibox,.papier #istart,.papier #iend{display:none!important}
+@media(max-width:700px){.ibox{margin-left:0}.fr{grid-template-columns:1fr auto}.fr .fb{grid-column:1/3}}
+@media print{
+ body>*:not(main){display:none!important} body{background:#fff} main{display:block!important;padding:0!important;max-width:none}
+ main>*:not(#lp){display:none!important}
+ #lp{display:block!important;font:11pt/1.4 Arial,sans-serif;color:#000}
+ #lp h1{font-size:17pt;margin:0 0 2pt}#lp .lk{font-size:9pt;color:#444}#lp .lz{border-left:4pt solid #1d2430;background:#eef2f6;padding:4pt 8pt;margin:6pt 0;font-size:10pt}
+ #lp .who{display:flex;gap:24pt;margin:6pt 0 8pt;font-size:11pt}#lp .seg{border-top:1pt solid #999;padding-top:6pt;margin-top:8pt}
+ #lp .task{display:grid;grid-template-columns:2em 1fr;break-after:avoid}#lp .ibox{margin:4pt 0 0 2em;border:1pt solid #c0392b;border-radius:4pt;padding:4pt 8pt;background:#fff}
+ #lp .fr{grid-template-columns:1.4fr 1fr;border-bottom:0.5pt solid #ddd;padding:2pt 0;break-inside:avoid}#lp .ans{font-weight:700}#lp .ans.leer{color:#999;font-weight:400}
+ #lp .txt{white-space:pre-wrap;border-left:2pt solid #ccc;padding:2pt 6pt;margin:4pt 0}
+ #lp .pimg{display:block;max-width:100%;max-height:150mm;margin:4pt 0;border:0.5pt solid #bbb;break-inside:avoid}
+ #lp table.t{border-collapse:collapse;font-size:9.5pt;display:table}#lp table.t td,#lp table.t th{border:0.5pt solid #888;padding:2pt 5pt}
+ #lp .up{display:block}#lp .pw{break-inside:avoid;page-break-inside:avoid}#lp .pimg{max-height:140mm}#lp a{color:#000;text-decoration:none}#lp .foot{margin-top:12pt;font-size:8.5pt;color:#555}#lp .cap{font-size:9pt;color:#555;margin:2pt 0}
+}
+</style><!--GATE:START--><style>.gw main,.gw .tabbar{visibility:hidden}
+.gate{max-width:640px;margin:40px auto;padding:22px 24px;border:2px solid #1d2430;border-radius:10px;background:#f6f8fb;text-align:center;font-size:17px}
+.gate .ic{font-size:42px}.gate h2{margin:6px 0 8px}.gate p{text-align:center!important}.gate a{color:#1f5fbf}</style><script data-rel="../">(function(){var R=document.currentScript.getAttribute('data-rel')||'';
+window.TK_SICHT=fetch(R+"sichtbar.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+ t=(t||"").replace(/#.*$/mg,"").trim().split(/\n/)[0]||"";if(!t||/alle/i.test(t))return null;var s={};
+ t.replace(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g,function(m,a,b,c){if(c)s[+c]=1;else for(var i=+a;i<=+b;i++)s[i]=1;});return s;}).catch(function(){return null;});
+window.TK_SICHT.then(function(s){if(!s)return;var go=function(){
+ if(!document.getElementById('tk-zu-css')){var st=document.createElement('style');st.id='tk-zu-css';st.textContent='.tk-zu{opacity:.45;filter:grayscale(1)}a.tk-zl,.tk-zu a{pointer-events:none;cursor:default;text-decoration:none}a.tk-zl{opacity:.4;filter:grayscale(1)}.tk-zu a.tk-zl{opacity:1;filter:none}.abn.tk-zl{border-style:dashed!important}.tk-badge{margin-left:10px;font-size:13px;font-weight:600;color:#5b6675;background:#eef1f5;border:1px solid #b9c3cf;border-radius:12px;padding:1px 9px;vertical-align:3px;white-space:nowrap}';document.head.appendChild(st);}
+ var zu=function(l){if(l.tagName!=='A')return;if(l.hasAttribute('href')){l.setAttribute('data-href',l.getAttribute('href'));l.removeAttribute('href');}l.removeAttribute('download');l.setAttribute('aria-disabled','true');l.setAttribute('tabindex','-1');l.classList.add('tk-zl');l.title='Noch nicht freigegeben';};
+ document.querySelectorAll('.abn,.fn a').forEach(function(e){var m=(e.getAttribute('href')||e.getAttribute('data-href')||'').match(/ab(\d+)/);if(m&&!s[+m[1]])zu(e);});
+ document.querySelectorAll('.card[id^="ab"]').forEach(function(c){var m=c.id.match(/ab(\d+)/);if(!m||s[+m[1]])return;c.classList.add('tk-zu');c.querySelectorAll('a').forEach(zu);var h=c.querySelector('h3');if(h&&!h.querySelector('.tk-badge')){var b=document.createElement('span');b.className='tk-badge';b.textContent='🔒 noch nicht freigegeben';h.appendChild(b);}});
+ document.querySelectorAll('[data-abs]').forEach(function(e){if(e.getAttribute('data-abs').split(',').some(function(k){return s[+k];}))return;e.classList.add('tk-zu');if(e.tagName==='A')zu(e);else e.querySelectorAll('a').forEach(zu);});
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();});})();</script><script>(function(){var AB="9",P="a",D=document.documentElement;D.classList.add("gw");var fertig=false;try{localStorage.removeItem("tk-papier-ab"+AB);}catch(e){}fetch("../papier.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){t=(t||"").toLowerCase().replace(/#.*$/mg,"");var an=/\balle\b/.test(t)||(t.match(/\d+/g)||[]).indexOf(AB)>=0;if(an)D.classList.add("papier");}).catch(function(){});function frei(){if(fertig)return;fertig=true;D.classList.remove("gw");}setTimeout(frei,4000);function sperre(msg){fertig=true;var run=function(){var m=document.querySelector("main");if(m)m.innerHTML='<div class="gate"><div class="ic">🔒</div><h2>Zurzeit gesperrt</h2><p>Dieser Teil von AB '+AB+' ist im Moment nicht freigegeben.</p>'+(msg?'<p><b>'+msg.replace(/[<>&]/g,"")+'</b></p>':"")+'<p><a href="../index.html">Zur Übersicht</a></p></div>';document.querySelectorAll(".tabbar,.weiter,.fn").forEach(function(e){e.remove();});D.classList.remove("gw");};if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();}Promise.all([fetch("../status.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),window.TK_SICHT]).then(function(v){if(fertig)return;var s=v[0],vi=v[1],a=s&&s.ab&&s.ab[AB];if(vi&&!vi[+AB]){sperre("Dieses Arbeitsblatt ist noch nicht freigegeben.");return;}if(a&&a.a==="papier")D.classList.add("papier");if(a&&a[P]===false)sperre(s.msg||"");else frei();}).catch(frei);})();</script><!--GATE:END--><style id="reihe-nav">
+:root{--cA:#c0392b;--cM:#1f5fbf;--cE:#1e8449;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--soft:#f4f7fa}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(4vw,14px);background:#1d2430;color:#fff;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.sn a{color:#fff;text-decoration:none}.sn .home{font-weight:700;margin-right:6px}
+.snk{display:flex;flex-wrap:wrap;gap:6px 14px}.kg{display:inline-flex;align-items:center;gap:4px}
+.kl{font-size:12px;color:#b9c6d6;margin-right:2px}
+.abn{display:inline-block;min-width:28px;text-align:center;padding:3px 6px;border:1px solid #5b6675;border-radius:5px}
+.abn:hover{border-color:#fff}.abn.on{background:#fff;color:#1d2430!important;font-weight:700}
+header.abh{padding:18px max(5vw,16px) 12px;border-bottom:none}
+header.abh .k{color:var(--mut);font-size:14px}header.abh h1{margin:4px 0 8px}
+.lz{background:#eef2f6;border-left:5px solid #1d2430;padding:8px 12px;border-radius:4px;max-width:980px;font-size:16px}
+.tabbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px max(4vw,14px) 6px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink)!important;text-decoration:none!important;font-size:15px;font-weight:600;background:#fff}
+.tab b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;color:#fff;font-size:13px}
+.tA b{background:var(--cA)}.tM b{background:var(--cM)}.tE b{background:var(--cE)}
+.tA.on{border-color:var(--cA);background:#fbeeec}.tE.on{border-color:var(--cE);background:#eaf5ee}.tM.on{border-color:var(--cM);background:#ebf1fb}
+.tab:hover{border-color:var(--ink)}.grow{flex:1}.tx{font-weight:500;font-size:14px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;padding:0 max(4vw,14px) 8px;font-size:14px}
+.chip{display:inline-block;padding:3px 9px;border-radius:12px;text-decoration:none!important;border:1px solid var(--line);color:var(--ink)!important;background:#fff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{border-color:var(--ink)}.chip.cA{border-color:var(--cA)}.chip.cM{border-color:var(--cM)}.chip.cE{border-color:var(--cE)}
+.chip .k{font-weight:700}.cA .k{color:var(--cA)}.cM .k{color:var(--cM)}.cE .k{color:var(--cE)}
+.jl{color:var(--mut);align-self:center;margin-right:2px}
+.fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
+.fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
+.weiter{display:block;max-width:980px;margin:18px auto 0;padding:14px 16px;border:2px solid var(--cA);border-radius:8px;text-decoration:none!important;color:var(--ink)!important;font-weight:700;background:#fbeeec;text-align:center}
+section[id]{scroll-margin-top:110px}
+section[id^="e"] h2 span{color:var(--cE)}section[id^="m"] h2{border-left:5px solid var(--cM);padding-left:10px}
+.hint{margin:14px 0 0;color:#5b6675;font-size:15px;text-align:left!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:700px){.tabbar{position:static}.jump{display:none}.tab{padding:5px 9px;font-size:14px}section[id]{scroll-margin-top:10px}}
+@media print{.sn,.tabbar,.fn,.weiter,.hint{display:none}}
+</style></head><body><!--NAV:START--><div class="sn"><a class="home" href="../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg" title="Kapitel 1: Aufbau des Kraftwerks"><span class="kl">K1</span><a class="abn" href="ab1_aufgaben.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="ab2_aufgaben.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg" title="Kapitel 2: Grundlagen der Thermodynamik"><span class="kl">K2</span><a class="abn" href="ab3_aufgaben.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="ab4_aufgaben.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg" title="Kapitel 3: Das T-s-Diagramm"><span class="kl">K3</span><a class="abn" href="ab5_aufgaben.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="ab6_aufgaben.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="ab7_aufgaben.html" title="AB 7: Technische Arbeit aus dem T-s-Diagramm">7</a></span><span class="kg" title="Kapitel 4: Wirkungsgrad und Optimierung"><span class="kl">K4</span><a class="abn" href="ab8_aufgaben.html" title="AB 8: Vom Brennstoff zur Steckdose">8</a><a class="abn on" href="ab9_aufgaben.html" title="AB 9: Kraftwerke in der Region">9</a><a class="abn" href="ab10_aufgaben.html" title="AB 10: Mehr Strom aus derselben Kohle">10</a></span><span class="kg" title="Kapitel 5: Umwelt und Bewertung"><span class="kl">K5</span><a class="abn" href="ab11_aufgaben.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="ab12_aufgaben.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="ab13_aufgaben.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn" href="zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div><header class="abh"><div class="k">Kapitel 4 · Wirkungsgrad und Optimierung · AB 9 von 13</div><h1>AB 9: Kraftwerke in der Region</h1><div class="lz"><b>Lernziel:</b> Sie können aus Leistung und Betriebszeit die elektrische Energie berechnen, Energieeinheiten umrechnen und mit Wirkungsgrad und Heizwert die Brennstoffmasse realer Kraftwerke aus der Region bestimmen.</div></header><div class="tabbar"><div class="tabs"><a class="tab tE" href="ab9.html"><b>E</b> Erklärungen</a><a class="tab tA on" href="ab9_aufgaben.html#aufgaben"><b>A</b> Aufgaben</a><a class="tab tM" href="ab9_aufgaben.html#m1"><b>M</b> Material</a><span class="grow"></span><a class="tab tx" href="pdf/09_Kraftwerke_in_der_Region.pdf" download>⬇ PDF A + M</a><a class="tab tx" href="pdf/09_Kraftwerke_in_der_Region_Erklaerungen.pdf" download>⬇ PDF E</a><a class="tab tx" href="ab9_loesungen.html" title="Lösungen (Lehrkraft)">🔒 Lösungen</a></div><div class="jump"><span class="jl">Springen:</span><a class="chip cA" href="#aufgaben"><span class="k">A</span> Aufgaben</a><a class="chip cM" href="#m1" title="M 1: Kraftwerke in der Region (vereinfachte Daten)"><span class="k">M 1</span> Kraftwerke in der Region (vereinfachte Daten)</a></div></div><!--NAV:END--><main><p class="hint">Zuerst allein lesen: <a class="chip cE" href="ab9.html#e1" title="Energie aus Leistung und Zeit"><span class="k">E1</span> Energie aus Leistung und Zeit</a><a class="chip cE" href="ab9.html#e2" title="Vom Strom zur Kohle"><span class="k">E2</span> Vom Strom zur Kohle</a><a class="chip cE" href="ab9.html#e3" title="Grund-, Mittel- und Spitzenlast"><span class="k">E3</span> Grund-, Mittel- und Spitzenlast</a></p><section id="aufgaben"><p>Wie viel Kohle steckt in einem Tag Strom? Sie rechnen mit Daten realer Kraftwerke aus dem Ruhrgebiet und dem Rheinland (<a href="#m1">M 1</a>). Achten Sie bei allen Rechnungen auf eine saubere Umrechnung der Einheiten.</p><div class="pbanner">📝 <b>Heute auf Papier:</b> Bearbeiten Sie die Aufgaben auf Ihrem ausgedruckten Arbeitsblatt. Hier können Sie Aufgaben und Material nachlesen.</div><div class="ipanel" id="istart"><b>Bearbeiten Sie alle Aufgaben direkt hier.</b> Jede Aufgabe hat ein Antwortfeld und einen Foto-Upload, Zeichenaufgaben eine Zeichenfläche. Zahlen und Zuordnungen tragen Sie in die Felder ein. Alles bleibt in diesem Browser gespeichert.
+<div class="names"><label>Name <input id="nm1" autocomplete="name"></label><label>Partner:in <input id="nm2"></label></div></div><h3>Allein: Erklärungen lesen (ca. 5 min)</h3><p>Lesen Sie <a href="ab9.html#e1">E1</a>–<a href="ab9.html#e3">E3</a> (QR-Code oder Papierfassung). Machen Sie sich Stichpunkte und notieren Sie ggf. Fragen.</p><h3>Zu zweit: Aufgaben 1–4 (ca. 27 min)</h3><p>Klären Sie zuerst gegenseitig Ihre offenen Fragen. Bearbeiten Sie dann die Aufgaben gemeinsam.</p><div class="tseg" id="tseg-1" data-t="1"><div class="task"><span class="n">1.</span><div><b>Gaskraftwerk Hiltrop (Bochum):</b> Das Heizkraftwerk liefert 6 Stunden lang konstant P<sub>el</sub> = 40 MW.</div></div><p>a) Berechnen Sie mit <a href="ab9.html#e1">E1</a> die abgegebene elektrische Energie E<sub>el</sub> in kWh.</p><p>b) Rechnen Sie das Ergebnis in MJ um.</p><div class="ibox" data-t="1"><div class="ih">Ihre Bearbeitung · Aufgabe 1</div><label class="fr" for="a9_1_a"><span class="fl">E<sub>el</sub></span><span class="fc"><input id="a9_1_a" data-k="1.a" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">kWh</span></span><span class="fb" aria-live="polite"></span></label><label class="fr" for="a9_1_b"><span class="fl">E<sub>el</sub></span><span class="fc"><input id="a9_1_b" data-k="1.b" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">MJ</span></span><span class="fb" aria-live="polite"></span></label><label class="tal">Antwort, Rechenweg oder Begründung<textarea data-x="1" rows="3"></textarea></label><div class="up"><label class="upb">📷 Foto oder Bild hinzufügen<input type="file" accept="image/*" multiple data-up="1"></label><div class="thumbs" data-th="1"></div></div><div class="ml" hidden></div></div></div><div class="tseg" id="tseg-2" data-t="2"><div class="task"><span class="n">2.</span><div><b>Datteln 4:</b> Das Steinkohlekraftwerk liefert an einem Tag E<sub>el</sub> = 8,64 · 10<sup>7</sup> MJ bei η = 45 %. Berechnen Sie mit <a href="ab9.html#e2">E2</a> die an diesem Tag verbrannte Kohlemasse in kg und in t (H<sub>u</sub> siehe <a href="#m1">M 1</a>).</div></div><div class="ibox" data-t="2"><div class="ih">Ihre Bearbeitung · Aufgabe 2</div><label class="fr" for="a9_2_kg"><span class="fl">m</span><span class="fc"><input id="a9_2_kg" data-k="2.kg" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">kg</span></span><span class="fb" aria-live="polite"></span></label><label class="fr" for="a9_2_t"><span class="fl">m</span><span class="fc"><input id="a9_2_t" data-k="2.t" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">t</span></span><span class="fb" aria-live="polite"></span></label><label class="tal">Antwort, Rechenweg oder Begründung<textarea data-x="2" rows="3"></textarea></label><div class="up"><label class="upb">📷 Foto oder Bild hinzufügen<input type="file" accept="image/*" multiple data-up="2"></label><div class="thumbs" data-th="2"></div></div><div class="ml" hidden></div></div></div><div class="tseg" id="tseg-3" data-t="3"><div class="task"><span class="n">3.</span><div><b>Niederaußem K:</b> Der Braunkohleblock läuft eine Stunde unter Volllast. Berechnen Sie mit den Daten aus <a href="#m1">M 1</a> die verbrannte Kohlemasse in kg und in t.</div></div><div class="ibox" data-t="3"><div class="ih">Ihre Bearbeitung · Aufgabe 3</div><label class="fr" for="a9_3_kg"><span class="fl">m</span><span class="fc"><input id="a9_3_kg" data-k="3.kg" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">kg</span></span><span class="fb" aria-live="polite"></span></label><label class="fr" for="a9_3_t"><span class="fl">m</span><span class="fc"><input id="a9_3_t" data-k="3.t" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">t</span></span><span class="fb" aria-live="polite"></span></label><label class="tal">Antwort, Rechenweg oder Begründung<textarea data-x="3" rows="3"></textarea></label><div class="up"><label class="upb">📷 Foto oder Bild hinzufügen<input type="file" accept="image/*" multiple data-up="3"></label><div class="thumbs" data-th="3"></div></div><div class="ml" hidden></div></div></div><div class="tseg" id="tseg-4" data-t="4"><div class="task"><span class="n">4.</span><div><b>Herne:</b> Das Kraftwerk ist über 24 Stunden im Mittel nur zu 70 % ausgelastet. Berechnen Sie mit <a href="#m1">M 1</a> die an diesem Tag verbrannte Kohlemasse in t.</div></div><div class="ibox" data-t="4"><div class="ih">Ihre Bearbeitung · Aufgabe 4</div><label class="fr" for="a9_4_t"><span class="fl">m</span><span class="fc"><input id="a9_4_t" data-k="4.t" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">t</span></span><span class="fb" aria-live="polite"></span></label><label class="tal">Antwort, Rechenweg oder Begründung<textarea data-x="4" rows="3"></textarea></label><div class="up"><label class="upb">📷 Foto oder Bild hinzufügen<input type="file" accept="image/*" multiple data-up="4"></label><div class="thumbs" data-th="4"></div></div><div class="ml" hidden></div></div></div><h3 class=za>Zusatzaufgaben</h3><div class="tseg" id="tseg-5" data-t="5"><div class="task za"><span class="n">5.</span><div>Der reale Block BoA 1 braucht rund 850 t Braunkohle pro Stunde (AB 8). Erklären Sie, warum er mit weniger Kohle auskommt als Ihr Ergebnis in Aufgabe 3. Berechnen Sie, wie viel Braunkohle pro Stunde Niederaußem K einsparen würde, wenn der Wirkungsgrad von 40 % auf 43 % stiege.</div></div><div class="ibox za" data-t="5"><div class="ih">Ihre Bearbeitung · Aufgabe 5</div><label class="fr" for="a9_5_t"><span class="fl">Ersparnis</span><span class="fc"><input id="a9_5_t" data-k="5.t" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">t/h</span></span><span class="fb" aria-live="polite"></span></label><label class="tal">Antwort, Rechenweg oder Begründung<textarea data-x="5" rows="3"></textarea></label><div class="up"><label class="upb">📷 Foto oder Bild hinzufügen<input type="file" accept="image/*" multiple data-up="5"></label><div class="thumbs" data-th="5"></div></div><div class="ml" hidden></div></div></div><div class="tseg" id="tseg-6" data-t="6"><div class="task za"><span class="n">6.</span><div>Berechnen Sie aus der Tagesenergie von Datteln 4 (Aufgabe 2) die mittlere elektrische Leistung. Beurteilen Sie mit <a href="ab9.html#e3">E3</a>, ob das Kraftwerk an diesem Tag in Grund-, Mittel- oder Spitzenlast lief (Nettoleistung rund 1050 MW).</div></div><div class="ibox za" data-t="6"><div class="ih">Ihre Bearbeitung · Aufgabe 6</div><label class="fr" for="a9_6_P"><span class="fl">P<sub>mittel</sub></span><span class="fc"><input id="a9_6_P" data-k="6.P" inputmode="decimal" autocomplete="off" placeholder="Zahl"><span class="u">MW</span></span><span class="fb" aria-live="polite"></span></label><label class="tal">Antwort, Rechenweg oder Begründung<textarea data-x="6" rows="3"></textarea></label><div class="up"><label class="upb">📷 Foto oder Bild hinzufügen<input type="file" accept="image/*" multiple data-up="6"></label><div class="thumbs" data-th="6"></div></div><div class="ml" hidden></div></div></div><div class="ipanel" id="iend"><div class="ih">Fertig?</div><ol class="steps"><li><button type="button" id="bpdf">📄 Lernprodukt als PDF speichern</button> <span class="mut">Alle Aufgaben mit Ihren Antworten, Zeichnungen und Fotos – zum Vorstellen und Abgeben.</span></li>
+<li><button type="button" id="bchk" disabled>✔ Ergebnisse prüfen</button> <span class="mut" id="chkhint">Erst nach dem PDF möglich.</span></li></ol>
+<div id="score" class="score" aria-live="polite"></div><div class="btns2"><button type="button" id="bsol" hidden>Zahlenwerte der Lösung einblenden</button><button type="button" id="bclr" class="ghost">Alle Eingaben löschen</button></div></div></section><section id="m1"><h2>M 1: Kraftwerke in der Region (vereinfachte Daten)</h2><table class="t"><tr><th><b>Kraftwerk</b></th><th><b>Ort</b></th><th><b>Brennstoff</b></th><th><b>Leistung P<sub>el</sub></b></th><th><b>Wirkungsgrad η</b></th><th><b>Heizwert H<sub>u</sub></b></th></tr><tr><td>Heizkraftwerk Hiltrop</td><td>Bochum</td><td>Erdgas (GuD)</td><td>40 MW</td><td>–</td><td>–</td></tr><tr><td>Datteln 4</td><td>Kreis Recklinghausen</td><td>Steinkohle</td><td>rund 1050 MW netto</td><td>45 %</td><td>25 MJ/kg</td></tr><tr><td>Niederaußem, Block K</td><td>Rhein-Erft-Kreis</td><td>Braunkohle</td><td>1000 MW</td><td>40 %</td><td>9 MJ/kg</td></tr><tr><td>Herne</td><td>Herne</td><td>Steinkohle</td><td>500 MW</td><td>40 %</td><td>25 MJ/kg</td></tr></table><p><b>Umrechnungen:</b> 1 kWh = 3,6 MJ · 1 MWh = 3600 MJ · 1 t = 1000 kg · 1 Tag = 24 h</p><p class="cap">Hinweis: Die Daten wurden vereinfacht (nach Original-AB 7b).</p></section><div id="lp" aria-hidden="true"></div></main><!--FN:START--><div class="fn"><a href="ab8_aufgaben.html">← AB 8: Vom Brennstoff zur Steckdose</a><a href="../index.html">Übersicht</a><a href="ab10_aufgaben.html">AB 10: Mehr Strom aus derselben Kohle →</a></div><!--FN:END--><footer>Dieselben Aufgaben und Materialien gibt es als PDF (oben).<br><small>Erstellt mit Claude Opus 5.5</small></footer><script>(function(){
+'use strict';
+const AB=9,KEY='HvK-Technik-Q1',ST='tk-ab'+AB;
+const SOL=(()=>{const b=atob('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'),k=new TextEncoder().encode(KEY),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i)^k[i%k.length];return JSON.parse(new TextDecoder().decode(u));})();
+const $=s=>document.querySelector(s),$$=(s,r)=>[...(r||document).querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// ---------- Speicher: Text in localStorage, Bilder/Zeichnungen in IndexedDB ----------
+let st={};try{st=JSON.parse(localStorage.getItem(ST)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(ST,JSON.stringify(st))}catch(e){}};
+const DB=(()=>{let p=null;const mem={};
+ const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('tk-lernprodukt',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e)}}));
+ const tx=(mode,fn)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction('kv',mode),s=t.objectStore('kv');const q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);}));
+ return{get:k=>tx('readonly',s=>s.get(k)).then(v=>v===undefined?mem[k]:v).catch(()=>mem[k]),
+  set:(k,v)=>{mem[k]=v;return tx('readwrite',s=>s.put(v,k)).catch(()=>{});},
+  del:k=>{delete mem[k];return tx('readwrite',s=>s.delete(k)).catch(()=>{});}};})();
+const kD=t=>`ab${AB}-d${t}`,kI=t=>`ab${AB}-i${t}`;
+// ---------- Felder ----------
+const ctrls=()=>$$('[data-k]'),tas=()=>$$('textarea[data-x]');
+function grow(a){a.style.height='auto';a.style.height=Math.max(70,a.scrollHeight+2)+'px';}
+function load(){ctrls().forEach(c=>{const v=(st.v||{})[c.dataset.k];if(v!=null)c.value=v;});
+ tas().forEach(a=>{a.value=(st.x||{})[a.dataset.x]||'';grow(a);});
+ $('#nm1').value=st.n1||'';$('#nm2').value=st.n2||'';if(st.pdf)unlock();}
+function collect(){st.v={};ctrls().forEach(c=>st.v[c.dataset.k]=c.value);st.x={};tas().forEach(a=>{if(a.value)st.x[a.dataset.x]=a.value;});st.n1=$('#nm1').value;st.n2=$('#nm2').value;save();}
+const SUPD={'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'-'};
+const num=s=>{s=(s||'').trim().replace(/\s/g,'').replace(/[−–]/g,'-');s=s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+$/,m=>'^'+[...m].map(c=>SUPD[c]).join(''));let e=0;let m=s.match(/^10\^(-?\d+)$/);if(m)return 10**(+m[1]);m=s.match(/^(.+?)(?:[·*×xX⋅]10\^?(-?\d+)|[eE](-?\d+))$/);if(m){s=m[1];e=+(m[2]!==undefined?m[2]:m[3]);}s=s.replace(/[.](?=\d{3}(\D|$))/g,'').replace(',','.');return s===''?NaN:(+s)*10**e;};
+const fmt=v=>typeof v==='number'?v.toLocaleString('de-DE',{maximumFractionDigits:Math.abs(v)>=100?1:(Math.abs(v)>=1?2:3)}):v;
+const wahl=()=>{const c=$('[data-k="1.kw"]');return c&&c.value?c.value:null;};
+function ans(d){let a=d.ans;if(a&&typeof a==='object'&&!Array.isArray(a)){const w=wahl();a=w?a[w]:null;}return a;}
+function check(c){const d=SOL.f[c.dataset.k];if(!d||d.ctl)return null;const a=ans(d);if(a==null)return false;
+ if(d.t==='num'){const v=num(c.value);if(isNaN(v))return false;const tol=d.tol!=null?d.tol:Math.abs(a)*d.rtol;return Math.abs(v-a)<=tol+1e-9;}
+ return a.includes(c.value);}
+// ---------- Zeichenflächen ----------
+const DRAWS={};
+function bgSrc(el){const bg=el.dataset.bg;if(!bg)return null;const id=bg==='kw'?((wahl()==='Kraftwerk B')?'m3':'m2'):bg;const im=document.querySelector('#'+id+' img');return im?im.src:null;}
+function initDraw(el){
+ const t=el.dataset.draw,cv=el.querySelector('canvas'),box=el.querySelector('.cv'),img=el.querySelector('img.bg');
+ const D={t,strokes:[],col:'#1d2430',w:2,er:false,pen:false,cur:null,el};DRAWS[t]=D;
+ const setBg=()=>{if(img){const s=bgSrc(el);if(s&&img.src!==s)img.src=s;}};setBg();D.setBg=setBg;
+ const ctx=cv.getContext('2d');
+ function size(){const r=box.getBoundingClientRect(),d=window.devicePixelRatio||1;if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);redraw();}
+ function line(c,s,W,H){c.globalCompositeOperation=s.e?'destination-out':'source-over';c.strokeStyle=s.c;c.lineWidth=(s.e?s.w*5:s.w)*W/800;c.lineCap='round';c.lineJoin='round';
+  c.beginPath();s.p.forEach((q,i)=>i?c.lineTo(q[0]*W,q[1]*H):c.moveTo(q[0]*W,q[1]*H));if(s.p.length===1)c.lineTo(s.p[0][0]*W+0.01,s.p[0][1]*H);c.stroke();}
+ function redraw(){ctx.clearRect(0,0,cv.width,cv.height);D.strokes.forEach(s=>line(ctx,s,cv.width,cv.height));ctx.globalCompositeOperation='source-over';}
+ D.redraw=redraw;D.line=line;
+ const pt=e=>{const r=cv.getBoundingClientRect();return[Math.round((e.clientX-r.left)/r.width*10000)/10000,Math.round((e.clientY-r.top)/r.height*10000)/10000];};
+ cv.addEventListener('pointerdown',e=>{if(e.pointerType==='pen')D.pen=true;if(D.pen&&e.pointerType==='touch')return;if(e.button>0)return;
+  e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){ }D.cur={c:D.col,w:D.w,e:D.er,p:[pt(e)]};D.strokes.push(D.cur);redraw();});
+ cv.addEventListener('pointermove',e=>{if(!D.cur)return;e.preventDefault();const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
+  for(const ev of evs){const q=pt(ev),l=D.cur.p[D.cur.p.length-1];if(Math.abs(q[0]-l[0])+Math.abs(q[1]-l[1])>0.0015)D.cur.p.push(q);}redraw();});
+ const end=()=>{if(!D.cur)return;D.cur=null;DB.set(kD(t),D.strokes);};
+ cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);cv.addEventListener('lostpointercapture',end);
+ el.querySelectorAll('.dc').forEach(b=>b.onclick=()=>{D.col=b.dataset.c;D.er=false;el.querySelectorAll('.dc,.de').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+ el.querySelectorAll('.dw').forEach(b=>b.onclick=()=>{D.w=+b.dataset.w;el.querySelectorAll('.dw').forEach(x=>x.classList.remove('on'));b.classList.add('on');});
+ el.querySelector('.de').onclick=e=>{D.er=true;el.querySelectorAll('.dc').forEach(x=>x.classList.remove('on'));e.currentTarget.classList.add('on');};
+ el.querySelector('.du').onclick=()=>{D.strokes.pop();redraw();DB.set(kD(t),D.strokes);};
+ el.querySelector('.dx').onclick=()=>{if(!D.strokes.length||!confirm('Zeichnung von Aufgabe '+t+' ganz löschen?'))return;D.strokes=[];redraw();DB.set(kD(t),D.strokes);};
+ if(img)img.addEventListener('load',size);
+ if(window.ResizeObserver)new ResizeObserver(size).observe(box);else window.addEventListener('resize',size);
+ DB.get(kD(t)).then(s=>{if(Array.isArray(s))D.strokes=s;size();});
+}
+function exportDraw(D){return new Promise(res=>{if(!D.strokes.length)return res(null);
+ const img=D.el.querySelector('img.bg');const W=img&&img.naturalWidth?Math.min(1600,img.naturalWidth):1200;const H=img&&img.naturalWidth?Math.round(W*img.naturalHeight/img.naturalWidth):900;
+ const out=document.createElement('canvas');out.width=W;out.height=H;const o=out.getContext('2d');o.fillStyle='#fff';o.fillRect(0,0,W,H);
+ if(img&&img.naturalWidth)o.drawImage(img,0,0,W,H);else{o.strokeStyle='#e6ebf2';o.lineWidth=1;for(let x=0;x<=W;x+=W/20){o.beginPath();o.moveTo(x,0);o.lineTo(x,H);o.stroke();}for(let y=0;y<=H;y+=H/15){o.beginPath();o.moveTo(0,y);o.lineTo(W,y);o.stroke();}}
+ const lay=document.createElement('canvas');lay.width=W;lay.height=H;const l=lay.getContext('2d');D.strokes.forEach(s=>D.line(l,s,W,H));o.drawImage(lay,0,0);
+ res(out.toDataURL('image/jpeg',0.85));});}
+// ---------- Fotos ----------
+const PICS={};
+function shrink(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.round(im.naturalWidth*s);c.height=Math.round(im.naturalHeight*s);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(url);res(c.toDataURL('image/jpeg',0.82));};im.onerror=()=>{URL.revokeObjectURL(url);rej(new Error('Bild'));};im.src=url;});}
+function thumbs(t){const th=document.querySelector(`[data-th="${t}"]`);if(!th)return;th.innerHTML='';(PICS[t]||[]).forEach((d,i)=>{const w=document.createElement('div');w.className='th';w.innerHTML=`<img alt="Foto ${i+1} zu Aufgabe ${t}"><button type="button" aria-label="Foto entfernen">×</button>`;w.querySelector('img').src=d;
+ w.querySelector('button').onclick=()=>{if(!confirm('Foto entfernen?'))return;PICS[t].splice(i,1);DB.set(kI(t),PICS[t]);thumbs(t);};th.appendChild(w);});}
+function initUp(inp){const t=inp.dataset.up;DB.get(kI(t)).then(v=>{PICS[t]=Array.isArray(v)?v:[];thumbs(t);});
+ inp.addEventListener('change',async()=>{const fs=[...inp.files];inp.value='';for(const f of fs){try{(PICS[t]=PICS[t]||[]).push(await shrink(f));}catch(e){alert('Dieses Bild konnte nicht gelesen werden.');}}DB.set(kI(t),PICS[t]);thumbs(t);});}
+// ---------- Prüfen und Musterlösung ----------
+function unlock(){$('#bchk').disabled=false;$('#chkhint').textContent='Zahlen und Zuordnungen: grün = richtig, rot = noch nicht. Zu jeder Aufgabe erscheint die Musterlösung.';}
+function zeigeML(){$$('section .ibox').forEach(b=>{const t=b.dataset.t,ml=b.querySelector('.ml');const h=SOL.ml[t];if(!h){return;}
+ const auto=SOL.auto.includes(+t);ml.innerHTML=`<div class="mlh">Musterlösung${auto?'':' (nicht automatisch geprüft – vergleichen Sie selbst)'}</div><div>${h}</div>`+(SOL.mi[t]||[]).map(s=>`<img alt="Musterlösung Aufgabe ${t}" src="${s}">`).join('');ml.hidden=false;});}
+function pruefen(){collect();st.chk=1;save();let r=0,n=0;ctrls().forEach(c=>{const ok=check(c),row=c.closest('.fr'),fb=row.querySelector('.fb');if(ok===null){fb.textContent='';return;}n++;if(ok)r++;
+ row.classList.toggle('ok',ok);row.classList.toggle('no',!ok);fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?'✓ richtig':(c.value===''?'– leer':'✗ noch nicht');});
+ $('#score').textContent=n?`${r} von ${n} automatisch geprüften Eingaben richtig. Alle anderen Aufgaben: mit der Musterlösung vergleichen.`:'Vergleichen Sie Ihre Antworten mit den Musterlösungen.';$('#bsol').hidden=!n;zeigeML();}
+function loes(){ctrls().forEach(c=>{const d=SOL.f[c.dataset.k];if(!d||d.ctl)return;const a=ans(d);if(a==null)return;const fb=c.closest('.fr').querySelector('.fb');
+ const txt=d.t==='num'?fmt(a):(Array.isArray(a)?a.join(' oder '):a);if(!fb.querySelector('.sl'))fb.insertAdjacentHTML('beforeend',` <span class="sl">Lösung: ${esc(txt)}</span>`);});}
+// ---------- Lernprodukt ----------
+function hatEtwas(seg){const t=seg.dataset.t;return [...seg.querySelectorAll('[data-k]')].some(c=>c.value!=='')||((st.x||{})[t]||'').trim()!==''||(PICS[t]||[]).length>0||(DRAWS[t]&&DRAWS[t].strokes.length>0);}
+async function lernprodukt(){collect();
+ if(!st.n1){alert('Bitte zuerst Ihren Namen eintragen.');$('#nm1').focus();return;}
+ const btn=$('#bpdf'),alt=btn.textContent;btn.textContent='⏳ wird erstellt …';btn.disabled=true;
+ try{
+ const h=document.querySelector('header.abh');
+ let s=`<div class="lk">Technik Q1 · Thermische Kraftwerke · Lernprodukt</div><h1>${h.querySelector('h1').innerHTML}</h1><div class="lz">${h.querySelector('.lz').innerHTML}</div>`;
+ s+=`<div class="who"><span><b>Name:</b> ${esc(st.n1)}</span>${st.n2?`<span><b>Partner:in:</b> ${esc(st.n2)}</span>`:''}<span><b>Datum:</b> ${new Date().toLocaleDateString('de-DE')}</span></div>`;
+ for(const seg of $$('.tseg')){const t=seg.dataset.t,za=seg.querySelector('.task.za');if(za&&!hatEtwas(seg))continue;
+  const cl=seg.cloneNode(true);
+  cl.querySelectorAll('[data-k]').forEach(c=>{const v=document.getElementById(c.id).value;const sp=document.createElement('span');sp.className='ans'+(v===''?' leer':'');sp.textContent=v===''?'(keine Angabe)':v;c.replaceWith(sp);});
+  cl.querySelectorAll('.fb,.ml,.dh,.dt,.shr').forEach(e=>e.remove());
+  const ta=cl.querySelector('.tal');const tx=(st.x||{})[t]||'';if(tx.trim()){const d=document.createElement('div');d.className='txt';d.textContent=tx;ta.replaceWith(d);}else ta.remove();
+  const dr=cl.querySelector('.draw');if(dr){const u=DRAWS[t]?await exportDraw(DRAWS[t]):null;if(u){const im=document.createElement('img');im.className='pimg';im.src=u;dr.replaceWith(im);}else dr.remove();}
+  const up=cl.querySelector('.up');const ps=PICS[t]||[];if(ps.length){up.innerHTML=ps.map((d,i)=>`<div class="pw"><div class="cap">Foto ${i+1}</div><img class="pimg" src="${d}"></div>`).join('');}else up.remove();
+  cl.querySelector('.ih').textContent='Unsere Bearbeitung';s+=`<div class="seg">${cl.innerHTML}</div>`;}
+ s+=`<div class="foot">Erstellt am ${new Date().toLocaleString('de-DE')} mit der Aufgabenseite AB ${AB}. ${st.chk?'<b>Hinweis: nach dem Prüfen der Ergebnisse erstellt.</b>':'Vor dem Prüfen erstellt.'}</div>`;
+ const lp=$('#lp');lp.innerHTML=s;
+ await Promise.all([...lp.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;})));
+ const prev=document.title;document.title=`Lernprodukt AB ${AB} – ${st.n1}${st.n2?' und '+st.n2:''}`;
+ const done=()=>{document.title=prev;st.pdf=1;save();unlock();window.removeEventListener('afterprint',done);};
+ window.addEventListener('afterprint',done);window.print();setTimeout(()=>{if(!st.pdf)done();},1500);
+ }finally{btn.textContent=alt;btn.disabled=false;}}
+// ---------- Start ----------
+document.addEventListener('input',e=>{if(e.target.matches('textarea[data-x]'))grow(e.target);if(e.target.matches('[data-k],#nm1,#nm2,textarea[data-x]'))collect();});
+document.addEventListener('change',e=>{if(e.target.matches('[data-k]')){collect();if(e.target.dataset.k==='1.kw')Object.values(DRAWS).forEach(D=>D.setBg());}});
+$('#bpdf').onclick=lernprodukt;$('#bchk').onclick=pruefen;$('#bsol').onclick=loes;
+$('#bclr').onclick=async()=>{if(!confirm('Alle Eingaben, Zeichnungen und Fotos dieser Seite löschen?'))return;st={};save();
+ for(const t of Object.keys(DRAWS)){DRAWS[t].strokes=[];DRAWS[t].redraw();await DB.del(kD(t));}
+ for(const t of Object.keys(PICS)){PICS[t]=[];thumbs(t);await DB.del(kI(t));}
+ ctrls().forEach(c=>{c.value='';const r=c.closest('.fr');r.classList.remove('ok','no');r.querySelector('.fb').textContent='';});tas().forEach(a=>{a.value='';grow(a);});
+ $$('.ml').forEach(m=>{m.hidden=true;m.innerHTML='';});$('#nm1').value='';$('#nm2').value='';$('#score').textContent='';$('#bsol').hidden=true;$('#bchk').disabled=true;$('#chkhint').textContent='Erst nach dem PDF möglich.';};
+load();$$('.draw').forEach(initDraw);$$('input[data-up]').forEach(initUp);
+})();
+</script></body></html>
