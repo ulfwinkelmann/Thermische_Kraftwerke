@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lernmodul: Der Kraftwerksprozess – Thermische Kraftwerke</title><style>
+/* VOICE  ruhig, schulisch, wie die übrigen Seiten der Reihe
+   IDEA   die Folie aus dem Unterricht, die sich selbst erklärt – Schritt für Schritt
+   PICTURE das Blockschaltbild, das sich synchron zur Stimme aufbaut
+   COLOUR/TYPE Farben und Schrift der Website (Tinte #1d2430, Bauteilfarben der Folie)
+   LAYOUT Navigation der Reihe, Player oben, Kapitelliste, darunter das Quiz */
+:root{color-scheme:light;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--soft:#f4f7fa;--blue:#1f5fbf;--ok:#1e8449;--bad:#b03a2e;
+--cR:#e8a49c;--cG:#9fd0ad;--cB:#a9c4ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(4vw,14px);background:#1d2430;color:#fff;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.sn a{color:#fff;text-decoration:none}.sn .home{font-weight:700;margin-right:6px}
+.snk{display:flex;flex-wrap:wrap;gap:6px 14px}.kg{display:inline-flex;align-items:center;gap:4px}
+.kl{font-size:12px;color:#b9c6d6;margin-right:2px}
+.abn{display:inline-block;min-width:28px;text-align:center;padding:3px 6px;border:1px solid #5b6675;border-radius:5px}
+.abn:hover{border-color:#fff}.abn.on{background:#fff;color:#1d2430!important;font-weight:700}
+header{padding:18px max(5vw,16px) 12px}header .k{color:var(--mut);font-size:14px}
+h1{margin:4px 0 8px;font-size:clamp(26px,4vw,38px);line-height:1.1}
+.frei{background:#f8f3fb;border-left:5px solid #8e44ad;padding:8px 12px;border-radius:4px;max-width:980px;font-size:16px}
+main{max-width:1040px;margin:0 auto;padding:6px max(4vw,14px) 50px}
+h2{font-size:24px;margin:30px 0 10px;border-bottom:2px solid var(--ink);padding-bottom:4px}
+/* Player */
+.player{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;box-shadow:0 2px 10px rgba(29,36,48,.06)}
+.stage{position:relative;aspect-ratio:16/9;background:#fff;cursor:pointer}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
+.stage img.on{opacity:1}
+.big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:88px;height:88px;border-radius:50%;border:0;background:rgba(29,36,48,.86);color:#fff;font-size:34px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding-left:6px}
+.big[hidden]{display:none}
+.cap{min-height:5.2em;padding:12px 16px;background:var(--soft);border-top:1px solid var(--line);font-size:17px}
+.cap[hidden]{display:none}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.ctl button{font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:6px 12px;border:1px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer;color:var(--ink)}
+.ctl button.main{background:var(--ink);color:#fff;min-width:112px;font-weight:600}
+.ctl button[aria-pressed=true]{background:var(--ink);color:#fff}
+.ctl button:focus-visible,.ch button:focus-visible,.opt:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.time{font-variant-numeric:tabular-nums;color:var(--mut);font-size:15px;white-space:nowrap;margin-left:auto}
+.track{display:flex;gap:3px;padding:0 12px 12px}
+.track button{flex:1 1 0;height:14px;border:0;border-radius:3px;background:#e3e8ef;padding:0;cursor:pointer;position:relative;overflow:hidden}
+.track button i{position:absolute;inset:0 auto 0 0;width:0;background:var(--ink)}
+/* Kapitel */
+.ch{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.ch button{width:100%;text-align:left;font:inherit;font-size:15px;padding:8px 12px;min-height:44px;border:1px solid var(--line);border-left:6px solid var(--c,#1d2430);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.ch button b{display:block;font-size:13px;color:var(--mut);font-weight:600}
+.ch button.on{border-color:var(--ink);border-left-color:var(--c,#1d2430);background:var(--soft);font-weight:700}
+.tip{color:var(--mut);font-size:15px;margin:10px 0 0}
+/* Quiz */
+.q{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:14px 0}
+.q h3{margin:0 0 10px;font-size:18px;line-height:1.35}.q h3 span{color:var(--mut);font-weight:600;margin-right:6px}
+.opts{display:grid;gap:8px}
+.opt{font:inherit;font-size:16px;text-align:left;padding:10px 14px;min-height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer;color:var(--ink)}
+.opt:hover:not(:disabled){border-color:var(--ink)}.opt:disabled{cursor:default}
+.opt.r{border-color:var(--ok);background:#eaf5ee;font-weight:600}.opt.f{border-color:var(--bad);background:#fbeeec}
+.fb{margin-top:10px;padding:8px 12px;border-radius:6px;font-size:16px}.fb[hidden]{display:none}
+.fb.r{background:#eaf5ee;border-left:4px solid var(--ok)}.fb.f{background:#fbeeec;border-left:4px solid var(--bad)}
+.score{border:2px solid var(--ink);border-radius:10px;padding:16px;margin-top:18px;background:var(--soft)}
+.score[hidden]{display:none}.score b{font-size:28px}
+.score button{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border:1px solid var(--ink);background:#fff;border-radius:6px;cursor:pointer;margin-top:8px}
+.fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
+.fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.cap{font-size:16px}.big{width:68px;height:68px;font-size:26px}.time{margin-left:0;width:100%}}
+@media(prefers-reduced-motion:reduce){.stage img{transition:none}}
+</style></head><body>
+<div class="sn"><a class="home" href="../../../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg"><span class="kl">K1</span><a class="abn" href="../../ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="../../ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg"><span class="kl">K2</span><a class="abn" href="../../ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="../../ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg"><span class="kl">K3</span><a class="abn" href="../../ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="../../ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="../../ab7.html" title="AB 7: Technische Arbeit aus dem T-s-Diagramm">7</a></span><span class="kg"><span class="kl">K4</span><a class="abn" href="../../ab8.html" title="AB 8: Vom Brennstoff zur Steckdose">8</a><a class="abn" href="../../ab9.html" title="AB 9: Kraftwerke in der Region">9</a><a class="abn" href="../../ab10.html" title="AB 10: Mehr Strom aus derselben Kohle">10</a></span><span class="kg"><span class="kl">K5</span><a class="abn" href="../../ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="../../ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="../../ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="../../zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div>
+<header><div class="k">Zusatzmaterial · Kapitel 1 · passt zu AB 2</div><h1>Der Kraftwerksprozess: ein Kreislauf</h1>
+<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zum Blockschaltbild an (ca. 1½ Minuten) und prüfen Sie sich danach mit dem Quiz. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
+<main>
+<div class="player">
+ <div class="stage" id="stage">
+  <img src="bild0.jpg" alt="Blockschaltbild des Kraftwerks mit den Zustandspunkten 1 bis 4" class="on">
+  <img src="bild1.jpg" alt="Dampferzeuger hervorgehoben: Wasser nimmt Wärme auf, verdampft und wird überhitzt">
+  <img src="bild2.jpg" alt="Zusätzlich Turbine hervorgehoben: Dampf entspannt sich und gibt Arbeit an den Generator ab">
+  <img src="bild3.jpg" alt="Zusätzlich Kondensator hervorgehoben: Dampf gibt Wärme an das Kühlwasser ab">
+  <img src="bild4.jpg" alt="Alle vier Bauteile hervorgehoben, zusätzlich Speisewasserpumpe: hebt den Druck auf 100 bar">
+  <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
+ </div>
+ <div class="ctl">
+  <button type="button" id="prev" aria-label="Vorheriger Schritt">⏮</button>
+  <button type="button" id="play" class="main">▶ Abspielen</button>
+  <button type="button" id="next" aria-label="Nächster Schritt">⏭</button>
+  <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
+  <span class="time" id="time">0:00 / 1:28</span>
+ </div>
+ <div class="track" id="track"></div>
+ <div class="cap" id="cap" aria-live="polite"></div>
+</div>
+<ol class="ch" id="ch"></ol>
+<p class="tip">Tipp: Mit der Leertaste starten und pausieren, mit den Pfeiltasten ← → springen Sie zwischen den Schritten.</p>
+
+<h2 id="quiz">Quiz: Haben Sie’s verstanden?</h2>
+<p class="tip" style="margin-top:0">7 Fragen. Klicken Sie jeweils auf die Antwort, die Sie für richtig halten – Sie erhalten sofort eine Rückmeldung.</p>
+<div id="qs"></div>
+<div class="score" id="score" hidden><div><b id="pts"></b></div><p id="msg" style="margin:6px 0 0"></p><button type="button" id="again">Quiz neu starten</button></div>
+</main>
+<div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab2.html">AB 2: Das Kraftwerk auf einen Blick →</a></div>
+<footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
+<script>{
+const SEG=[
+ {t:"Einleitung",s:"Überblick",img:0,c:"#1d2430",d:14.5,
+  x:"In einem Kohlekraftwerk fließt das Wasser in einem geschlossenen Kreislauf. Im Blockschaltbild sind dafür vier Punkte markiert, eins bis vier. Wir gehen den Kreislauf jetzt einmal Schritt für Schritt durch und beginnen beim Dampferzeuger."},
+ {t:"Dampferzeuger",s:"4 → 1",img:1,c:"#e8a49c",d:15.6,
+  x:"Von Punkt 4 nach Punkt 1: der Dampferzeuger. Hier wird der Energieträger, zum Beispiel Kohle, verbrannt. Das Wasser nimmt die Wärme auf, verdampft und wird überhitzt. An Punkt 1 haben wir Heißdampf mit 100 bar und 550 °C."},
+ {t:"Turbine",s:"1 → 2",img:2,c:"#9fd0ad",d:17.1,
+  x:"Von Punkt 1 nach Punkt 2: die Turbine. Der Dampf entspannt sich, treibt die Turbine an und gibt dabei Arbeit an den Generator ab. An Punkt 2 ist davon nur noch Nassdampf übrig, mit einem Druck von 0,05 bar und einer Temperatur von knapp 33 °C."},
+ {t:"Kondensator",s:"2 → 3",img:3,c:"#a9c4ea",d:19.5,
+  x:"Von Punkt 2 nach Punkt 3: der Kondensator. Der Dampf gibt Wärme an das Kühlwasser ab und wird dabei wieder zu Wasser. Das Kühlwasser bringt diese Wärme zum Kühlturm, wo sie mit der feuchten Luft entweicht. An Punkt 3 haben wir siedendes Wasser, weiterhin bei 0,05 bar und knapp 33 °C."},
+ {t:"Speisewasserpumpe",s:"3 → 4",img:4,c:"#9fd0ad",d:11.9,
+  x:"Von Punkt 3 nach Punkt 4: die Speisewasserpumpe. Die Pumpe nimmt Arbeit auf und hebt den Druck wieder auf 100 bar. Die Temperatur bleibt dabei fast gleich, bei etwa 33 °C."},
+ {t:"Der Kreis schließt sich",s:"Zusammenfassung",img:4,c:"#1d2430",d:9.7,
+  x:"Damit sind wir wieder am Anfang. Das Wasser durchläuft immer wieder denselben Kreis: Nach einem Umlauf ist es wieder genau im selben Zustand wie vorher."}
+];
+const $=id=>document.getElementById(id);
+const imgs=[...document.querySelectorAll('#stage img')];
+const au=new Audio();au.preload="auto";
+let cur=0,playing=false,gapT=null;
+const TOT=SEG.reduce((a,s)=>a+s.d,0);
+const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
+$("track").innerHTML=SEG.map((s,i)=>`<button type="button" style="flex-grow:${s.d}" aria-label="Schritt ${i+1}: ${s.t}"><i></i></button>`).join("");
+$("ch").innerHTML=SEG.map((s,i)=>`<li><button type="button" style="--c:${s.c}"><b>${i+1} · ${s.s}</b>${s.t}</button></li>`).join("");
+const bars=[...document.querySelectorAll("#track i")],chs=[...document.querySelectorAll("#ch button")];
+function show(i){
+ imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));
+ chs.forEach((b,k)=>{b.classList.toggle("on",k===i);b.setAttribute("aria-current",k===i?"step":"false")});
+ $("cap").textContent=SEG[i].x;
+}
+function upd(){
+ const t=au.currentTime||0;
+ bars.forEach((b,k)=>b.style.width=k<cur?"100%":k>cur?"0":Math.min(100,t/SEG[k].d*100)+"%");
+ const done=SEG.slice(0,cur).reduce((a,s)=>a+s.d,0)+Math.min(t,SEG[cur].d);
+ $("time").textContent=fmt(done)+" / "+fmt(TOT);
+}
+function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;}
+function go(i,autoplay){
+ clearTimeout(gapT);cur=Math.max(0,Math.min(SEG.length-1,i));
+ au.src="ton"+cur+".mp3";show(cur);upd();
+ if(autoplay){au.play().then(()=>{playing=true;setBtn()}).catch(()=>{playing=false;setBtn()})}
+ else{playing=false;setBtn()}
+}
+function toggle(){
+ if(playing){au.pause();clearTimeout(gapT);playing=false;setBtn();return}
+ if(!au.src)go(cur,true);
+ else au.play().then(()=>{playing=true;setBtn()}).catch(()=>{});
+}
+au.addEventListener("timeupdate",upd);
+au.addEventListener("ended",()=>{
+ if(cur<SEG.length-1){gapT=setTimeout(()=>go(cur+1,true),500)}
+ else{playing=false;setBtn();upd();bars.forEach(b=>b.style.width="100%");
+  setTimeout(()=>$("quiz").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}),900)}
+});
+$("play").onclick=toggle;$("big").onclick=e=>{e.stopPropagation();toggle()};$("stage").onclick=toggle;
+$("prev").onclick=()=>go(cur-1,playing);$("next").onclick=()=>go(cur+1,playing);
+document.querySelectorAll("#track button").forEach((b,i)=>b.onclick=()=>go(i,true));
+chs.forEach((b,i)=>b.onclick=()=>go(i,true));
+$("ccBtn").onclick=function(){const on=this.getAttribute("aria-pressed")!=="true";this.setAttribute("aria-pressed",on);$("cap").hidden=!on};
+document.addEventListener("keydown",e=>{
+ if(e.target.closest("button,input,a,textarea"))return;
+ if(e.key===" "){e.preventDefault();toggle()}
+ else if(e.key==="ArrowRight")go(cur+1,playing);
+ else if(e.key==="ArrowLeft")go(cur-1,playing);
+});
+show(0);
+
+/* Quiz: erste Antwort ist jeweils die richtige, Reihenfolge wird gemischt */
+const Q=[
+ ["In welcher Reihenfolge durchläuft das Wasser die Bauteile, wenn man beim Dampferzeuger beginnt?",
+  ["Dampferzeuger → Turbine → Kondensator → Speisewasserpumpe","Dampferzeuger → Speisewasserpumpe → Turbine → Kondensator","Dampferzeuger → Kondensator → Turbine → Speisewasserpumpe","Dampferzeuger → Turbine → Speisewasserpumpe → Kondensator"],
+  "Vom Dampferzeuger (4 → 1) geht der Heißdampf in die Turbine (1 → 2), dann in den Kondensator (2 → 3) und als Wasser über die Speisewasserpumpe (3 → 4) zurück."],
+ ["In welchem Bauteil wird Arbeit an den Generator abgegeben?",
+  ["Turbine","Dampferzeuger","Kondensator","Speisewasserpumpe"],
+  "In der Turbine entspannt sich der Dampf und treibt über die Welle den Generator an."],
+ ["Was passiert im Kondensator (2 → 3)?",
+  ["Der Dampf gibt Wärme an das Kühlwasser ab und wird wieder zu Wasser.","Das Wasser nimmt Wärme auf und verdampft.","Der Druck wird auf 100 bar erhöht.","Der Dampf wird überhitzt."],
+  "Im Kondensator wird Wärme abgeführt: Der Nassdampf kondensiert bei 0,05 bar und knapp 33 °C zu siedendem Wasser. Die Wärme geht über das Kühlwasser zum Kühlturm."],
+ ["Welche Aufgabe hat die Speisewasserpumpe?",
+  ["Sie nimmt Arbeit auf und hebt den Druck des Wassers auf 100 bar.","Sie pumpt das Kühlwasser zum Kühlturm.","Sie gibt Arbeit an den Generator ab.","Sie kühlt das Wasser auf 33 °C ab."],
+  "Die Speisewasserpumpe bringt das Wasser von 0,05 bar auf 100 bar. Das Kühlwasser zum Kühlturm fördert eine andere Pumpe: die Kühlwasserpumpe."],
+ ["In welchem Zustand ist das Wasser an Punkt 1?",
+  ["Heißdampf mit 100 bar und 550 °C","Nassdampf mit 0,05 bar und knapp 33 °C","Siedendes Wasser mit 0,05 bar und knapp 33 °C","Wasser mit 100 bar und etwa 33 °C"],
+  "Punkt 1 liegt hinter dem Dampferzeuger: Dort hat das Wasser die meiste Energie – überhitzter Dampf mit 100 bar und 550 °C."],
+ ["An welchen Bauteilen wird Wärme übertragen?",
+  ["Am Dampferzeuger (Wärme zu) und am Kondensator (Wärme ab)","An der Turbine und an der Speisewasserpumpe","Nur am Dampferzeuger","Am Dampferzeuger und an der Turbine"],
+  "Wärme fließt am Dampferzeuger hinein und am Kondensator hinaus. An Turbine und Pumpe wird dagegen Arbeit übertragen."],
+ ["Warum spricht man beim Kraftwerksprozess von einem Kreislauf?",
+  ["Nach einem Umlauf ist das Wasser wieder genau im selben Zustand wie vorher.","Weil das Wasser nach jedem Umlauf durch frisches Wasser ersetzt wird.","Weil die Temperatur mit jedem Umlauf etwas steigt.","Weil das Kühlwasser in den Dampferzeuger zurückfließt."],
+  "Das Wasser durchläuft immer wieder dieselben Zustände 1 → 2 → 3 → 4 → 1. Würde sich der Zustand bei jedem Umlauf ändern, wäre es kein Kreisprozess."]
+];
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let right=0,answered=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(){
+ right=0;answered=0;$("score").hidden=true;
+ $("qs").innerHTML=Q.map((q,n)=>`<div class="q" data-n="${n}"><h3><span>${n+1}.</span>${esc(q[0])}</h3><div class="opts">${
+  shuffle(q[1].map((a,k)=>({a,k}))).map(o=>`<button type="button" class="opt" data-k="${o.k}">${esc(o.a)}</button>`).join("")
+ }</div><div class="fb" hidden></div></div>`).join("");
+ document.querySelectorAll(".q").forEach(box=>{
+  const n=+box.dataset.n,fb=box.querySelector(".fb");
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+   const ok=b.dataset.k==="0";
+   box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.dataset.k==="0")o.classList.add("r")});
+   if(!ok)b.classList.add("f");
+   fb.className="fb "+(ok?"r":"f");fb.hidden=false;
+   fb.innerHTML="<b>"+(ok?"Richtig.":"Nicht ganz.")+"</b> "+esc(Q[n][2]);
+   answered++;if(ok)right++;
+   if(answered===Q.length)finish();
+  });
+ });
+}
+function finish(){
+ $("pts").textContent=right+" von "+Q.length+" Punkten";
+ $("msg").textContent=right===Q.length?"Sehr gut – Sie haben den Kreislauf sicher verstanden.":
+  right>=5?"Gut gemacht! Schauen Sie sich die Erklärungen zu den falschen Antworten noch einmal an.":
+  "Hören Sie sich die Schritte oben noch einmal an und versuchen Sie es dann erneut.";
+ $("score").hidden=false;
+}
+$("again").onclick=()=>{build();$("quiz").scrollIntoView()};
+build();
+}</script>
+</body></html>
