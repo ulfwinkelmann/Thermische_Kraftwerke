@@ -87,7 +87,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <img src="bild0.jpg" alt="Folie: Wärme für 1 kg Wasser bei 1 bar – Balkenvergleich">
   <img src="bild1.jpg" alt="Folie: Teilchen im Wasser dicht, im Dampf weit auseinander">
   <img src="bild2.jpg" alt="Folie: Merke – im Nassdampf bleibt die Temperatur gleich">
-  <video id="vid" class="on" src="isobare.mp4?v=f4993287" poster="start.jpg" muted playsinline preload="auto" aria-label="Animation: Die 1-bar-Isobare im T-s-Diagramm – erwärmen, verdampfen, überhitzen"></video>
+  <video id="vid" class="on" src="isobare.mp4?v=5ba6afc8" poster="start.jpg" muted playsinline preload="auto" aria-label="Animation: Die 1-bar-Isobare im T-s-Diagramm – erwärmen, verdampfen, überhitzen"></video>
   <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
  </div>
  <div class="qp" id="qp" hidden aria-live="polite"></div>
@@ -96,9 +96,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <button type="button" id="back" aria-label="10 Sekunden zurück">↺ 10 s</button>
   <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
   <button type="button" id="fsBtn" aria-label="Vollbild" hidden>⛶ Vollbild</button>
-  <span class="time" id="time">0:00 / 2:20</span>
+  <span class="time" id="time">0:00 / 2:23</span>
  </div>
- <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="140" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
+ <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="143" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
  <div class="cap" id="cap" aria-live="polite"></div>
 </div>
 <p class="tip">Klicken oder ziehen Sie in der Leiste, um an eine beliebige Stelle zu springen. Der violette Punkt am Ende zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: 5 Sekunden zurück/vor · F: Vollbild.</p>
@@ -107,16 +107,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
 /* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild (-1 = keins), v:1 = Video isobare.mp4 läuft synchron, x = Untertitel */
-const TOT=140.37;
+const TOT=143.41;
 const SEG=[
  {t0:0.0,img:-1,v:1,x:"Was passiert im T-s-Diagramm, wenn wir Wasser erhitzen? Wir starten mit 1 kg Wasser bei 20 °C und 1 bar, also etwa dem Luftdruck um uns herum. Wir führen Wärme zu, und der Druck bleibt dabei gleich. Wir laufen also auf einer Linie gleichen Drucks, der Isobare."},
- {t0:17.92,img:-1,v:1,x:"Zuerst ist das Wasser flüssig. Die Wärme macht die Wasserteilchen schneller, also steigt die Temperatur. Wir laufen an der Siedelinie entlang nach oben, bis wir bei 100 °C ankommen. Dafür brauchen wir etwa 335 kJ/kg."},
- {t0:34.04,img:-1,v:1,x:"Jetzt siedet das Wasser. Wir führen weiter Wärme zu, aber die Temperatur bleibt bei 100 °C stehen. Die Isobare läuft deshalb waagerecht durch die Glocke, das Nassdampfgebiet. Hier gibt es Wasser und Dampf gleichzeitig. Die Wärme macht die Teilchen nicht schneller, sondern löst sie voneinander. Diese Energie heißt Verdampfungsenthalpie."},
- {t0:54.53,img:-1,v:1,x:"Erst an der Taulinie ist das letzte Wasser verdampft. Dafür waren rund 2260 kJ/kg nötig, fast siebenmal so viel wie für das Erwärmen von 20 auf 100 °C."},
- {t0:67.3,img:-1,v:1,x:"Jetzt haben wir nur noch Dampf, also ein Gas. Erst jetzt erhöht die Wärme die Temperatur wieder. Der Dampf wird überhitzt, und die Isobare steigt rechts der Taulinie steil an, hier bis 200 °C."},
- {t0:80.85,img:0,x:"Wohin geht also die Energie beim Verdampfen? Das Erwärmen von 20 auf 100 °C kostet etwa 335 kJ/kg, das Überhitzen bis 200 °C etwa 200 kJ/kg. Das Verdampfen braucht mit rund 2260 kJ/kg mit Abstand am meisten."},
- {t0:100.19,img:1,x:"Die Temperatur ist ein Maß dafür, wie schnell sich die Teilchen bewegen. Im flüssigen Wasser liegen sie dicht beieinander und ziehen sich gegenseitig an. Beim Verdampfen muss die Wärme diese Anziehung überwinden und die Teilchen weit auseinanderbringen. Schneller werden sie dabei nicht. Deshalb bleibt die Temperatur gleich, obwohl wir Energie zuführen."},
- {t0:120.42,img:2,x:"Merken Sie sich: Im Nassdampfgebiet geht die Wärme in die Verdampfungsenthalpie, und die Temperatur bleibt konstant. Erst wenn alles verdampft ist, kann der Dampf über 100 °C heiß werden. Das kennen Sie vom Nudelwasser: Es kocht bei 100 °C, egal wie hoch die Herdplatte steht. Es verdampft nur schneller."}
+ {t0:17.79,img:-1,v:1,x:"Zuerst ist das Wasser flüssig. Die Wärme macht die Wasserteilchen schneller, also steigt die Temperatur. Wir laufen an der Siedelinie entlang nach oben, bis wir bei 100 °C ankommen. Dafür brauchen wir etwa 335 kJ/kg."},
+ {t0:34.05,img:-1,v:1,x:"Jetzt siedet das Wasser. Wir führen weiter Wärme zu, aber die Temperatur bleibt bei 100 °C stehen. Die Isobare läuft deshalb waagerecht durch die Glocke, das Nassdampfgebiet. Hier gibt es Wasser und Dampf gleichzeitig. Die Wärme macht die Teilchen nicht schneller, sondern löst sie voneinander. Diese Energie heißt Verdampfungsenthalpie."},
+ {t0:54.85,img:-1,v:1,x:"Erst an der Taulinie ist das letzte Wasser verdampft. Dafür waren rund 2260 kJ/kg nötig, fast siebenmal so viel wie für das Erwärmen von 20 auf 100 °C."},
+ {t0:67.98,img:-1,v:1,x:"Jetzt haben wir nur noch Dampf, also ein Gas. Erst jetzt erhöht die Wärme die Temperatur wieder. Der Dampf wird überhitzt, und die Isobare steigt rechts der Taulinie steil an, hier bis 200 °C."},
+ {t0:80.83,img:0,x:"Wohin geht also die Energie beim Verdampfen? Das Erwärmen von 20 auf 100 °C kostet etwa 335 kJ/kg, das Überhitzen bis 200 °C etwa 200 kJ/kg. Das Verdampfen braucht mit rund 2260 kJ/kg mit Abstand am meisten."},
+ {t0:103.33,img:1,x:"Die Temperatur ist ein Maß dafür, wie schnell sich die Teilchen bewegen. Im flüssigen Wasser liegen sie dicht beieinander und ziehen sich gegenseitig an. Beim Verdampfen muss die Wärme diese Anziehung überwinden und die Teilchen weit auseinanderbringen. Schneller werden sie dabei nicht. Deshalb bleibt die Temperatur gleich, obwohl wir Energie zuführen."},
+ {t0:123.75,img:2,x:"Merken Sie sich: Im Nassdampfgebiet geht die Wärme in die Verdampfungsenthalpie, und die Temperatur bleibt konstant. Erst wenn alles verdampft ist, kann der Dampf über 100 °C heiß werden. Das kennen Sie vom Nudelwasser: Es kocht bei 100 °C, egal wie hoch die Herdplatte steht. Es verdampft nur schneller."}
 ];
 /* Fragen: a = nach welchem Schritt sie kommen (letzter Schritt = am Ende); erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
@@ -143,7 +143,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
 const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
-const au=new Audio("ton.mp3?v=59049c0c");au.preload="auto";
+const au=new Audio("ton.mp3?v=24a63dd9");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
 const now=()=>pend!==null?pend:(au.currentTime||0);
