@@ -1,0 +1,35 @@
+# Lädt die Website bei jedem Push auf "main" automatisch zu all-inkl hoch.
+# Benötigt drei Repository-Secrets: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
+
+name: Upload zu all-inkl
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # erlaubt manuelles Starten im Actions-Tab
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dateien holen
+        uses: actions/checkout@v5
+
+      - name: Per FTPS hochladen
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          server-dir: ./
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            _archive/**
+            .nojekyll
