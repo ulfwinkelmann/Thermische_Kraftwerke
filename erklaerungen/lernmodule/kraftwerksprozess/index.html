@@ -97,9 +97,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <button type="button" id="back" aria-label="10 Sekunden zurück">↺ 10 s</button>
   <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
   <button type="button" id="fsBtn" aria-label="Vollbild" hidden>⛶ Vollbild</button>
-  <span class="time" id="time">0:00 / 1:30</span>
+  <span class="time" id="time">0:00 / 1:29</span>
  </div>
- <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="90" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
+ <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="89" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
  <div class="cap" id="cap" aria-live="polite"></div>
 </div>
 <p class="tip">Klicken oder ziehen Sie in der Leiste, um an eine beliebige Stelle zu springen. Der violette Punkt am Ende zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: 5 Sekunden zurück/vor · F: Vollbild.</p>
@@ -108,14 +108,14 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
 /* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild (-1 = keins), v:1 = Video carnot.mp4 läuft synchron, x = Untertitel */
-const TOT=89.66;
+const TOT=88.54;
 const SEG=[
  {t0:0.0,img:0,x:"In einem Kohlekraftwerk fließt das Wasser in einem geschlossenen Kreislauf. Im Blockschaltbild sind dafür vier Punkte markiert, eins bis vier. Wir gehen den Kreislauf jetzt einmal Schritt für Schritt durch und beginnen beim Dampferzeuger."},
- {t0:14.79,img:1,x:"Von Punkt 4 nach Punkt 1: der Dampferzeuger. Hier wird der Energieträger, zum Beispiel Kohle, verbrannt. Das Wasser nimmt die Wärme auf, verdampft und wird überhitzt. An Punkt 1 haben wir Heißdampf mit 100 bar und 550 °C."},
- {t0:30.67,img:2,x:"Von Punkt 1 nach Punkt 2: die Turbine. Der Dampf entspannt sich, treibt die Turbine an und gibt dabei Arbeit an den Generator ab. An Punkt 2 ist davon nur noch Nassdampf übrig, mit einem Druck von 0,05 bar und einer Temperatur von knapp 33 °C."},
- {t0:48.05,img:3,x:"Von Punkt 2 nach Punkt 3: der Kondensator. Der Dampf gibt Wärme an das Kühlwasser ab und wird dabei wieder zu Wasser. Das Kühlwasser bringt diese Wärme zum Kühlturm, wo sie mit der feuchten Luft entweicht. An Punkt 3 haben wir siedendes Wasser, weiterhin bei 0,05 bar und knapp 33 °C."},
- {t0:67.83,img:4,x:"Von Punkt 3 nach Punkt 4: die Speisewasserpumpe. Die Pumpe nimmt Arbeit auf und hebt den Druck wieder auf 100 bar. Die Temperatur bleibt dabei fast gleich, bei etwa 33 °C."},
- {t0:80.06,img:4,x:"Damit sind wir wieder am Anfang. Das Wasser durchläuft immer wieder denselben Kreis: Nach einem Umlauf ist es wieder genau im selben Zustand wie vorher."}
+ {t0:14.61,img:1,x:"Von Punkt 4 nach Punkt 1: der Dampferzeuger. Hier wird der Energieträger, zum Beispiel Kohle, verbrannt. Das Wasser nimmt die Wärme auf, verdampft und wird überhitzt. An Punkt 1 haben wir Heißdampf mit 100 bar und 550 °C."},
+ {t0:30.45,img:2,x:"Von Punkt 1 nach Punkt 2: die Turbine. Der Dampf entspannt sich, treibt die Turbine an und gibt dabei Arbeit an den Generator ab. An Punkt 2 ist davon nur noch Nassdampf übrig, mit einem Druck von 0,05 bar und einer Temperatur von knapp 33 °C."},
+ {t0:48.12,img:3,x:"Von Punkt 2 nach Punkt 3: der Kondensator. Der Dampf gibt Wärme an das Kühlwasser ab und wird dabei wieder zu Wasser. Das Kühlwasser bringt diese Wärme zum Kühlturm, wo sie mit der feuchten Luft entweicht. An Punkt 3 haben wir siedendes Wasser, weiterhin bei 0,05 bar und knapp 33 °C."},
+ {t0:67.05,img:4,x:"Von Punkt 3 nach Punkt 4: die Speisewasserpumpe. Die Pumpe nimmt Arbeit auf und hebt den Druck wieder auf 100 bar. Die Temperatur bleibt dabei fast gleich, bei etwa 33 °C."},
+ {t0:79.22,img:4,x:"Damit sind wir wieder am Anfang. Das Wasser durchläuft immer wieder denselben Kreis: Nach einem Umlauf ist es wieder genau im selben Zustand wie vorher."}
 ];
 /* Fragen: a = nach welchem Schritt sie kommen (letzter Schritt = am Ende); erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
@@ -145,7 +145,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
 const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
-const au=new Audio("ton.mp3?v=8757eb47");au.preload="auto";
+const au=new Audio("ton.mp3?v=d36b0972");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
 const now=()=>pend!==null?pend:(au.currentTime||0);

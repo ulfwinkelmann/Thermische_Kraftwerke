@@ -106,7 +106,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <img src="bild19.jpg" alt="Folie: Turbine und Pumpe – Arbeit">
   <img src="bild20.jpg" alt="Folie: Kondensator – 2 → 3 · Wärme raus">
   <img src="bild21.jpg" alt="Folie: Folgerung – qab = T · Δs">
-  <video id="vid" src="carnot.mp4?v=2f2f6d95" muted playsinline preload="auto" aria-label="Animation: Carnots Mühlrad-Vergleich"></video>
+  <video id="vid" src="carnot.mp4?v=efdf628c" muted playsinline preload="auto" aria-label="Animation: Carnots Mühlrad-Vergleich"></video>
   <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
  </div>
  <div class="qp" id="qp" hidden aria-live="polite"></div>
@@ -126,34 +126,34 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
 /* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild (-1 = keins), v:1 = Video carnot.mp4 läuft synchron, x = Untertitel */
-const TOT=278.46;
+const TOT=278.21;
 const SEG=[
  {t0:0.0,img:0,x:"In der Energiebilanz eines Kraftwerks sieht man: Mehr als die Hälfte der Energie geht als Abwärme weg. Warum ist das so? Um das zu verstehen, brauchen wir die Entropie. Wenn man nachschlägt, was Entropie ist, findet man viele berühmte Antworten."},
- {t0:15.42,img:1,x:"Erwin Schrödinger sprach 1944 von der Neigung, von Ordnung in Unordnung überzugehen."},
- {t0:22.11,img:2,x:"Rudolf Clausius, der den Begriff erfunden hat, schrieb 1865: Die Entropie der Welt strebt einem Maximum zu."},
- {t0:30.62,img:3,x:"Ludwig Boltzmann deutete sie 1877 als Zahl der Möglichkeiten, wie die Teilchen angeordnet sein können."},
- {t0:38.49,img:4,x:"Lord Kelvin sprach 1852 von der Zerstreuung mechanischer Energie."},
- {t0:44.16,img:5,x:"Arthur Eddington nannte sie 1928 den Pfeil der Zeit: Die Entropie gibt der Zeit eine Richtung."},
- {t0:50.88,img:6,x:"Und John von Neumann soll um 1948 gesagt haben: Niemand weiß, was Entropie wirklich ist."},
- {t0:58.15,img:7,x:"Das stimmt alles. Aber für unser Kraftwerk hilft es uns nicht weiter. Wir brauchen einen Begriff, mit dem wir rechnen können."},
- {t0:65.98,img:8,x:"Deshalb betrachten wir die Entropie ganz nüchtern: Sie ist eine Zustandsgröße – genau wie die Temperatur. Vergleichen wir beide."},
- {t0:74.13,img:9,x:"An jedem Punkt hat die Entropie einen festen Wert. Am Punkt 1 zum Beispiel sind es 550 °C und 6,76 kJ/(kg·K)."},
- {t0:85.69,img:10,x:"Nach einem Umlauf hat sie wieder denselben Wert. Ihre Änderung über einen ganzen Umlauf ist also null."},
- {t0:92.3,img:11,x:"Und jetzt der entscheidende Punkt: Würde die Temperatur bei jedem Umlauf steigen, würde die Anlage überhitzen. Genauso bei der Entropie: Würde sie bei jedem Umlauf steigen, würde der Zustand davonlaufen. Das wäre kein Kreisprozess mehr."},
- {t0:106.38,img:12,x:"Also gilt: Was in einem Umlauf hineinkommt, muss im selben Umlauf auch wieder hinaus."},
- {t0:111.58,img:13,x:"Wie ist die Entropie definiert? Für einen idealen, also reversiblen Prozess gilt: ds = δq<sub>rev</sub> / T. Die Änderung der Entropie ist die übertragene Wärme geteilt durch die absolute Temperatur."},
- {t0:125.36,img:14,x:"Wenn die Temperatur konstant bleibt, wird es noch einfacher: Δs = q / T."},
- {t0:131.1,img:15,x:"Die spezifische Entropie hat die Einheit kJ/(kg·K), und die Temperatur setzen wir immer in Kelvin ein. Wird Wärme zugeführt, steigt die Entropie. Wird Wärme abgeführt, sinkt sie."},
- {t0:145.01,img:16,x:"Dazu kommen zwei wichtige Eigenschaften. Erstens: In einem abgeschlossenen System, also ohne Austausch von Wärme und Masse mit der Umgebung, wird die Entropie nie kleiner: ΔS ≥ 0. Sie bleibt gleich oder sie wächst. Das ist der zweite Hauptsatz der Thermodynamik."},
- {t0:160.92,img:17,x:"Zweitens: Entropie kann nicht vernichtet werden. Sie kann neu entstehen, zum Beispiel durch Reibung oder wenn Wärme von warm nach kalt fließt, und sie kann mit Wärme weitergegeben werden. Aber verschwinden kann sie nicht."},
- {t0:173.84,img:18,x:"Was folgt daraus für unser Kraftwerk? Im Dampferzeuger, von Punkt 4 nach Punkt 1, fließt Wärme hinein. Mit der Wärme kommt Entropie in den Kreislauf – die Entropie steigt."},
- {t0:184.93,img:19,x:"In der Turbine und in der Pumpe fließt Arbeit. Arbeit trägt aber keine Entropie. Im idealen Fall bleibt die Entropie hier gleich."},
- {t0:194.05,img:20,x:"Die Entropie muss den Kreislauf aber wieder verlassen – vernichten können wir sie nicht. Also bleibt nur ein Weg: Wir müssen sie mit Wärme abgeben. Genau das passiert im Kondensator, von Punkt 2 nach Punkt 3."},
- {t0:206.33,img:21,x:"Die Menge an Entropie, die hinaus muss, liegt fest. Die Wärme, die wir dafür abgeben müssen, ist q<sub>ab</sub> = T · Δs. Das heißt: Je niedriger die Temperatur im Kondensator, desto weniger Wärme verlieren wir dabei. Deshalb wird im Kondensator ein Vakuum erzeugt und mit möglichst kaltem Wasser gekühlt."},
- {t0:226.56,img:-1,v:1,x:"Zum Schluss ein Vergleich, den Sadi Carnot schon 1824 benutzt hat: Wärme verhält sich wie Wasser an einem Mühlrad. Oben ist der Speicher mit hoher Temperatur – bei uns der Kessel. Das Wasser fällt auf das Rad und fließt unten ab. Solange es abfließen kann, dreht sich das Rad und leistet Arbeit."},
- {t0:245.83,img:-1,v:1,x:"Jetzt schließen wir unten den Abfluss. Das Wasser staut sich im Becken, das Gefälle zwischen oben und unten wird immer kleiner – und das Rad wird langsamer."},
- {t0:255.01,img:-1,v:1,x:"Schließlich gibt es kein Gefälle mehr. Das Rad steht still, obwohl oben noch genug Wasser da ist."},
- {t0:261.19,img:-1,v:1,x:"Genauso ist es im Kraftwerk: Wärme leistet nur Arbeit, wenn sie von hoher zu niedriger Temperatur fließt. Der Kondensator ist der Abfluss – er gibt die Wärme und mit ihr die Entropie bei niedriger Temperatur ab. Ohne ihn gäbe es kein Gefälle, und die Turbine würde keine Arbeit liefern."}
+ {t0:16.29,img:1,x:"Erwin Schrödinger sprach 1944 von der Neigung, von Ordnung in Unordnung überzugehen."},
+ {t0:23.4,img:2,x:"Rudolf Clausius, der den Begriff erfunden hat, schrieb 1865: Die Entropie der Welt strebt einem Maximum zu."},
+ {t0:31.58,img:3,x:"Ludwig Boltzmann deutete sie 1877 als Zahl der Möglichkeiten, wie die Teilchen angeordnet sein können."},
+ {t0:39.2,img:4,x:"Lord Kelvin sprach 1852 von der Zerstreuung mechanischer Energie."},
+ {t0:45.12,img:5,x:"Arthur Eddington nannte sie 1928 den Pfeil der Zeit: Die Entropie gibt der Zeit eine Richtung."},
+ {t0:52.01,img:6,x:"Und John von Neumann soll um 1948 gesagt haben: Niemand weiß, was Entropie wirklich ist."},
+ {t0:59.38,img:7,x:"Das stimmt alles. Aber für unser Kraftwerk hilft es uns nicht weiter. Wir brauchen einen Begriff, mit dem wir rechnen können."},
+ {t0:67.12,img:8,x:"Deshalb betrachten wir die Entropie ganz nüchtern: Sie ist eine Zustandsgröße – genau wie die Temperatur. Vergleichen wir beide."},
+ {t0:75.18,img:9,x:"An jedem Punkt hat die Entropie einen festen Wert. Am Punkt 1 zum Beispiel sind es 550 °C und 6,76 kJ/(kg·K)."},
+ {t0:87.11,img:10,x:"Nach einem Umlauf hat sie wieder denselben Wert. Ihre Änderung über einen ganzen Umlauf ist also null."},
+ {t0:93.59,img:11,x:"Und jetzt der entscheidende Punkt: Würde die Temperatur bei jedem Umlauf steigen, würde die Anlage überhitzen. Genauso bei der Entropie: Würde sie bei jedem Umlauf steigen, würde der Zustand davonlaufen. Das wäre kein Kreisprozess mehr."},
+ {t0:107.74,img:12,x:"Also gilt: Was in einem Umlauf hineinkommt, muss im selben Umlauf auch wieder hinaus."},
+ {t0:113.23,img:13,x:"Wie ist die Entropie definiert? Für einen idealen, also reversiblen Prozess gilt: ds = δq<sub>rev</sub> / T. Die Änderung der Entropie ist die übertragene Wärme geteilt durch die absolute Temperatur."},
+ {t0:126.98,img:14,x:"Wenn die Temperatur konstant bleibt, wird es noch einfacher: Δs = q / T."},
+ {t0:132.56,img:15,x:"Die spezifische Entropie hat die Einheit kJ/(kg·K), und die Temperatur setzen wir immer in Kelvin ein. Wird Wärme zugeführt, steigt die Entropie. Wird Wärme abgeführt, sinkt sie."},
+ {t0:145.73,img:16,x:"Dazu kommen zwei wichtige Eigenschaften. Erstens: In einem abgeschlossenen System, also ohne Austausch von Wärme und Masse mit der Umgebung, wird die Entropie nie kleiner: ΔS ≥ 0. Sie bleibt gleich oder sie wächst. Das ist der zweite Hauptsatz der Thermodynamik."},
+ {t0:161.07,img:17,x:"Zweitens: Entropie kann nicht vernichtet werden. Sie kann neu entstehen, zum Beispiel durch Reibung oder wenn Wärme von warm nach kalt fließt, und sie kann mit Wärme weitergegeben werden. Aber verschwinden kann sie nicht."},
+ {t0:174.31,img:18,x:"Was folgt daraus für unser Kraftwerk? Im Dampferzeuger, von Punkt 4 nach Punkt 1, fließt Wärme hinein. Mit der Wärme kommt Entropie in den Kreislauf – die Entropie steigt."},
+ {t0:185.76,img:19,x:"In der Turbine und in der Pumpe fließt Arbeit. Arbeit trägt aber keine Entropie. Im idealen Fall bleibt die Entropie hier gleich."},
+ {t0:194.5,img:20,x:"Die Entropie muss den Kreislauf aber wieder verlassen – vernichten können wir sie nicht. Also bleibt nur ein Weg: Wir müssen sie mit Wärme abgeben. Genau das passiert im Kondensator, von Punkt 2 nach Punkt 3."},
+ {t0:207.25,img:21,x:"Die Menge an Entropie, die hinaus muss, liegt fest. Die Wärme, die wir dafür abgeben müssen, ist q<sub>ab</sub> = T · Δs. Das heißt: Je niedriger die Temperatur im Kondensator, desto weniger Wärme verlieren wir dabei. Deshalb wird im Kondensator ein Vakuum erzeugt und mit möglichst kaltem Wasser gekühlt."},
+ {t0:228.31,img:-1,v:1,x:"Zum Schluss ein Vergleich, den Sadi Carnot schon 1824 benutzt hat: Wärme verhält sich wie Wasser an einem Mühlrad. Oben ist der Speicher mit hoher Temperatur – bei uns der Kessel. Das Wasser fällt auf das Rad und fließt unten ab. Solange es abfließen kann, dreht sich das Rad und leistet Arbeit."},
+ {t0:245.76,img:-1,v:1,x:"Jetzt schließen wir unten den Abfluss. Das Wasser staut sich im Becken, das Gefälle zwischen oben und unten wird immer kleiner – und das Rad wird langsamer."},
+ {t0:254.93,img:-1,v:1,x:"Schließlich gibt es kein Gefälle mehr. Das Rad steht still, obwohl oben noch genug Wasser da ist."},
+ {t0:261.16,img:-1,v:1,x:"Genauso ist es im Kraftwerk: Wärme leistet nur Arbeit, wenn sie von hoher zu niedriger Temperatur fließt. Der Kondensator ist der Abfluss – er gibt die Wärme und mit ihr die Entropie bei niedriger Temperatur ab. Ohne ihn gäbe es kein Gefälle, und die Turbine würde keine Arbeit liefern."}
 ];
 /* Fragen: a = nach welchem Schritt sie kommen (letzter Schritt = am Ende); erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
@@ -189,7 +189,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
 const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
-const au=new Audio("ton.mp3?v=78286d82");au.preload="auto";
+const au=new Audio("ton.mp3?v=6f691913");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
 const now=()=>pend!==null?pend:(au.currentTime||0);

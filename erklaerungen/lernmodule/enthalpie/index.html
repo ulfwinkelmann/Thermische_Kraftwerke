@@ -103,9 +103,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <button type="button" id="back" aria-label="10 Sekunden zurück">↺ 10 s</button>
   <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
   <button type="button" id="fsBtn" aria-label="Vollbild" hidden>⛶ Vollbild</button>
-  <span class="time" id="time">0:00 / 2:13</span>
+  <span class="time" id="time">0:00 / 2:11</span>
  </div>
- <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="133" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
+ <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="131" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
  <div class="cap" id="cap" aria-live="polite"></div>
 </div>
 <p class="tip">Klicken oder ziehen Sie in der Leiste, um an eine beliebige Stelle zu springen. Der violette Punkt am Ende zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: 5 Sekunden zurück/vor · F: Vollbild.</p>
@@ -114,20 +114,20 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
 /* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild (-1 = keins), v:1 = Video carnot.mp4 läuft synchron, x = Untertitel */
-const TOT=133.24;
+const TOT=130.54;
 const SEG=[
  {t0:0.0,img:0,x:"Jetzt kommen wir zur Enthalpie. In einfacher Sprache: Die Enthalpie ist die Energie, die im Arbeitsmedium steckt – bei uns also im Wasser und im Dampf."},
- {t0:9.53,img:1,x:"Sie setzt sich aus zwei Teilen zusammen: H = U + p · V."},
- {t0:14.24,img:2,x:"Im Kraftwerk rechnen wir pro Kilogramm. Deshalb nehmen wir die spezifische Enthalpie: h = H / m, in kJ/kg."},
- {t0:24.36,img:3,x:"Der erste Teil, U, ist die innere Energie. Das ist die Energie, die in den Teilchen selbst steckt. Im Kraftwerk merkt man sie an der Temperatur und am Aggregatzustand."},
- {t0:35.61,img:4,x:"Der zweite Teil, p · V, ist die Verschiebearbeit. Wenn Wasser in ein Bauteil hineinströmt, muss es gegen den Druck geschoben werden – es muss sich sozusagen Platz schaffen. Ein Beispiel ist die Speisewasserpumpe von Punkt 3 nach Punkt 4: Die Temperatur bleibt bei etwa 33 °C, die innere Energie ändert sich kaum. Trotzdem steigt die Enthalpie um etwa 10 kJ/kg – das ist reine Verschiebearbeit."},
- {t0:61.3,img:4,x:"Weil im Kraftwerk alles strömt, zählen beide Teile. Deshalb rechnen wir hier mit der Enthalpie."},
- {t0:67.4,img:5,x:"Was steckt eigentlich alles in der inneren Energie? Wir sehen uns vier Anteile an."},
- {t0:72.73,img:6,x:"Erstens die Bewegung der Teilchen. Je heißer das Wasser ist, desto schneller bewegen sich die Teilchen. Diesen Teil merken wir an der Temperatur – und er ändert sich im Kreislauf."},
- {t0:83.41,img:7,x:"Zweitens die Anziehung zwischen den Teilchen. Beim Verdampfen werden die Teilchen voneinander gelöst. Die innere Energie steigt, obwohl die Temperatur gleich bleibt. Diesen Teil merken wir am Aggregatzustand. Auch er ändert sich im Kreislauf."},
- {t0:98.98,img:8,x:"Drittens die chemischen Bindungen, zum Beispiel die Energie in der Kohle. Sie wird im Dampferzeuger bei der Verbrennung frei. Aber Vorsicht: Sie steckt in der Kohle, nicht im Wasser. Im Wasser-Dampf-Kreislauf bleibt dieser Teil gleich."},
- {t0:113.16,img:9,x:"Viertens die Atomkerne. Im Kernkraftwerk wird diese Energie durch Kernspaltung frei. Die Wasserteilchen selbst bleiben dabei unverändert – auch dieser Teil bleibt im Kreislauf gleich."},
- {t0:124.92,img:10,x:"In der Thermodynamik rechnen wir nur mit Änderungen. Und im Wasser-Dampf-Kreislauf ändern sich nur zwei Dinge: die Temperatur und der Aggregatzustand."}
+ {t0:8.7,img:1,x:"Sie setzt sich aus zwei Teilen zusammen: H = U + p · V."},
+ {t0:13.28,img:2,x:"Im Kraftwerk rechnen wir pro Kilogramm. Deshalb nehmen wir die spezifische Enthalpie: h = H / m, in kJ/kg."},
+ {t0:23.51,img:3,x:"Der erste Teil, U, ist die innere Energie. Das ist die Energie, die in den Teilchen selbst steckt. Im Kraftwerk merkt man sie an der Temperatur und am Aggregatzustand."},
+ {t0:35.96,img:4,x:"Der zweite Teil, p · V, ist die Verschiebearbeit. Wenn Wasser in ein Bauteil hineinströmt, muss es gegen den Druck geschoben werden – es muss sich sozusagen Platz schaffen. Ein Beispiel ist die Speisewasserpumpe von Punkt 3 nach Punkt 4: Die Temperatur bleibt bei etwa 33 °C, die innere Energie ändert sich kaum. Trotzdem steigt die Enthalpie um etwa 10 kJ/kg – das ist reine Verschiebearbeit."},
+ {t0:61.27,img:4,x:"Weil im Kraftwerk alles strömt, zählen beide Teile. Deshalb rechnen wir hier mit der Enthalpie."},
+ {t0:67.31,img:5,x:"Was steckt eigentlich alles in der inneren Energie? Wir sehen uns vier Anteile an."},
+ {t0:72.26,img:6,x:"Erstens die Bewegung der Teilchen. Je heißer das Wasser ist, desto schneller bewegen sich die Teilchen. Diesen Teil merken wir an der Temperatur – und er ändert sich im Kreislauf."},
+ {t0:82.91,img:7,x:"Zweitens die Anziehung zwischen den Teilchen. Beim Verdampfen werden die Teilchen voneinander gelöst. Die innere Energie steigt, obwohl die Temperatur gleich bleibt. Diesen Teil merken wir am Aggregatzustand. Auch er ändert sich im Kreislauf."},
+ {t0:97.45,img:8,x:"Drittens die chemischen Bindungen, zum Beispiel die Energie in der Kohle. Sie wird im Dampferzeuger bei der Verbrennung frei. Aber Vorsicht: Sie steckt in der Kohle, nicht im Wasser. Im Wasser-Dampf-Kreislauf bleibt dieser Teil gleich."},
+ {t0:111.39,img:9,x:"Viertens die Atomkerne. Im Kernkraftwerk wird diese Energie durch Kernspaltung frei. Die Wasserteilchen selbst bleiben dabei unverändert – auch dieser Teil bleibt im Kreislauf gleich."},
+ {t0:121.99,img:10,x:"In der Thermodynamik rechnen wir nur mit Änderungen. Und im Wasser-Dampf-Kreislauf ändern sich nur zwei Dinge: die Temperatur und der Aggregatzustand."}
 ];
 /* Fragen: a = nach welchem Schritt sie kommen (letzter Schritt = am Ende); erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
@@ -157,7 +157,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
 const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
-const au=new Audio("ton.mp3?v=83607f11");au.preload="auto";
+const au=new Audio("ton.mp3?v=b183cce0");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
 const now=()=>pend!==null?pend:(au.currentTime||0);
