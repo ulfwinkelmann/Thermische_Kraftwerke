@@ -106,7 +106,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <img src="bild19.jpg" alt="Folie: Turbine und Pumpe – Arbeit">
   <img src="bild20.jpg" alt="Folie: Kondensator – 2 → 3 · Wärme raus">
   <img src="bild21.jpg" alt="Folie: Folgerung – qab = T · Δs">
-  <video id="vid" src="carnot.mp4" muted playsinline preload="auto" aria-label="Animation: Carnots Mühlrad-Vergleich"></video>
+  <video id="vid" src="carnot.mp4?v=2f2f6d95" muted playsinline preload="auto" aria-label="Animation: Carnots Mühlrad-Vergleich"></video>
   <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
  </div>
  <div class="qp" id="qp" hidden aria-live="polite"></div>
@@ -189,7 +189,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
 const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
-const au=new Audio("ton.mp3");au.preload="auto";
+const au=new Audio("ton.mp3?v=78286d82");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
 const now=()=>pend!==null?pend:(au.currentTime||0);
