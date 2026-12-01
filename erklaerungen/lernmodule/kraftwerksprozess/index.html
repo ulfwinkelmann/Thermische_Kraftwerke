@@ -62,6 +62,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .rail b{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink),0 1px 4px rgba(0,0,0,.25);z-index:2}
 .rail .qm{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid var(--q);z-index:1}
 .rail .qm.done{background:var(--q)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;background:#fff}
+.stage video.on{opacity:1}
 /* Vollbild: Player füllt den Bildschirm, Folie so groß wie möglich */
 .player:fullscreen,.player:-webkit-full-screen{display:flex;flex-direction:column;width:100%;height:100%;border:0;border-radius:0;background:#fff}
 .player:fullscreen .stage,.player:-webkit-full-screen .stage{flex:1 1 auto;aspect-ratio:auto;min-height:0}
@@ -105,7 +107,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab2.html">AB 2: Das Kraftwerk auf einen Blick →</a></div>
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
-/* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild, x = Untertitel */
+/* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild (-1 = keins), v:1 = Video carnot.mp4 läuft synchron, x = Untertitel */
 const TOT=89.66;
 const SEG=[
  {t0:0.0,img:0,x:"In einem Kohlekraftwerk fließt das Wasser in einem geschlossenen Kreislauf. Im Blockschaltbild sind dafür vier Punkte markiert, eins bis vier. Wir gehen den Kreislauf jetzt einmal Schritt für Schritt durch und beginnen beim Dampferzeuger."},
@@ -142,6 +144,7 @@ const Q=[
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
+const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
 const au=new Audio("ton.mp3");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
@@ -151,20 +154,26 @@ const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%6
 $("rail").insertAdjacentHTML("beforeend",[...new Set(QT)].map(t=>`<span class="qm" data-t="${t}" style="left:${t/TOT*100}%" title="Quizfrage"></span>`).join(""));
 const qms=[...document.querySelectorAll(".qm")];
 const segAt=t=>{let i=0;while(i<SEG.length-1&&SEG[i+1].t0<=t+0.05)i++;return i};
-function show(i){imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));$("cap").innerHTML=SEG[i].x}
+function show(i){imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));if(vid)vid.classList.toggle("on",!!SEG[i].v);$("cap").innerHTML=SEG[i].x}
+function syncVid(t){if(!vid)return;
+ if(SEG[cur]&&SEG[cur].v){const vt=t-VT0;
+  if(playing){if(vid.paused)vid.play().catch(()=>{});if(Math.abs(vid.currentTime-vt)>0.3)vid.currentTime=vt}
+  else{if(!vid.paused)vid.pause();if(Math.abs(vid.currentTime-vt)>0.05)vid.currentTime=vt}}
+ else if(!vid.paused)vid.pause()}
 function render(){
  const t=Math.min(now(),TOT),p=t/TOT*100;
  $("fill").style.width=p+"%";$("knob").style.left=p+"%";
  $("time").textContent=fmt(t)+" / "+fmt(TOT);
  $("seek").setAttribute("aria-valuenow",Math.round(t));$("seek").setAttribute("aria-valuetext",fmt(t));
  const i=segAt(t);if(i!==cur){cur=i;show(i)}
+ syncVid(t);
  qms.forEach(m=>m.classList.toggle("done",Q.every((q,n)=>QT[n]!==+m.dataset.t||ans[n]!==null)));
 }
 function loop(){render();if(playing)raf=requestAnimationFrame(loop)}
 function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;["play","back"].forEach(id=>$(id).disabled=inQuiz)}
 function play(){if(inQuiz)return;if(pend===null&&(au.ended||au.currentTime>=TOT-0.05)){au.currentTime=0;lastT=0}
  au.play().then(()=>{playing=true;setBtn();cancelAnimationFrame(raf);loop()}).catch(()=>{playing=false;setBtn()})}
-function pause(){au.pause();playing=false;setBtn();render()}
+function pause(){au.pause();if(vid)vid.pause();playing=false;setBtn();render()}
 function toggle(){if(inQuiz)return;playing?pause():play()}
 function seekTo(t){t=Math.max(0,Math.min(TOT,t));lastT=t;
  if(au.readyState<1){pend=t;au.load()}else{pend=null;au.currentTime=t}
@@ -181,7 +190,7 @@ seek.addEventListener("keydown",e=>{if(inQuiz)return;const k={ArrowRight:5,Arrow
 /* Quiz */
 function closeQuiz(){inQuiz=false;$("qp").hidden=true;$("stage").hidden=false;$("cap").hidden=$("ccBtn").getAttribute("aria-pressed")!=="true";setBtn()}
 function openPanel(html){
- inQuiz=true;playing=false;au.pause();
+ inQuiz=true;playing=false;au.pause();if(vid)vid.pause();
  $("stage").hidden=true;$("cap").hidden=true;$("qp").hidden=false;$("qp").innerHTML=html;setBtn();
  const f=$("qp").querySelector("button");if(f)f.focus({preventScroll:true});
  $("qp").scrollIntoView({block:"nearest",behavior:"smooth"});

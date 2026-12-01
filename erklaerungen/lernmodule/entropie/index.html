@@ -62,6 +62,8 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .rail b{position:absolute;top:50%;left:0;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink),0 1px 4px rgba(0,0,0,.25);z-index:2}
 .rail .qm{position:absolute;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#fff;border:2px solid var(--q);z-index:1}
 .rail .qm.done{background:var(--q)}
+.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s;background:#fff}
+.stage video.on{opacity:1}
 /* Vollbild: Player füllt den Bildschirm, Folie so groß wie möglich */
 .player:fullscreen,.player:-webkit-full-screen{display:flex;flex-direction:column;width:100%;height:100%;border:0;border-radius:0;background:#fff}
 .player:fullscreen .stage,.player:-webkit-full-screen .stage{flex:1 1 auto;aspect-ratio:auto;min-height:0}
@@ -78,7 +80,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 </style></head><body>
 <div class="sn"><a class="home" href="../../../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg"><span class="kl">K1</span><a class="abn" href="../../ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="../../ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg"><span class="kl">K2</span><a class="abn" href="../../ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="../../ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg"><span class="kl">K3</span><a class="abn" href="../../ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="../../ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="../../ab7.html" title="AB 7: Technische Arbeit aus dem T-s-Diagramm">7</a></span><span class="kg"><span class="kl">K4</span><a class="abn" href="../../ab8.html" title="AB 8: Vom Brennstoff zur Steckdose">8</a><a class="abn" href="../../ab9.html" title="AB 9: Kraftwerke in der Region">9</a><a class="abn" href="../../ab10.html" title="AB 10: Mehr Strom aus derselben Kohle">10</a></span><span class="kg"><span class="kl">K5</span><a class="abn" href="../../ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="../../ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="../../ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="../../zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div>
 <header><div class="k">Zusatzmaterial · Kapitel 2 · passt zu AB 4</div><h1>Entropie: warum das Kraftwerk Wärme abgeben muss</h1>
-<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zu den Folien an (ca. 3½ Minuten). Am Ende stellt Ihnen das Video 8 Quizfragen. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
+<div class="frei"><b>Lernmodul mit Quiz – freiwillig.</b> Hören Sie sich die Erklärung zu den Folien an (ca. 4½ Minuten). Zum Schluss zeigt eine Animation Carnots Mühlrad-Vergleich. Am Ende stellt Ihnen das Video 9 Quizfragen. Ohne Ton können Sie den Text im Untertitel mitlesen.</div></header>
 <main>
 <div class="player">
  <div class="stage" id="stage">
@@ -104,6 +106,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <img src="bild19.jpg" alt="Folie: Turbine und Pumpe – Arbeit">
   <img src="bild20.jpg" alt="Folie: Kondensator – 2 → 3 · Wärme raus">
   <img src="bild21.jpg" alt="Folie: Folgerung – qab = T · Δs">
+  <video id="vid" src="carnot.mp4" muted playsinline preload="auto" aria-label="Animation: Carnots Mühlrad-Vergleich"></video>
   <button class="big" id="big" type="button" aria-label="Abspielen">▶</button>
  </div>
  <div class="qp" id="qp" hidden aria-live="polite"></div>
@@ -112,9 +115,9 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
   <button type="button" id="back" aria-label="10 Sekunden zurück">↺ 10 s</button>
   <button type="button" id="ccBtn" aria-pressed="true">Untertitel</button>
   <button type="button" id="fsBtn" aria-label="Vollbild" hidden>⛶ Vollbild</button>
-  <span class="time" id="time">0:00 / 3:46</span>
+  <span class="time" id="time">0:00 / 4:38</span>
  </div>
- <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="226" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
+ <div class="seek" id="seek" role="slider" tabindex="0" aria-label="Position im Video" aria-valuemin="0" aria-valuemax="278" aria-valuenow="0"><div class="rail" id="rail"><i id="fill"></i><b id="knob"></b></div></div>
  <div class="cap" id="cap" aria-live="polite"></div>
 </div>
 <p class="tip">Klicken oder ziehen Sie in der Leiste, um an eine beliebige Stelle zu springen. Der violette Punkt am Ende zeigt: Dort kommen die Quizfragen. Leertaste: Start/Pause · Pfeiltasten ← →: 5 Sekunden zurück/vor · F: Vollbild.</p>
@@ -122,8 +125,8 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 <div class="fn"><a href="../../zusatz.html">← Zusatzmaterial</a><a href="../../ab4.html#e2">AB 4: Die Hauptsätze anwenden →</a></div>
 <footer>Erstellt mit Claude Opus 5.5 · Stimme: Piper „Thorsten“ (synthetisch)</footer>
 <script>{
-/* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild, x = Untertitel */
-const TOT=226.21;
+/* Eine Tonspur (ton.mp3); t0 = Startzeit des Schritts in s, img = Bild (-1 = keins), v:1 = Video carnot.mp4 läuft synchron, x = Untertitel */
+const TOT=278.46;
 const SEG=[
  {t0:0.0,img:0,x:"In der Energiebilanz eines Kraftwerks sieht man: Mehr als die Hälfte der Energie geht als Abwärme weg. Warum ist das so? Um das zu verstehen, brauchen wir die Entropie. Wenn man nachschlägt, was Entropie ist, findet man viele berühmte Antworten."},
  {t0:15.42,img:1,x:"Erwin Schrödinger sprach 1944 von der Neigung, von Ordnung in Unordnung überzugehen."},
@@ -146,38 +149,46 @@ const SEG=[
  {t0:173.84,img:18,x:"Was folgt daraus für unser Kraftwerk? Im Dampferzeuger, von Punkt 4 nach Punkt 1, fließt Wärme hinein. Mit der Wärme kommt Entropie in den Kreislauf – die Entropie steigt."},
  {t0:184.93,img:19,x:"In der Turbine und in der Pumpe fließt Arbeit. Arbeit trägt aber keine Entropie. Im idealen Fall bleibt die Entropie hier gleich."},
  {t0:194.05,img:20,x:"Die Entropie muss den Kreislauf aber wieder verlassen – vernichten können wir sie nicht. Also bleibt nur ein Weg: Wir müssen sie mit Wärme abgeben. Genau das passiert im Kondensator, von Punkt 2 nach Punkt 3."},
- {t0:206.33,img:21,x:"Die Menge an Entropie, die hinaus muss, liegt fest. Die Wärme, die wir dafür abgeben müssen, ist q<sub>ab</sub> = T · Δs. Das heißt: Je niedriger die Temperatur im Kondensator, desto weniger Wärme verlieren wir dabei. Deshalb wird im Kondensator ein Vakuum erzeugt und mit möglichst kaltem Wasser gekühlt."}
+ {t0:206.33,img:21,x:"Die Menge an Entropie, die hinaus muss, liegt fest. Die Wärme, die wir dafür abgeben müssen, ist q<sub>ab</sub> = T · Δs. Das heißt: Je niedriger die Temperatur im Kondensator, desto weniger Wärme verlieren wir dabei. Deshalb wird im Kondensator ein Vakuum erzeugt und mit möglichst kaltem Wasser gekühlt."},
+ {t0:226.56,img:-1,v:1,x:"Zum Schluss ein Vergleich, den Sadi Carnot schon 1824 benutzt hat: Wärme verhält sich wie Wasser an einem Mühlrad. Oben ist der Speicher mit hoher Temperatur – bei uns der Kessel. Das Wasser fällt auf das Rad und fließt unten ab. Solange es abfließen kann, dreht sich das Rad und leistet Arbeit."},
+ {t0:245.83,img:-1,v:1,x:"Jetzt schließen wir unten den Abfluss. Das Wasser staut sich im Becken, das Gefälle zwischen oben und unten wird immer kleiner – und das Rad wird langsamer."},
+ {t0:255.01,img:-1,v:1,x:"Schließlich gibt es kein Gefälle mehr. Das Rad steht still, obwohl oben noch genug Wasser da ist."},
+ {t0:261.19,img:-1,v:1,x:"Genauso ist es im Kraftwerk: Wärme leistet nur Arbeit, wenn sie von hoher zu niedriger Temperatur fließt. Der Kondensator ist der Abfluss – er gibt die Wärme und mit ihr die Entropie bei niedriger Temperatur ab. Ohne ihn gäbe es kein Gefälle, und die Turbine würde keine Arbeit liefern."}
 ];
 /* Fragen: a = nach welchem Schritt sie kommen (letzter Schritt = am Ende); erste Antwort ist die richtige (wird gemischt). Video unter 5 min: alle Fragen am Ende. */
 const Q=[
- {a:21,q:"Warum helfen uns die berühmten Deutungen (Unordnung, Pfeil der Zeit …) im Kraftwerk nicht weiter?",
+ {a:25,q:"Warum helfen uns die berühmten Deutungen (Unordnung, Pfeil der Zeit …) im Kraftwerk nicht weiter?",
   o:["Mit ihnen kann man nicht rechnen.", "Sie sind alle falsch.", "Sie gelten nur für Gase.", "Sie widersprechen dem ersten Hauptsatz."],
   e:"Die Deutungen stimmen, aber für das Kraftwerk brauchen wir eine Größe, mit der wir rechnen können."},
- {a:21,q:"Wie groß ist die Änderung der Entropie des Wassers über einen ganzen Umlauf?",
+ {a:25,q:"Wie groß ist die Änderung der Entropie des Wassers über einen ganzen Umlauf?",
   o:["Null", "Positiv – sie wächst mit jedem Umlauf", "Negativ – sie sinkt mit jedem Umlauf", "6,76 kJ/(kg·K)"],
   e:"Die Entropie ist eine Zustandsgröße: Nach einem Umlauf hat sie wieder denselben Wert, die Änderung ist null."},
- {a:21,q:"Wie berechnet man die Entropieänderung bei konstanter Temperatur?",
+ {a:25,q:"Wie berechnet man die Entropieänderung bei konstanter Temperatur?",
   o:["Δs = q / T mit T in Kelvin", "Δs = q · T", "Δs = q / T mit T in °C", "Δs = w / T"],
   e:"Bei konstanter Temperatur gilt Δs = q / T. Die Temperatur muss als absolute Temperatur in Kelvin eingesetzt werden."},
- {a:21,q:"Was passiert mit der Entropie des Wassers, wenn ihm Wärme zugeführt wird?",
+ {a:25,q:"Was passiert mit der Entropie des Wassers, wenn ihm Wärme zugeführt wird?",
   o:["Sie steigt.", "Sie sinkt.", "Sie bleibt gleich.", "Sie wird null."],
   e:"Wärme zu: s steigt. Wärme ab: s sinkt."},
- {a:21,q:"Was besagt der zweite Hauptsatz für ein abgeschlossenes System?",
+ {a:25,q:"Was besagt der zweite Hauptsatz für ein abgeschlossenes System?",
   o:["Die Entropie wird nie kleiner – sie bleibt gleich oder wächst.", "Die Entropie bleibt immer gleich.", "Die Entropie wird immer kleiner.", "Die Energie wird immer kleiner."],
   e:"In einem abgeschlossenen System gilt ΔS ≥ 0."},
- {a:21,q:"Wie kann die Entropie den Wasser-Dampf-Kreislauf wieder verlassen?",
+ {a:25,q:"Wie kann die Entropie den Wasser-Dampf-Kreislauf wieder verlassen?",
   o:["Nur mit der abgeführten Wärme im Kondensator", "Mit der Arbeit, die die Turbine abgibt", "Sie wird in der Speisewasserpumpe vernichtet", "Gar nicht – sie sammelt sich im Wasser"],
   e:"Arbeit trägt keine Entropie, und vernichten lässt sie sich nicht. Bleibt nur die Wärmeabgabe im Kondensator."},
- {a:21,q:"Warum kühlt man den Kondensator möglichst stark (Vakuum, kaltes Kühlwasser)?",
+ {a:25,q:"Warum kühlt man den Kondensator möglichst stark (Vakuum, kaltes Kühlwasser)?",
   o:["Weil bei niedrigerer Temperatur weniger Wärme abgegeben werden muss: q_ab = T · Δs.", "Damit dort die Entropie vernichtet wird.", "Damit die Speisewasserpumpe weniger Arbeit braucht.", "Damit das Wasser schneller verdampft."],
   e:"Die Entropie, die hinaus muss, liegt fest. Je kleiner T, desto kleiner die Wärme q_ab = T · Δs, die verloren geht."},
- {a:21,q:"Welche Aussage über die Turbine stimmt (idealer Fall)?",
+ {a:25,q:"Welche Aussage über die Turbine stimmt (idealer Fall)?",
   o:["Arbeit trägt keine Entropie – die Entropie bleibt gleich.", "Die Turbine gibt mit der Arbeit Entropie ab.", "In der Turbine steigt die Entropie stark.", "Die Turbine vernichtet Entropie."],
-  e:"Im idealen Fall bleibt die Entropie in Turbine und Pumpe gleich: Arbeit transportiert keine Entropie."}
+  e:"Im idealen Fall bleibt die Entropie in Turbine und Pumpe gleich: Arbeit transportiert keine Entropie."},
+ {a:25,q:"Was entspricht in Carnots Mühlrad-Vergleich dem Abfluss unter dem Rad?",
+  o:["Der Kondensator: Er gibt Wärme (und Entropie) bei niedriger Temperatur ab.", "Der Kessel: Er führt Wärme bei hoher Temperatur zu.", "Die Turbine: Sie gibt Arbeit ab.", "Die Speisewasserpumpe: Sie erhöht den Druck."],
+  e:"Ohne Abfluss staut sich das Wasser und das Rad steht. Ohne Wärmeabgabe im Kondensator gäbe es kein Temperaturgefälle – die Turbine könnte keine Arbeit liefern."}
 ];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const imgs=[...document.querySelectorAll('#stage img')];
+const vid=document.getElementById("vid"),VI=SEG.findIndex(s=>s.v),VT0=VI<0?0:SEG[VI].t0;   /* Video läuft ab VT0 synchron zur Tonspur */
 const au=new Audio("ton.mp3");au.preload="auto";
 const QT=Q.map(q=>q.a>=SEG.length-1?TOT:SEG[q.a+1].t0);   /* Zeitpunkt der Frage */
 let playing=false,inQuiz=false,cur=-1,lastT=0,drag=false,raf=0,pend=null;   /* pend: Sprungziel, solange die Tonspur noch nicht geladen ist */
@@ -187,20 +198,26 @@ const fmt=t=>{t=Math.max(0,Math.round(t));return Math.floor(t/60)+":"+String(t%6
 $("rail").insertAdjacentHTML("beforeend",[...new Set(QT)].map(t=>`<span class="qm" data-t="${t}" style="left:${t/TOT*100}%" title="Quizfrage"></span>`).join(""));
 const qms=[...document.querySelectorAll(".qm")];
 const segAt=t=>{let i=0;while(i<SEG.length-1&&SEG[i+1].t0<=t+0.05)i++;return i};
-function show(i){imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));$("cap").innerHTML=SEG[i].x}
+function show(i){imgs.forEach((im,k)=>im.classList.toggle("on",k===SEG[i].img));if(vid)vid.classList.toggle("on",!!SEG[i].v);$("cap").innerHTML=SEG[i].x}
+function syncVid(t){if(!vid)return;
+ if(SEG[cur]&&SEG[cur].v){const vt=t-VT0;
+  if(playing){if(vid.paused)vid.play().catch(()=>{});if(Math.abs(vid.currentTime-vt)>0.3)vid.currentTime=vt}
+  else{if(!vid.paused)vid.pause();if(Math.abs(vid.currentTime-vt)>0.05)vid.currentTime=vt}}
+ else if(!vid.paused)vid.pause()}
 function render(){
  const t=Math.min(now(),TOT),p=t/TOT*100;
  $("fill").style.width=p+"%";$("knob").style.left=p+"%";
  $("time").textContent=fmt(t)+" / "+fmt(TOT);
  $("seek").setAttribute("aria-valuenow",Math.round(t));$("seek").setAttribute("aria-valuetext",fmt(t));
  const i=segAt(t);if(i!==cur){cur=i;show(i)}
+ syncVid(t);
  qms.forEach(m=>m.classList.toggle("done",Q.every((q,n)=>QT[n]!==+m.dataset.t||ans[n]!==null)));
 }
 function loop(){render();if(playing)raf=requestAnimationFrame(loop)}
 function setBtn(){$("play").textContent=playing?"❚❚ Pause":"▶ Abspielen";$("big").hidden=playing;["play","back"].forEach(id=>$(id).disabled=inQuiz)}
 function play(){if(inQuiz)return;if(pend===null&&(au.ended||au.currentTime>=TOT-0.05)){au.currentTime=0;lastT=0}
  au.play().then(()=>{playing=true;setBtn();cancelAnimationFrame(raf);loop()}).catch(()=>{playing=false;setBtn()})}
-function pause(){au.pause();playing=false;setBtn();render()}
+function pause(){au.pause();if(vid)vid.pause();playing=false;setBtn();render()}
 function toggle(){if(inQuiz)return;playing?pause():play()}
 function seekTo(t){t=Math.max(0,Math.min(TOT,t));lastT=t;
  if(au.readyState<1){pend=t;au.load()}else{pend=null;au.currentTime=t}
@@ -217,7 +234,7 @@ seek.addEventListener("keydown",e=>{if(inQuiz)return;const k={ArrowRight:5,Arrow
 /* Quiz */
 function closeQuiz(){inQuiz=false;$("qp").hidden=true;$("stage").hidden=false;$("cap").hidden=$("ccBtn").getAttribute("aria-pressed")!=="true";setBtn()}
 function openPanel(html){
- inQuiz=true;playing=false;au.pause();
+ inQuiz=true;playing=false;au.pause();if(vid)vid.pause();
  $("stage").hidden=true;$("cap").hidden=true;$("qp").hidden=false;$("qp").innerHTML=html;setBtn();
  const f=$("qp").querySelector("button");if(f)f.focus({preventScroll:true});
  $("qp").scrollIntoView({block:"nearest",behavior:"smooth"});
