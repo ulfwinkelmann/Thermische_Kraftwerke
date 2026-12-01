@@ -193,7 +193,9 @@ function plot(cv,o){const dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.c
  return {X,Y,L,T,pw,ph,xm,ym};}
 function bindResize(f){let t;window.addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(f,80);});f();}
 function region(s,T){ // Bereich zu (s,T in K)
- const Tc=T-K0;if(Tc>=373.95)return 'überkritisch';if(Tc<0.01)return 'Eis/kalt (nicht im Diagramm)';const st=satT(Tc);if(s<st.sf)return 'Flüssigkeit';if(s>st.sg)return 'Heißdampf';return 'Nassdampf (x = '+fmt((s-st.sf)/(st.sg-st.sf),2)+')';}
+ const Tc=T-K0;if(Tc>=373.95){ // oberhalb von K: links der kritischen Isobare (221 bar) überkritisch, rechts Heißdampf
+ const KI=[[647.1,4.41],[648,4.78],[660,5.21],[680,5.48],[700,5.65],[750,5.96],[800,6.18],[850,6.37],[900,6.53]];let i=0;while(i<KI.length-2&&KI[i+1][0]<T)i++;const sk=KI[i][1]+(KI[i+1][1]-KI[i][1])*(T-KI[i][0])/(KI[i+1][0]-KI[i][0]);
+ return s>sk?'Heißdampf':'überkritisch (p über 221 bar und T über 647 K)';}if(Tc<0.01)return 'Eis/kalt (nicht im Diagramm)';const st=satT(Tc);if(s<st.sf)return 'Flüssigkeit';if(s>st.sg)return 'Heißdampf';return 'Nassdampf (x = '+fmt((s-st.sf)/(st.sg-st.sf),2)+')';}
 // Zählt Kästchen (>50 % bedeckt) eines Polygons
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
 function zellen(P){const out=[];const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);for(let s=Math.floor(Math.min(...xs)*2+1e-9)/2;s<Math.max(...xs)-1e-9;s+=0.5)for(let t=Math.floor(Math.min(...ys)/50+1e-9)*50;t<Math.max(...ys)-1e-9;t+=50){let n=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(inPoly(s+(a+0.5)/12,t+(b+0.5)*50/6,P))n++;if(n===36)out.push({s,t,v:1});else if(n>0)out.push({s,t,v:0.5});}return out;}
