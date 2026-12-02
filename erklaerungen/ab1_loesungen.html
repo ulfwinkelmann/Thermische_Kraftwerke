@@ -39,4 +39,5 @@ async function go(pw){const m=document.getElementById('msg');m.textContent='Prü
  try{const h=await tryPw(pw);document.getElementById('lock').style.display='none';document.getElementById('sol').innerHTML=h;try{sessionStorage.setItem('lpw',pw);}catch(e){}}
  catch(e){m.textContent='Passwort falsch.';}}
 document.getElementById('lock').onsubmit=e=>{e.preventDefault();go(document.getElementById('pw').value);};
-try{const p=sessionStorage.getItem('lpw');if(p)go(p);}catch(e){}</script></body></html>
+async function frei(){try{const r=await fetch('../api.php?loesung=1&t='+Date.now(),{cache:'no-store'});const j=await r.json();if(!j.frei)return false;const key=await crypto.subtle.importKey('raw',b64(j.schluessel),'AES-GCM',false,['decrypt']);const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(D.i)},key,b64(D.c));document.getElementById('lock').style.display='none';document.getElementById('sol').innerHTML=new TextDecoder().decode(pt);const k=document.querySelector('header .k');if(k)k.textContent=k.textContent.replace('nur für die Lehrkraft','von der Lehrkraft freigegeben');return true;}catch(e){return false;}}
+const L=document.getElementById('lock');L.style.visibility='hidden';frei().then(ok=>{if(ok)return;L.style.visibility='';try{const p=sessionStorage.getItem('lpw');if(p)go(p);}catch(e){}});</script></body></html>

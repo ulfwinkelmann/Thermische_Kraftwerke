@@ -339,4 +339,4 @@ $('#uo').innerHTML=`Volumen von 1 kg Wasser: ${fmt(1.005,3)} l → <b>${fmt(1.00
 
 document.querySelectorAll('[data-w]').forEach(el=>W[el.dataset.w](el));
 
-}</script></body></html>
+}</script><script>/*loesfrei*/window.TK_LFREI=function(st){var l=(st&&st.loes)||{};document.querySelectorAll('a[href*="_loesungen.html"],a[data-h*="_loesungen.html"]').forEach(function(a){var m=(a.getAttribute("href")||a.getAttribute("data-h")||"").match(/ab(\d+)_loesungen/);if(!m)return;if(!a.hasAttribute("data-t"))a.setAttribute("data-t",a.textContent);var t=a.getAttribute("data-t");if(l[m[1]]){a.textContent=t.replace("🔒","✅").replace(" (Lehrkraft)","");a.title="Lösungen (freigegeben)";}else{a.textContent=t;a.title="Lösungen (Lehrkraft)";}});};(window.TK_STAND||Promise.resolve(null)).then(function(st){if(st)window.TK_LFREI(st);}).catch(function(){});</script></body></html>

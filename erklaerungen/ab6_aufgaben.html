@@ -258,4 +258,4 @@ $('#bclr').onclick=async()=>{if(!confirm('Alle Eingaben, Zeichnungen und Fotos d
  $$('.ml').forEach(m=>{m.hidden=true;m.innerHTML='';});$('#nm1').value='';$('#nm2').value='';$('#score').textContent='';$('#bsol').hidden=true;$('#bchk').disabled=true;$('#chkhint').textContent='Erst nach dem PDF möglich.';};
 load();$$('.draw').forEach(initDraw);$$('input[data-up]').forEach(initUp);
 })();
-</script></body></html>
+</script><script>/*loesfrei*/window.TK_LFREI=function(st){var l=(st&&st.loes)||{};document.querySelectorAll('a[href*="_loesungen.html"],a[data-h*="_loesungen.html"]').forEach(function(a){var m=(a.getAttribute("href")||a.getAttribute("data-h")||"").match(/ab(\d+)_loesungen/);if(!m)return;if(!a.hasAttribute("data-t"))a.setAttribute("data-t",a.textContent);var t=a.getAttribute("data-t");if(l[m[1]]){a.textContent=t.replace("🔒","✅").replace(" (Lehrkraft)","");a.title="Lösungen (freigegeben)";}else{a.textContent=t;a.title="Lösungen (Lehrkraft)";}});};(window.TK_STAND||Promise.resolve(null)).then(function(st){if(st)window.TK_LFREI(st);}).catch(function(){});</script></body></html>

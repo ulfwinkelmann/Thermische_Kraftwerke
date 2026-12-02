@@ -6,7 +6,11 @@
    - fehlversuche.php Bremse gegen Durchprobieren
    - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale) + Cookie-Token
    - stand.json      öffentlich lesbar, von den Seiten gelesen:
-                     modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}
+                     modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}, loes{n: bool}
+   - loesungen.php   Schlüssel der freigegebenen Lösungsseiten (AES-Schlüssel je AB, nicht das Passwort).
+                     Freigeben: Die Verwaltung leitet den Schlüssel im Browser aus dem Lösungs-Passwort ab und schickt
+                     nur ihn; der Server prüft ihn an erklaerungen/abN_loesungen.html. Die Lösungsseite holt ihn über
+                     GET api.php?loesung=N, solange die Freigabe besteht.
    Bereichsschutz: In den Ordner des Bereichs wird eine .htaccess geschrieben, die ohne passendes Cookie
    auf zugang.php umleitet. Zurücksetzen: daten/zugang.php per KAS/FTP löschen; Schutz aufheben: die
    .htaccess im Bereichsordner löschen. */
@@ -17,6 +21,7 @@ const SITZ = DIR . '/sitzungen.php';
 const STAND = DIR . '/stand.json';
 const SPERRE = DIR . '/fehlversuche.php';
 const BEREICHE = DIR . '/bereiche.php';
+const LOES = DIR . '/loesungen.php';
 const COOKIE = 'tk_lk';
 const DAUER = 30 * 24 * 3600;      // Lehrkraft angemeldet bleiben: 30 Tage
 const BDAUER = 365 * 24 * 3600;    // Bereichs-Cookie für die Klasse: 1 Jahr
@@ -118,16 +123,31 @@ function alte_quellen() {
   return $r;
 }
 function normalisieren($s) {
-  $alt = null; $r = ['modus' => [], 'erkl' => [], 'sicht' => [], 'digital' => []];
+  $alt = null; $r = ['modus' => [], 'erkl' => [], 'sicht' => [], 'digital' => [], 'loes' => []];
   for ($n = 1; $n <= ABS; $n++) { $k = (string)$n;
     $m = $s['modus'][$k] ?? null;
     if (!in_array($m, MODI, true)) { if (isset($s['digital'][$k])) $m = $s['digital'][$k] ? 'digital' : 'papier'; else { $alt = $alt ?? alte_quellen(); $m = $alt['modus'][$n]; } }
     if (isset($s['erkl'][$k])) $e = (bool)$s['erkl'][$k]; else { $alt = $alt ?? alte_quellen(); $e = $alt['erkl'][$n]; }
     if (isset($s['sicht'][$k])) $v = (bool)$s['sicht'][$k]; else { $alt = $alt ?? alte_quellen(); $v = $alt['sicht'][$n]; }
+    $r['loes'][$k] = !empty($s['loes'][$k]) && loesung_da($n);
     $r['modus'][$k] = $m; $r['erkl'][$k] = $e; $r['sicht'][$k] = $v; $r['digital'][$k] = in_array($m, ['digital', 'beides'], true);
   }
   $r['stand'] = date('c'); return $r;
 }
+/* ---------- Lösungsseiten ---------- */
+function loesung_daten($n) {     // {s, i, c} aus erklaerungen/abN_loesungen.html oder null (Platzhalterseite)
+  $t = @file_get_contents(__DIR__ . '/erklaerungen/ab' . (int)$n . '_loesungen.html');
+  if (!$t || !preg_match('/const D=(\{[^;]*?\});/', $t, $m)) return null;
+  $d = json_decode($m[1], true); return (is_array($d) && isset($d['s'], $d['i'], $d['c'])) ? $d : null;
+}
+function loesung_da($n) { static $c = []; return $c[$n] ?? ($c[$n] = loesung_daten($n) !== null); }
+function schluessel_passt($n, $key) {
+  $d = loesung_daten($n); if (!$d || strlen($key) !== 32) return false;
+  $c = base64_decode($d['c'], true); $iv = base64_decode($d['i'], true);
+  if ($c === false || $iv === false || strlen($c) < 17) return false;
+  return openssl_decrypt(substr($c, 0, -16), 'aes-256-gcm', $key, OPENSSL_RAW_DATA, $iv, substr($c, -16)) !== false;
+}
+
 function stand_laden() { return normalisieren(json_decode(@file_get_contents(STAND) ?: '{}', true) ?: []); }
 function bereiche_info() {
   $d = lade_php(BEREICHE) ?: []; $r = [];
@@ -144,10 +164,15 @@ function antwort($d, $code = 200) { http_response_code($code); echo json_encode(
 function fehler($t, $code = 400) { antwort(['ok' => false, 'fehler' => $t], $code); }
 
 try {
+  if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['loesung'])) {   // öffentlich: Schlüssel einer freigegebenen Lösungsseite
+    $n = (string)(int)$_GET['loesung']; $st = stand_laden(); $k = (lade_php(LOES) ?: [])[$n] ?? '';
+    antwort(!empty($st['loes'][$n]) && $k !== '' ? ['ok' => true, 'frei' => true, 'schluessel' => $k] : ['ok' => true, 'frei' => false]);
+  }
   if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $an = is_file(ZUGANG) && angemeldet();
     $r = ['ok' => true, 'eingerichtet' => is_file(ZUGANG), 'angemeldet' => $an];
-    if ($an) { $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info(); }
+    if ($an) { $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info();
+      $r['loes_da'] = []; for ($n = 1; $n <= ABS; $n++) if (loesung_da($n)) $r['loes_da'][] = $n; }
     antwort($r);
   }
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') fehler('Nicht erlaubt.', 405);
@@ -178,13 +203,25 @@ try {
   if (!angemeldet()) fehler('Bitte neu anmelden.', 401);
 
   if ($aktion === 'speichern') {
-    $alt = stand_laden(); $neu = ['modus' => [], 'erkl' => [], 'sicht' => []];
+    $alt = stand_laden(); $neu = ['modus' => [], 'erkl' => [], 'sicht' => [], 'loes' => $alt['loes']];
     for ($n = 1; $n <= ABS; $n++) { $k = (string)$n;
       $m = $in['modus'][$k] ?? $alt['modus'][$k]; $neu['modus'][$k] = in_array($m, MODI, true) ? $m : $alt['modus'][$k];
       $neu['erkl'][$k] = isset($in['erkl'][$k]) ? (bool)$in['erkl'][$k] : $alt['erkl'][$k];
       $neu['sicht'][$k] = isset($in['sicht'][$k]) ? (bool)$in['sicht'][$k] : $alt['sicht'][$k];
     }
     $s = normalisieren($neu); schreibe_json(STAND, $s); antwort(['ok' => true, 'stand' => $s]);
+  }
+  if ($aktion === 'loesung') {
+    $n = (int)($in['nr'] ?? 0); if ($n < 1 || $n > ABS) fehler('Unbekanntes AB.');
+    if (!loesung_da($n)) fehler('Für AB ' . $n . ' gibt es noch keine Lösungsseite.');
+    $k = (string)$n; $keys = lade_php(LOES) ?: []; $s = json_decode(@file_get_contents(STAND) ?: '{}', true) ?: [];
+    if (!empty($in['frei'])) {
+      $key = base64_decode((string)($in['schluessel'] ?? ''), true);
+      if ($key === false || !schluessel_passt($n, $key)) fehler('Das Lösungs-Passwort passt nicht zu AB ' . $n . '.');
+      $keys[$k] = base64_encode($key); $s['loes'][$k] = true;
+    } else { unset($keys[$k]); $s['loes'][$k] = false; }
+    schreibe_php(LOES, $keys); $s = normalisieren($s); schreibe_json(STAND, $s);
+    antwort(['ok' => true, 'stand' => $s]);
   }
   if ($aktion === 'bereich') {
     $id = (string)($in['bereich'] ?? ''); if (!isset(bereich_liste()[$id])) fehler('Unbekannter Bereich.');
