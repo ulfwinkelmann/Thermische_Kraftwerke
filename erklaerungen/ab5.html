@@ -269,7 +269,11 @@ const W={
   el.querySelectorAll('input').forEach(i=>i.oninput=u);u();},
  aufbau(el){el.innerHTML=`<p class="mut">Fahren Sie mit der Maus über das Diagramm oder tippen Sie hinein: Jeder Punkt ist ein Zustand.</p><div class="kp" id="ao">–</div>`;const cv=canvasIn(el,380);let m=null;
   const draw=()=>{const r=plot(cv,{marks:m?[{x:m[0],y:m[1],c:'#1f5fbf'}]:[]});cv._r=r;};
-  const mv=e=>{const r=cv._r,b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const s=(x-r.L)/r.pw*r.xm,T=(r.T+r.ph-y)/r.ph*r.ym;if(s<0||s>r.xm||T<0||T>r.ym)return;m=[s,T];draw();$('#ao').innerHTML=`T = <b>${fmt(T)} K</b> (${fmt(T-K0)} °C) · s = <b>${fmt(s,2)} kJ/(kg·K)</b> · Bereich: <b>${region(s,T)}</b>`;};
+  const txt=(s,T)=>`T = <b>${fmt(T)} K</b> (${fmt(T-K0)} °C) · s = <b>${fmt(s,2)} kJ/(kg·K)</b> · Bereich: <b>${region(s,T)}</b>`;
+  const mv=e=>{const r=cv._r,b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const s=(x-r.L)/r.pw*r.xm,T=(r.T+r.ph-y)/r.ph*r.ym;if(s<0||s>r.xm||T<0||T>r.ym)return;m=[s,T];draw();$('#ao').innerHTML=txt(s,T);};
+  /* Platz für den längsten Anzeigetext freihalten (alle Bereiche, lange Zahlen), damit das Diagramm beim Tippen nicht springt */
+  const platz=()=>{const o=$('#ao'),alt=o.innerHTML;o.style.minHeight='';let mx=0;for(let s=0.05;s<10;s+=0.25)for(let T=5;T<900;T+=25){o.innerHTML=txt(s,T);mx=Math.max(mx,Math.ceil(o.getBoundingClientRect().height));}o.innerHTML=txt(8.88,888.8).replace(/Bereich: <b>[^<]*/,'Bereich: <b>'+[...new Set([].concat(...[0.5,2,4.4,6,8.5].map(s=>[300,500,620,800].map(T=>region(s,T)))))].sort((a,b)=>b.length-a.length)[0]);mx=Math.max(mx,Math.ceil(o.getBoundingClientRect().height));o.innerHTML=alt;o.style.minHeight=(mx+2)+'px';};
+  platz();{let bw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth!==bw){bw=window.innerWidth;platz();}});}
   cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);bindResize(draw);},
  glocke(el){el.innerHTML=`<label class="rg">Wärme zuführen bei 100 bar <input type="range" min="0" max="1000" value="0" id="gv"><output></output></label><div class="kp" id="go"></div>`;const cv=canvasIn(el,380);
   const r=kreis(100,550,0.05),P=r.path.slice(1).filter(q=>q.p>=99).map(q=>[q.s,q.T+K0]);
