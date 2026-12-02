@@ -28,7 +28,7 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
 .klc{display:flex;flex-direction:column;align-items:stretch;position:relative;padding-left:16px}
 .klg{border:1.5px dashed #b9c3cf;border-radius:8px;padding:4px 5px 6px;display:flex;flex-direction:column}.klgt{font-size:12px;font-weight:700;color:#5b6675;margin:0 0 4px 2px}
 .kls{display:flex;align-items:center;gap:6px;width:100%;padding:5px 7px;border:2px solid #c9d1db;border-radius:8px;background:#eef1f5;color:#8a95a5;font:inherit;font-size:13px;line-height:1.2;text-align:left;cursor:default;filter:grayscale(1)}
-.kls .ic{font-size:17px}.kls b{display:block;hyphens:manual}.kls small{display:block;font-size:11px}
+.kls .ic{font-size:17px}.kls .kla2{display:block;font-style:normal;font-size:11px;font-weight:700;color:var(--c);margin-top:1px}.kls b{display:block;hyphens:manual}.kls small{display:block;font-size:11px}
 .kls.next{cursor:pointer;color:#1d2430;filter:none;background:#fff;animation:klb 1.6s ease-in-out infinite}
 .kls.akt,.kls.ok{filter:none;color:#1d2430;border-color:var(--c);background:#fff}.kls.akt{box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}.kls.ok small::after{content:" ✓";color:#1e8449;font-weight:700}
 @keyframes klb{0%,100%{border-color:#c9d1db;box-shadow:none}50%{border-color:#c0392b;box-shadow:0 0 0 3px rgba(192,57,43,.18)}}
@@ -304,20 +304,20 @@ const W={
   const seg=(a,b)=>P.slice(a,b+1),p1=P[i1],p2=P[i2],p3=P[i3],RT='#c0392b',BL='#1f5fbf',GR='#7f8c8d';
   const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Schritte: Dampferzeuger in drei Teile, dann Turbine, Kondensator, Pumpe. d = Dauer in ms (langsam, zum Mitdenken). */
-  const S=[{g:'de',ic:'🌡️',n:'Wasser erwärmen',z:'4 → Siedelinie',pts:seg(1,iS),d:2700,c:RT,
-            x:'*Dampferzeuger ① Wasser erwärmen* (isobar, 100 bar): Das flüssige Wasser wird bis zur Siedelinie erwärmt. Die Temperatur steigt von 306 K auf 584 K.'},
-           {g:'de',ic:'♨️',n:'Verdampfen',z:'Siedel. → Taulinie',pts:seg(iS,iT),d:3300,c:RT,
-            x:'*Dampferzeuger ② Verdampfen:* Die Temperatur bleibt bei 584 K. Die Wärme verdampft das Wasser – die Linie läuft waagerecht durch die Glocke bis zur Taulinie.'},
-           {g:'de',ic:'🔥',n:'Überhitzen',z:'Taulinie → 1',pts:seg(iT,i1),d:3000,c:RT,
-            x:'*Dampferzeuger ③ Überhitzen:* Der Dampf wird weiter erhitzt bis 823 K → Punkt 1. Insgesamt wurde von 4 bis 1 die Wärme q_{zu} zugeführt.'},
-           {g:'',ic:'⚙️',n:'Turbine',z:'1 → 2',pts:seg(i1,i2),d:4500,c:RT,
-            x:'*Turbine 1 → 2, isentrop (s bleibt gleich):* Der Dampf entspannt sich von 100 auf 0,05 bar und kühlt auf 306 K ab. Dabei gibt er die technische Arbeit w_{t} ab.'},
-           {g:'',ic:'💧',n:'Kondensator',z:'2 → 3',pts:seg(i2,i3),d:4500,c:BL,
-            x:'*Kondensator 2 → 3, isobar und isotherm (0,05 bar, 306 K):* Der Nassdampf kondensiert vollständig und gibt die Wärme q_{ab} an das Kühlwasser ab.'},
-           {g:'',ic:'⬆️',n:'Speisewasser­pumpe',z:'3 → 4',pts:[p3,k0],d:2100,c:GR,
-            x:'*Speisewasserpumpe 3 → 4, isentrop:* Die Pumpe erhöht den Druck von 0,05 auf 100 bar. Die Pumpenarbeit ist so klein, dass Punkt 4 praktisch auf Punkt 3 liegt. *Der Kreislauf ist geschlossen.*'}];
+  const S=[{g:'de',ic:'🌡️',n:'Wasser erwärmen',z:'4 → Siedelinie',a:'isobar',pts:seg(1,iS),d:2700,c:RT,
+            x:'*Dampferzeuger ① Wasser erwärmen – isobar* (Druck konstant, p = 100 bar): Das flüssige Wasser wird bis zur Siedelinie erwärmt. Die Temperatur steigt von 306 K auf 584 K.'},
+           {g:'de',ic:'♨️',n:'Verdampfen',z:'Siedel. → Taulinie',a:'isobar + isotherm',pts:seg(iS,iT),d:3300,c:RT,
+            x:'*Dampferzeuger ② Verdampfen – isobar und isotherm* (Druck und Temperatur konstant: 100 bar, 584 K): Die Wärme verdampft das Wasser, die Temperatur steigt dabei nicht – die Linie läuft waagerecht durch die Glocke bis zur Taulinie.'},
+           {g:'de',ic:'🔥',n:'Überhitzen',z:'Taulinie → 1',a:'isobar',pts:seg(iT,i1),d:3000,c:RT,
+            x:'*Dampferzeuger ③ Überhitzen – isobar* (Druck konstant, p = 100 bar): Der Dampf wird weiter erhitzt bis 823 K → Punkt 1. Von 4 bis 1 wurde insgesamt die Wärme q_{zu} zugeführt.'},
+           {g:'',ic:'⚙️',n:'Turbine',z:'1 → 2',a:'isentrop',pts:seg(i1,i2),d:4500,c:RT,
+            x:'*Turbine 1 → 2 – isentrop* (Entropie konstant, s = 6,75 kJ/(kg·K); adiabat und ohne Reibung): Der Dampf entspannt sich von 100 auf 0,05 bar und kühlt auf 306 K ab. Dabei gibt er die technische Arbeit w_{t} ab – die Linie geht senkrecht nach unten.'},
+           {g:'',ic:'💧',n:'Kondensator',z:'2 → 3',a:'isobar + isotherm',pts:seg(i2,i3),d:4500,c:BL,
+            x:'*Kondensator 2 → 3 – isobar und isotherm* (Druck und Temperatur konstant: 0,05 bar, 306 K): Der Nassdampf kondensiert vollständig und gibt die Wärme q_{ab} an das Kühlwasser ab – die Linie geht waagerecht nach links.'},
+           {g:'',ic:'⬆️',n:'Speisewasser­pumpe',z:'3 → 4',a:'isentrop',pts:[p3,k0],d:2100,c:GR,
+            x:'*Speisewasserpumpe 3 → 4 – isentrop* (Entropie konstant): Die Pumpe erhöht den Druck von 0,05 auf 100 bar. Die Pumpenarbeit ist so klein, dass Punkt 4 praktisch auf Punkt 3 liegt. *Der Kreislauf ist geschlossen.*'}];
   const START='*Start bei Punkt 4:* Das Speisewasser kommt mit 100 bar aus der Pumpe – flüssig, 306 K. Klicken Sie links auf *Wasser erwärmen*.';
-  const knopf=(s,i)=>`<button type="button" class="kls" data-i="${i}" style="--c:${s.c}"><span class="ic">${s.ic}</span><span><b>${s.n}</b><small>${s.z}</small></span></button>`;
+  const knopf=(s,i)=>`<button type="button" class="kls" data-i="${i}" style="--c:${s.c}"><span class="ic">${s.ic}</span><span><b>${s.n}</b><small>${s.z}</small><i class="kla2">${s.a}</i></span></button>`;
   el.innerHTML=`<div class="klw"><div class="klc"><div class="klg"><div class="klgt">🏭 Dampferzeuger</div>${S.slice(0,3).map((s,i)=>(i?'<div class="klp">↓</div>':'')+knopf(s,i)).join('')}</div>`
    +S.slice(3).map((s,i)=>'<div class="klp">↓</div>'+knopf(s,i+3)).join('')
    +`<div class="klz"><span class="klzp">↑</span><button type="button" id="klr">↺ Von vorne</button></div></div><div class="kld"></div></div>`;
