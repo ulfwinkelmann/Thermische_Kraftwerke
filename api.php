@@ -1,24 +1,28 @@
 <?php
 /* Lehrkraft-Login für ulfwinkelmann.de/kraftwerke/
-   - Zugang (Name + Passwort-Hash) liegt in daten/zugang.php (wird beim ersten Einrichten angelegt, nicht im Repo)
-   - Anmeldungen liegen in daten/sitzungen.php (Hash des Tokens + Ablauf)
-   - Die Schalter liegen öffentlich lesbar in daten/stand.json (die Seiten lesen sie direkt)
-   Zurücksetzen: daten/zugang.php per FTP/KAS löschen, dann kann der Zugang neu eingerichtet werden. */
-
-header('Content-Type: application/json; charset=utf-8');
-header('Cache-Control: no-store');
+   Dateien in daten/ (nur auf dem Server, nicht im Repo):
+   - zugang.php      Name + Passwort-Hash der Lehrkraft (beim ersten Einrichten angelegt)
+   - sitzungen.php   Anmeldungen (Hash des Tokens + Ablauf)
+   - fehlversuche.php Bremse gegen Durchprobieren
+   - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale) + Cookie-Token
+   - stand.json      öffentlich lesbar, von den Seiten gelesen:
+                     modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}
+   Bereichsschutz: In den Ordner des Bereichs wird eine .htaccess geschrieben, die ohne passendes Cookie
+   auf zugang.php umleitet. Zurücksetzen: daten/zugang.php per KAS/FTP löschen; Schutz aufheben: die
+   .htaccess im Bereichsordner löschen. */
 
 const DIR = __DIR__ . '/daten';
 const ZUGANG = DIR . '/zugang.php';
 const SITZ = DIR . '/sitzungen.php';
 const STAND = DIR . '/stand.json';
 const SPERRE = DIR . '/fehlversuche.php';
+const BEREICHE = DIR . '/bereiche.php';
 const COOKIE = 'tk_lk';
-const DAUER = 30 * 24 * 3600;   // angemeldet bleiben: 30 Tage
+const DAUER = 30 * 24 * 3600;      // Lehrkraft angemeldet bleiben: 30 Tage
+const BDAUER = 365 * 24 * 3600;    // Bereichs-Cookie für die Klasse: 1 Jahr
 const ABS = 13;
-
-function antwort($d, $code = 200) { http_response_code($code); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
-function fehler($t, $code = 400) { antwort(['ok' => false, 'fehler' => $t], $code); }
+const MODI = ['gesperrt', 'papier', 'digital', 'beides'];
+const HTMARK = '# tk-bereichsschutz';
 
 function lade_php($f) { if (!is_file($f)) return null; $v = include $f; return is_array($v) ? $v : null; }
 function schreibe_php($f, $v) { $tmp = $f . '.tmp' . bin2hex(random_bytes(4));
@@ -28,105 +32,172 @@ function schreibe_json($f, $v) { $tmp = $f . '.tmp' . bin2hex(random_bytes(4));
   file_put_contents($tmp, json_encode($v, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . "\n", LOCK_EX); rename($tmp, $f); }
 
 function verzeichnis() {
-  if (!is_dir(DIR)) { if (!@mkdir(DIR, 0755, true)) fehler('Der Ordner „daten“ konnte nicht angelegt werden.', 500); }
+  if (!is_dir(DIR) && !@mkdir(DIR, 0755, true)) throw new RuntimeException('Der Ordner „daten“ konnte nicht angelegt werden.');
   if (!is_file(DIR . '/index.html')) @file_put_contents(DIR . '/index.html', '');
 }
 
-function cookie_setzen($wert, $ablauf) {
-  setcookie(COOKIE, $wert, ['expires' => $ablauf, 'path' => dirname($_SERVER['SCRIPT_NAME']) . '/',
-    'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
+/* ---------- Bereiche ---------- */
+function wurzel_pfad() { return rtrim(str_replace('\\', '/', dirname(dirname($_SERVER['SCRIPT_NAME']))), '/'); }  // z. B. "" bei /kraftwerke/api.php
+function eigener_ordner() { return basename(__DIR__); }                                                            // "kraftwerke"
+function bereich_liste() {
+  return [
+    'kraftwerke' => ['name' => 'Thermische Kraftwerke', 'ordner' => __DIR__, 'url' => wurzel_pfad() . '/' . eigener_ordner()],
+    'schaltzentrale' => ['name' => 'Schaltzentrale', 'ordner' => dirname(__DIR__) . '/schaltzentrale', 'url' => wurzel_pfad() . '/schaltzentrale'],
+  ];
+}
+function bereich_cookie_setzen($id, $token, $ablauf) {
+  setcookie('tk_b_' . $id, $token, ['expires' => $ablauf, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
+}
+function htaccess_schreiben($id, $token) {
+  $b = bereich_liste()[$id]; $f = $b['ordner'] . '/.htaccess';
+  if (!is_dir($b['ordner'])) throw new RuntimeException('Der Ordner für „' . $b['name'] . '“ wurde auf dem Server nicht gefunden.');
+  if (is_file($f) && strpos((string)@file_get_contents($f), HTMARK) !== 0)
+    throw new RuntimeException('Im Ordner von „' . $b['name'] . '“ liegt schon eine eigene .htaccess. Sie wird nicht überschrieben.');
+  if ($token === null) { if (is_file($f) && !@unlink($f)) throw new RuntimeException('Schutz konnte nicht entfernt werden.'); return; }
+  $gate = wurzel_pfad() . '/' . eigener_ordner() . '/zugang.php';
+  $frei = $id === 'kraftwerke' ? "RewriteCond %{REQUEST_URI} !/(zugang|api)\\.php$\n" : '';
+  $txt = HTMARK . " – automatisch erzeugt von " . eigener_ordner() . "/api.php. Nicht von Hand ändern.\n"
+    . "RewriteEngine On\nRewriteCond %{HTTPS} off\nRewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]\n"
+    . $frei
+    . "RewriteCond %{HTTP_COOKIE} !(^|;\\s*)tk_b_{$id}={$token}(;|$)\n"
+    . "RewriteRule ^(.*)$ {$gate}?b={$id}&ziel=$1 [R=302,L]\n";
+  if (@file_put_contents($f, $txt, LOCK_EX) === false) throw new RuntimeException('Die Datei .htaccess für „' . $b['name'] . '“ konnte nicht geschrieben werden.');
+}
+function alle_bereichs_cookies() {   // Lehrkraft bekommt Zugang zu allen geschützten Bereichen
+  foreach (lade_php(BEREICHE) ?: [] as $id => $b) if (!empty($b['token'])) bereich_cookie_setzen($id, $b['token'], time() + BDAUER);
 }
 
+/* ---------- Anmeldung ---------- */
+function cookie_setzen($wert, $ablauf) {
+  setcookie(COOKIE, $wert, ['expires' => $ablauf, 'path' => dirname($_SERVER['SCRIPT_NAME']) . '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
+}
 function angemeldet() {
   $t = $_COOKIE[COOKIE] ?? '';
   if (!preg_match('/^[a-f0-9]{64}$/', $t)) return false;
-  $s = lade_php(SITZ) ?: [];
-  $h = hash('sha256', $t);
+  $s = lade_php(SITZ) ?: []; $h = hash('sha256', $t);
   return isset($s[$h]) && $s[$h] > time();
 }
-
 function anmelden_ok() {
-  $t = bin2hex(random_bytes(32));
-  $s = lade_php(SITZ) ?: [];
-  $jetzt = time();
-  foreach ($s as $k => $ab) if ($ab <= $jetzt) unset($s[$k]);   // abgelaufene aufräumen
-  $s[hash('sha256', $t)] = $jetzt + DAUER;
-  schreibe_php(SITZ, $s);
-  cookie_setzen($t, $jetzt + DAUER);
+  $t = bin2hex(random_bytes(32)); $s = lade_php(SITZ) ?: []; $jetzt = time();
+  foreach ($s as $k => $ab) if ($ab <= $jetzt) unset($s[$k]);
+  $s[hash('sha256', $t)] = $jetzt + DAUER; schreibe_php(SITZ, $s);
+  cookie_setzen($t, $jetzt + DAUER); alle_bereichs_cookies();
+}
+/* Name + Passwort prüfen, mit Bremse: nach 5 Fehlversuchen 10 Minuten Pause. Gibt Name zurück oder wirft. */
+function pruefe_lehrkraft($name, $pw) {
+  $z = lade_php(ZUGANG);
+  if (!$z) throw new RuntimeException('Der Zugang ist noch nicht eingerichtet.', 409);
+  $f = lade_php(SPERRE) ?: ['n' => 0, 'bis' => 0];
+  if ($f['bis'] > time()) throw new RuntimeException('Zu viele Fehlversuche. Bitte in ein paar Minuten noch einmal versuchen.', 429);
+  if (mb_strtolower(trim($name)) === mb_strtolower($z['name']) && password_verify($pw, $z['hash'])) {
+    schreibe_php(SPERRE, ['n' => 0, 'bis' => 0]); return $z['name'];
+  }
+  $f['n']++; if ($f['n'] >= 5) $f = ['n' => 0, 'bis' => time() + 600];
+  schreibe_php(SPERRE, $f); sleep(1);
+  throw new RuntimeException('Name oder Passwort stimmt nicht.', 401);
 }
 
-/* Startwerte aus dem bisherigen Papier-Modus übernehmen (papier.txt + status.json) */
-function startstand() {
+/* ---------- Stand der Schalter ---------- */
+function alte_quellen() {
   $p = strtolower(preg_replace('/#.*$/m', '', @file_get_contents(__DIR__ . '/papier.txt') ?: ''));
   $alle = preg_match('/\balle\b/', $p); preg_match_all('/\d+/', $p, $m); $nr = $m[0];
   $st = json_decode(@file_get_contents(__DIR__ . '/status.json') ?: '{}', true) ?: [];
-  $d = [];
+  $si = trim(explode("\n", trim(preg_replace('/#.*$/m', '', @file_get_contents(__DIR__ . '/sichtbar.txt') ?: '')))[0] ?? '');
+  $sicht = [];
+  if ($si === '' || preg_match('/alle/i', $si)) { for ($n = 1; $n <= ABS; $n++) $sicht[$n] = true; }
+  else { preg_match_all('/(\d+)\s*[-–]\s*(\d+)|(\d+)/u', $si, $mm, PREG_SET_ORDER);
+    foreach ($mm as $x) { if (!empty($x[3])) $sicht[(int)$x[3]] = true; else for ($i = (int)$x[1]; $i <= (int)$x[2]; $i++) $sicht[$i] = true; } }
+  $r = ['modus' => [], 'erkl' => [], 'sicht' => []];
   for ($n = 1; $n <= ABS; $n++) {
-    $papier = $alle || in_array((string)$n, $nr, true) || (($st['ab'][(string)$n]['a'] ?? true) === 'papier');
-    $d[(string)$n] = !$papier;
+    $a = $st['ab'][(string)$n] ?? [];
+    $papier = $alle || in_array((string)$n, $nr, true) || (($a['a'] ?? true) === 'papier');
+    $r['modus'][$n] = (($a['a'] ?? true) === false) ? 'gesperrt' : ($papier ? 'papier' : 'digital');
+    $r['erkl'][$n] = ($a['e'] ?? true) !== false;
+    $r['sicht'][$n] = !empty($sicht[$n]);
   }
-  return ['digital' => $d, 'stand' => date('c')];
+  return $r;
+}
+function normalisieren($s) {
+  $alt = null; $r = ['modus' => [], 'erkl' => [], 'sicht' => [], 'digital' => []];
+  for ($n = 1; $n <= ABS; $n++) { $k = (string)$n;
+    $m = $s['modus'][$k] ?? null;
+    if (!in_array($m, MODI, true)) { if (isset($s['digital'][$k])) $m = $s['digital'][$k] ? 'digital' : 'papier'; else { $alt = $alt ?? alte_quellen(); $m = $alt['modus'][$n]; } }
+    if (isset($s['erkl'][$k])) $e = (bool)$s['erkl'][$k]; else { $alt = $alt ?? alte_quellen(); $e = $alt['erkl'][$n]; }
+    if (isset($s['sicht'][$k])) $v = (bool)$s['sicht'][$k]; else { $alt = $alt ?? alte_quellen(); $v = $alt['sicht'][$n]; }
+    $r['modus'][$k] = $m; $r['erkl'][$k] = $e; $r['sicht'][$k] = $v; $r['digital'][$k] = in_array($m, ['digital', 'beides'], true);
+  }
+  $r['stand'] = date('c'); return $r;
+}
+function stand_laden() { return normalisieren(json_decode(@file_get_contents(STAND) ?: '{}', true) ?: []); }
+function bereiche_info() {
+  $d = lade_php(BEREICHE) ?: []; $r = [];
+  foreach (bereich_liste() as $id => $b) $r[] = ['id' => $id, 'name' => $b['name'], 'url' => $b['url'] . '/', 'passwort' => $d[$id]['pw'] ?? '', 'aktiv' => !empty($d[$id]['token'])];
+  return $r;
 }
 
-$methode = $_SERVER['REQUEST_METHOD'];
-if ($methode === 'GET') {
-  antwort(['ok' => true, 'eingerichtet' => is_file(ZUGANG), 'angemeldet' => is_file(ZUGANG) && angemeldet(),
-           'name' => angemeldet() ? ((lade_php(ZUGANG) ?: [])['name'] ?? '') : '']);
-}
-if ($methode !== 'POST') fehler('Nicht erlaubt.', 405);
-// Schutz gegen Formular-Angriffe von fremden Seiten: nur JSON-Anfragen mit eigenem Kopfzeilenfeld
-if (($_SERVER['HTTP_X_TK'] ?? '') !== '1') fehler('Ungültige Anfrage.', 403);
-$in = json_decode(file_get_contents('php://input'), true);
-if (!is_array($in)) fehler('Ungültige Anfrage.');
-$aktion = $in['aktion'] ?? '';
+/* ---------- Schnittstelle (nur wenn direkt aufgerufen, nicht von zugang.php eingebunden) ---------- */
+if (basename($_SERVER['SCRIPT_FILENAME']) !== basename(__FILE__)) return;
 
-verzeichnis();
+header('Content-Type: application/json; charset=utf-8');
+header('Cache-Control: no-store');
+function antwort($d, $code = 200) { http_response_code($code); echo json_encode($d, JSON_UNESCAPED_UNICODE); exit; }
+function fehler($t, $code = 400) { antwort(['ok' => false, 'fehler' => $t], $code); }
 
-if ($aktion === 'einrichten') {
-  if (is_file(ZUGANG)) fehler('Der Zugang ist schon eingerichtet.', 409);
-  $name = trim((string)($in['name'] ?? '')); $pw = (string)($in['passwort'] ?? '');
-  if ($name === '' || mb_strlen($name) > 60) fehler('Bitte einen Namen eingeben.');
-  if (mb_strlen($pw) < 8) fehler('Das Passwort muss mindestens 8 Zeichen haben.');
-  schreibe_php(ZUGANG, ['name' => $name, 'hash' => password_hash($pw, PASSWORD_DEFAULT)]);
-  if (!is_file(STAND)) schreibe_json(STAND, startstand());
-  anmelden_ok();
-  antwort(['ok' => true, 'name' => $name]);
-}
+try {
+  if ($_SERVER['REQUEST_METHOD'] === 'GET') {
+    $an = is_file(ZUGANG) && angemeldet();
+    $r = ['ok' => true, 'eingerichtet' => is_file(ZUGANG), 'angemeldet' => $an];
+    if ($an) { $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info(); }
+    antwort($r);
+  }
+  if ($_SERVER['REQUEST_METHOD'] !== 'POST') fehler('Nicht erlaubt.', 405);
+  if (($_SERVER['HTTP_X_TK'] ?? '') !== '1') fehler('Ungültige Anfrage.', 403);   // nur eigene Seite (JSON + Kopfzeile)
+  $in = json_decode(file_get_contents('php://input'), true);
+  if (!is_array($in)) fehler('Ungültige Anfrage.');
+  $aktion = $in['aktion'] ?? '';
+  verzeichnis();
 
-if ($aktion === 'anmelden') {
-  $z = lade_php(ZUGANG);
-  if (!$z) fehler('Der Zugang ist noch nicht eingerichtet.', 409);
-  // einfache Bremse gegen Durchprobieren: nach 5 Fehlversuchen 10 Minuten Pause
-  $f = lade_php(SPERRE) ?: ['n' => 0, 'bis' => 0];
-  if ($f['bis'] > time()) fehler('Zu viele Fehlversuche. Bitte in ein paar Minuten noch einmal versuchen.', 429);
-  $name = trim((string)($in['name'] ?? '')); $pw = (string)($in['passwort'] ?? '');
-  if (mb_strtolower($name) === mb_strtolower($z['name']) && password_verify($pw, $z['hash'])) {
-    schreibe_php(SPERRE, ['n' => 0, 'bis' => 0]);
+  if ($aktion === 'einrichten') {
+    if (is_file(ZUGANG)) fehler('Der Zugang ist schon eingerichtet.', 409);
+    $name = trim((string)($in['name'] ?? '')); $pw = (string)($in['passwort'] ?? '');
+    if ($name === '' || mb_strlen($name) > 60) fehler('Bitte einen Namen eingeben.');
+    if (mb_strlen($pw) < 8) fehler('Das Passwort muss mindestens 8 Zeichen haben.');
+    schreibe_php(ZUGANG, ['name' => $name, 'hash' => password_hash($pw, PASSWORD_DEFAULT)]);
+    if (!is_file(STAND)) schreibe_json(STAND, stand_laden());
     anmelden_ok();
-    antwort(['ok' => true, 'name' => $z['name']]);
+    antwort(['ok' => true, 'name' => $name]);
   }
-  $f['n']++; if ($f['n'] >= 5) { $f = ['n' => 0, 'bis' => time() + 600]; }
-  schreibe_php(SPERRE, $f);
-  sleep(1);
-  fehler('Name oder Passwort stimmt nicht.', 401);
-}
-
-if ($aktion === 'abmelden') {
-  $t = $_COOKIE[COOKIE] ?? '';
-  $s = lade_php(SITZ) ?: []; unset($s[hash('sha256', $t)]); schreibe_php(SITZ, $s);
-  cookie_setzen('', time() - 3600);
-  antwort(['ok' => true]);
-}
-
-if ($aktion === 'speichern') {
+  if ($aktion === 'anmelden') {
+    $name = pruefe_lehrkraft((string)($in['name'] ?? ''), (string)($in['passwort'] ?? ''));
+    anmelden_ok(); antwort(['ok' => true, 'name' => $name]);
+  }
+  if ($aktion === 'abmelden') {
+    $s = lade_php(SITZ) ?: []; unset($s[hash('sha256', $_COOKIE[COOKIE] ?? '')]); schreibe_php(SITZ, $s);
+    cookie_setzen('', time() - 3600); antwort(['ok' => true]);
+  }
   if (!angemeldet()) fehler('Bitte neu anmelden.', 401);
-  $d = $in['digital'] ?? null;
-  if (!is_array($d)) fehler('Ungültige Daten.');
-  $neu = [];
-  for ($n = 1; $n <= ABS; $n++) $neu[(string)$n] = !empty($d[(string)$n]);
-  $stand = ['digital' => $neu, 'stand' => date('c')];
-  schreibe_json(STAND, $stand);
-  antwort(['ok' => true, 'stand' => $stand]);
-}
 
-fehler('Unbekannte Aktion.');
+  if ($aktion === 'speichern') {
+    $alt = stand_laden(); $neu = ['modus' => [], 'erkl' => [], 'sicht' => []];
+    for ($n = 1; $n <= ABS; $n++) { $k = (string)$n;
+      $m = $in['modus'][$k] ?? $alt['modus'][$k]; $neu['modus'][$k] = in_array($m, MODI, true) ? $m : $alt['modus'][$k];
+      $neu['erkl'][$k] = isset($in['erkl'][$k]) ? (bool)$in['erkl'][$k] : $alt['erkl'][$k];
+      $neu['sicht'][$k] = isset($in['sicht'][$k]) ? (bool)$in['sicht'][$k] : $alt['sicht'][$k];
+    }
+    $s = normalisieren($neu); schreibe_json(STAND, $s); antwort(['ok' => true, 'stand' => $s]);
+  }
+  if ($aktion === 'bereich') {
+    $id = (string)($in['bereich'] ?? ''); if (!isset(bereich_liste()[$id])) fehler('Unbekannter Bereich.');
+    $pw = trim((string)($in['passwort'] ?? '')); $d = lade_php(BEREICHE) ?: [];
+    if ($pw === '') { htaccess_schreiben($id, null); unset($d[$id]); schreibe_php(BEREICHE, $d); antwort(['ok' => true, 'bereiche' => bereiche_info()]); }
+    if (mb_strlen($pw) < 4 || mb_strlen($pw) > 60) fehler('Das Bereichs-Passwort muss 4 bis 60 Zeichen haben.');
+    $token = bin2hex(random_bytes(20));               // neues Passwort → alte Freischaltungen der Klasse verfallen
+    htaccess_schreiben($id, $token);
+    $d[$id] = ['pw' => $pw, 'token' => $token]; schreibe_php(BEREICHE, $d);
+    bereich_cookie_setzen($id, $token, time() + BDAUER);   // Lehrkraft selbst bleibt drin
+    antwort(['ok' => true, 'bereiche' => bereiche_info()]);
+  }
+  fehler('Unbekannte Aktion.');
+} catch (RuntimeException $e) {
+  fehler($e->getMessage(), $e->getCode() >= 400 ? $e->getCode() : 500);
+}

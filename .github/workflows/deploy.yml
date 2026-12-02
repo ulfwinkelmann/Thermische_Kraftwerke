@@ -34,3 +34,4 @@ jobs:
             _archive/**
             .nojekyll
             daten/**
+            .htaccess

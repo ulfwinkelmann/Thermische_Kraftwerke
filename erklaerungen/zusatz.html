@@ -46,9 +46,9 @@ h2.zk{font-size:22px;border-bottom:2px solid #1d2430;padding-bottom:4px;margin:2
 .links a{margin-right:12px}.leer{color:#5b6675;font-style:italic}a{color:#1f5fbf}
 footer{color:#5b6675;font-size:13px;text-align:center;padding:20px}
 </style><script data-rel="../">(function(){var R=document.currentScript.getAttribute('data-rel')||'';
-window.TK_SICHT=fetch(R+"sichtbar.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+window.TK_STAND=fetch(R+"daten/stand.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});window.TK_SICHT=window.TK_STAND.then(function(st){if(st&&st.sicht){var s={},n;for(n in st.sicht)if(st.sicht[n])s[+n]=1;return s;}return fetch(R+"sichtbar.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
  t=(t||"").replace(/#.*$/mg,"").trim().split(/\n/)[0]||"";if(!t||/alle/i.test(t))return null;var s={};
- t.replace(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g,function(m,a,b,c){if(c)s[+c]=1;else for(var i=+a;i<=+b;i++)s[i]=1;});return s;}).catch(function(){return null;});
+ t.replace(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g,function(m,a,b,c){if(c)s[+c]=1;else for(var i=+a;i<=+b;i++)s[i]=1;});return s;}).catch(function(){return null;});});
 window.TK_SICHT.then(function(s){if(!s)return;var go=function(){
  if(!document.getElementById('tk-zu-css')){var st=document.createElement('style');st.id='tk-zu-css';st.textContent='.tk-zu{opacity:.45;filter:grayscale(1)}a.tk-zl,.tk-zu a{pointer-events:none;cursor:default;text-decoration:none}a.tk-zl{opacity:.4;filter:grayscale(1)}.tk-zu a.tk-zl{opacity:1;filter:none}.abn.tk-zl{border-style:dashed!important}.tk-badge{margin-left:10px;font-size:13px;font-weight:600;color:#5b6675;background:#eef1f5;border:1px solid #b9c3cf;border-radius:12px;padding:1px 9px;vertical-align:3px;white-space:nowrap}';document.head.appendChild(st);}
  var zu=function(l){if(l.tagName!=='A')return;if(l.hasAttribute('href')){l.setAttribute('data-href',l.getAttribute('href'));l.removeAttribute('href');}l.removeAttribute('download');l.setAttribute('aria-disabled','true');l.setAttribute('tabindex','-1');l.classList.add('tk-zl');l.title='Noch nicht freigegeben';};
