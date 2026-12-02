@@ -179,6 +179,8 @@ function plot(cv,o){const dpr=window.devicePixelRatio||1;const xm=o.xmax||10,ym=
  // Seitenverhältnis wie im Arbeitsdiagramm (M 1): Diagrammfeld 1,22-mal so hoch wie breit
  const pe=cv.parentElement,ps=getComputedStyle(pe),avail=pe.clientWidth-parseFloat(ps.paddingLeft)-parseFloat(ps.paddingRight);
  const ar=1.22*(ym/900)/(xm/10),mh=Math.max(300,Math.min(window.innerHeight*0.82,780))-T-B;let pw=avail-L-R,ph=pw*ar;if(ph>mh){ph=mh;pw=ph/ar;}
+ // Größe nur neu berechnen, wenn sich die Breite ändert (sonst wackelt das Diagramm, z. B. wenn am Handy/Tablet die Adressleiste ein- und ausfährt)
+ const key=avail+'|'+xm+'|'+ym;if(cv._dim&&cv._dim.key===key){pw=cv._dim.pw;ph=cv._dim.ph;}else cv._dim={key,pw,ph};
  const W=Math.round(pw+L+R),H=Math.round(ph+T+B);pw=W-L-R;ph=H-T-B;cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
 const X=s=>L+s/xm*pw,Y=t=>T+ph-t/ym*ph;
  c.lineWidth=1;for(let s=0;s<=xm+1e-6;s+=0.5){c.strokeStyle=Math.abs(s-Math.round(s))<1e-6?'#b9c6d6':'#e1e7ef';c.beginPath();c.moveTo(X(s),T);c.lineTo(X(s),T+ph);c.stroke();}
@@ -246,7 +248,7 @@ const W={
   const draw=()=>{const r=plot(cv,{marks:m?[{x:m[0],y:m[1],c:'#1f5fbf'}]:[]});cv._r=r;};
   const mv=e=>{const r=cv._r,b=cv.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;const s=(x-r.L)/r.pw*r.xm,T=(r.T+r.ph-y)/r.ph*r.ym;if(s<0||s>r.xm||T<0||T>r.ym)return;m=[s,T];draw();$('#ao').innerHTML=`T = <b>${fmt(T)} K</b> (${fmt(T-K0)} °C) · s = <b>${fmt(s,2)} kJ/(kg·K)</b> · Bereich: <b>${region(s,T)}</b>`;};
   cv.addEventListener('pointermove',mv);cv.addEventListener('pointerdown',mv);bindResize(draw);},
- glocke(el){el.innerHTML=`<label class="rg">Wärme zuführen bei 100 bar <input type="range" min="0" max="1000" value="0" id="gv"><output></output></label><div class="kp" id="go"></div>`;const cv=canvasIn(el,380);
+ glocke(el){el.innerHTML=`<label class="rg">Wärme zuführen bei 100 bar <input type="range" min="0" max="1000" value="0" id="gv"><output></output></label><div class="kp" id="go" style="min-height:3.2em"></div>`;const cv=canvasIn(el,380);
   const r=kreis(100,550,0.05),P=r.path.slice(1).filter(q=>q.p>=99).map(q=>[q.s,q.T+K0]);
   const len=[0];for(let i=1;i<P.length;i++)len.push(len[i-1]+Math.hypot((P[i][0]-P[i-1][0])/10,(P[i][1]-P[i-1][1])/900));
   const draw=()=>{const f=+$('#gv').value/1000*len[len.length-1];let i=1;while(i<P.length-1&&len[i]<f)i++;const t=(f-len[i-1])/((len[i]-len[i-1])||1);const pt=[P[i-1][0]+(P[i][0]-P[i-1][0])*t,P[i-1][1]+(P[i][1]-P[i-1][1])*t];
