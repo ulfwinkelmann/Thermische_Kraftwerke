@@ -225,11 +225,11 @@ function region(s,T){ // Bereich zu (s,T in K)
  const Tc=T-K0;if(Tc>=373.95){ // oberhalb von K: links der kritischen Isobare (221 bar) überkritisch, rechts Heißdampf
  const KI=[[647.1,4.41],[648,4.78],[660,5.21],[680,5.48],[700,5.65],[750,5.96],[800,6.18],[850,6.37],[900,6.53]];let i=0;while(i<KI.length-2&&KI[i+1][0]<T)i++;const sk=KI[i][1]+(KI[i+1][1]-KI[i][1])*(T-KI[i][0])/(KI[i+1][0]-KI[i][0]);
  return s>sk?'Heißdampf':'überkritisch (p über 221 bar und T über 647 K)';}if(Tc<0.01)return 'Eis/kalt (nicht im Diagramm)';const st=satT(Tc);if(s<st.sf)return 'Flüssigkeit';if(s>st.sg)return 'Heißdampf';return 'Nassdampf (x = '+fmt((s-st.sf)/(st.sg-st.sf),2)+')';}
-// Zählt Kästchen (>50 % bedeckt) eines Polygons
+// Zählt Kästchen eines Polygons: ganze voll, angeschnittene anteilig (¼, ½, ¾)
 function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
-function zellen(P){const out=[];const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);for(let s=Math.floor(Math.min(...xs)*2+1e-9)/2;s<Math.max(...xs)-1e-9;s+=0.5)for(let t=Math.floor(Math.min(...ys)/50+1e-9)*50;t<Math.max(...ys)-1e-9;t+=50){let n=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(inPoly(s+(a+0.5)/12,t+(b+0.5)*50/6,P))n++;if(n===36)out.push({s,t,v:1});else if(n>0)out.push({s,t,v:0.5});}return out;}
+function zellen(P){const out=[];const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);for(let s=Math.floor(Math.min(...xs)*2+1e-9)/2;s<Math.max(...xs)-1e-9;s+=0.5)for(let t=Math.floor(Math.min(...ys)/50+1e-9)*50;t<Math.max(...ys)-1e-9;t+=50){let n=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(inPoly(s+(a+0.5)/12,t+(b+0.5)*50/6,P))n++;if(n===36)out.push({s,t,v:1});else if(n>0){const v=Math.round(n/36*4)/4;if(v>0)out.push({s,t,v});}}return out;}
 const zsum=z=>z.reduce((a,q)=>a+q.v,0);
-const zcol=q=>q.v===1?'rgba(31,95,191,.40)':'rgba(31,95,191,.16)';
+const zcol=q=>q.v===1?'rgba(31,95,191,.40)':'rgba(31,95,191,'+(0.06+0.22*q.v).toFixed(2)+')';
 function flaeche(P){let a=0;for(let i=0,j=P.length-1;i<P.length;j=i++)a+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);return Math.abs(a/2);}
 const W={
  kelvin(el){el.innerHTML=`<label class="rg">Temperatur ϑ in °C <input type="range" min="-50" max="600" value="100" id="kv"><output></output></label><div class="kp" id="ko"></div>`;
@@ -255,7 +255,7 @@ const W={
    const st=satP(p),T=st.T+K0,ds=st.sg-st.sf,q=T*ds,r=st.hg-st.hf;$('#rp').nextElementSibling.textContent=fmt(p,p<1?2:p<10?1:0)+' bar';
    const R=[[st.sf,0],[st.sf,T],[st.sg,T],[st.sg,0]],z=$('#rz')&&$('#rz').checked?zellen(R):[];
    plot(cv,{fills:[{pts:R,c:'rgba(192,57,43,.28)'}],cells:z.map(q_=>({...q_,c:zcol(q_)})),lines:[{pts:R.concat([R[0]]),c:'#c0392b',w:2}],marks:[{x:st.sf,y:T,lab:'s′',al:'right',c:'#c0392b'},{x:st.sg,y:T,lab:'s″',c:'#c0392b'}]});
-   $('#ro').innerHTML=`Siedetemperatur T = <b>${fmt(T)} K</b> · Δs = s″ − s′ = ${fmt(st.sg,2)} − ${fmt(st.sf,2)} = <b>${fmt(ds,2)} kJ/(kg·K)</b><br>q = T · Δs = <b>${fmt(q)} kJ/kg</b> ≈ ${fmt(q/25,1)} Kästchen · zum Vergleich Dampftafel: r = h″ − h′ = ${fmt(r)} kJ/kg${z.length?`<br>gezählt: ${z.filter(q_=>q_.v===1).length} ganze + ${z.filter(q_=>q_.v<1).length} angeschnittene (halb) = <b>${fmt(zsum(z),1)} Kästchen</b> ≈ ${fmt(zsum(z)*25)} kJ/kg`:''}`;};
+   $('#ro').innerHTML=`Siedetemperatur T = <b>${fmt(T)} K</b> · Δs = s″ − s′ = ${fmt(st.sg,2)} − ${fmt(st.sf,2)} = <b>${fmt(ds,2)} kJ/(kg·K)</b><br>q = T · Δs = <b>${fmt(q)} kJ/kg</b> ≈ ${fmt(q/25,1)} Kästchen · zum Vergleich Dampftafel: r = h″ − h′ = ${fmt(r)} kJ/kg${z.length?`<br>gezählt: ${z.filter(q_=>q_.v===1).length} ganze + ${z.filter(q_=>q_.v<1).length} angeschnittene (anteilig) = <b>${fmt(zsum(z),1)} Kästchen</b> ≈ ${fmt(zsum(z)*25)} kJ/kg`:''}`;};
   el.querySelectorAll('input').forEach(i=>i.oninput=i.onchange=draw);bindResize(draw);},
  bilanz(el){const C=[['beides',true,true],['nur Wärme',true,false],['nur Arbeit',false,true],['nichts',false,false]];let k=0;
   el.innerHTML='<p class="mut">Was tauscht das Bauteil mit der Umgebung aus?</p><div class="btns" id="bb">'+C.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('')+'</div><div class="kp" id="bo"></div>';
@@ -313,7 +313,7 @@ const W={
  zaehlen(el){el.innerHTML=`<p class="mut">Beispiel (nicht aus der Aufgabe): die Fläche unter einer schrägen Linie von (1 | 300 K) nach (4 | 500 K) bis 0 K.</p><label class="ck"><input type="checkbox" id="zz"> Kästchen markieren und zählen</label><div class="kp" id="zo"></div>`;const cv=canvasIn(el,360);
   const R=[[1,0],[1,300],[4,500],[4,0]];
   const draw=()=>{const z=$('#zz').checked?zellen(R):[];plot(cv,{dome:false,xmax:6,ymax:600,fills:[{pts:R,c:'rgba(192,57,43,.22)'}],cells:z.map(q=>({...q,c:zcol(q)})),lines:[{pts:R.concat([R[0]]),c:'#c0392b',w:2}]});
-   const A=flaeche(R);$('#zo').innerHTML=z.length?`${z.filter(q=>q.v===1).length} ganze (dunkel) + ${z.filter(q=>q.v<1).length} angeschnittene (hell, je halb) = <b>${fmt(zsum(z),1)} Kästchen</b> ≈ ${fmt(zsum(z)*25)} kJ/kg · genau: ${fmt(A)} kJ/kg (${fmt(A/25,1)} Kästchen)`:'Setze den Haken, um zu sehen, welche Kästchen nach der Regel zählen.';};
+   const A=flaeche(R);$('#zo').innerHTML=z.length?`${z.filter(q=>q.v===1).length} ganze (dunkel) + ${z.filter(q=>q.v<1).length} angeschnittene (hell, anteilig ¼, ½ oder ¾) = <b>${fmt(zsum(z),1)} Kästchen</b> ≈ ${fmt(zsum(z)*25)} kJ/kg · genau: ${fmt(A)} kJ/kg (${fmt(A/25,1)} Kästchen)`:'Setzen Sie den Haken, um zu sehen, welche Kästchen nach der Regel zählen.';};
   $('#zz').onchange=draw;bindResize(draw);}
 };
 W.flaeche=el=>W.rechteck(el,{p:10,zaehl:true});
