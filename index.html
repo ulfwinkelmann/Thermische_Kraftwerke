@@ -97,7 +97,7 @@ var go=function(){anwenden(cache());(window.TK_STAND||Promise.resolve(null)).the
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();
 
 /* Lehrkraft-Fenster */
-var $=function(s){return document.querySelector(s)},box,st=null,ber=[],lda=[];
+var $=function(s){return document.querySelector(s)},box,st=null,ber=[],lda=[],lkey=[];
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]});}
 function api(d){return fetch("api.php",{method:d?"POST":"GET",headers:d?{"Content-Type":"application/json","X-TK":"1"}:{},body:d?JSON.stringify(d):undefined,credentials:"same-origin",cache:"no-store"}).then(function(r){return r.json().catch(function(){throw new Error("Der Server antwortet nicht wie erwartet ("+r.status+").")}).then(function(j){if(!j.ok&&j.fehler){var e=new Error(j.fehler);e.code=r.status;throw e;}return j;});});}
 function msg(t,ok,id){var m=$(id||"#lkm");if(m)m.innerHTML=t?'<div class="msg '+(ok?"ok":"err")+'">'+esc(t)+"</div>":"";}
@@ -106,14 +106,14 @@ function zu(){box.hidden=true;if(location.hash==="#lehrkraft")history.replaceSta
 function formular(neu){$("#lkc").innerHTML=(neu?'<p class="mut">Der Zugang ist noch nicht eingerichtet. Legen Sie jetzt Ihren Namen und ein Passwort (mindestens 8 Zeichen) fest. Das geht nur einmal.</p>':"")+'<form id="lkf"><label class="f" for="lkn">Name</label><input type="text" id="lkn" autocomplete="username" required><label class="f" for="lkp">Passwort</label><input type="password" id="lkp" autocomplete="'+(neu?"new-password":"current-password")+'" required>'+(neu?'<label class="f" for="lkp2">Passwort wiederholen</label><input type="password" id="lkp2" autocomplete="new-password" required>':"")+'<button class="bt" type="submit">'+(neu?"Zugang einrichten":"Anmelden")+'</button><div id="lkm"></div></form>';
  $("#lkn").focus();$("#lkf").onsubmit=function(e){e.preventDefault();var n=$("#lkn").value.trim(),p=$("#lkp").value;if(neu&&p!==$("#lkp2").value){msg("Die beiden Passwörter sind verschieden.");return;}var b=this.querySelector("button");b.disabled=true;msg("");api({aktion:neu?"einrichten":"anmelden",name:n,passwort:p}).then(function(){return api();}).then(verwaltung).catch(function(e){msg(e.message);}).then(function(){b.disabled=false;});};}
 function titel(n){var h=document.querySelector("#ab"+n+" h3 a");return h?h.textContent.replace(/^AB\s*\d+/,"").trim():"";}
-function verwaltung(s){st=s.stand;ber=s.bereiche||[];lda=s.loes_da||[];if(!st.loes)st.loes={};
+function verwaltung(s){st=s.stand;ber=s.bereiche||[];lda=s.loes_da||[];lkey=s.loes_key||[];if(!st.loes)st.loes={};
  $("#lkc").innerHTML='<p class="mut">Angemeldet als <b>'+esc(s.name)+'</b>. Jede Änderung wird sofort gespeichert und gilt beim nächsten Laden der Seiten.</p>'
- +'<h3 class="lkh">Arbeitsblätter</h3><p class="mut"><b>Sichtbar</b>: AB erscheint in Übersicht und Navigation. <b>Erklärungen</b>: frei oder gesperrt. <b>Aufgaben</b>: gesperrt · nur Papier (ohne Eingabefelder) · nur digital · beides (die Schüler wählen selbst). <b>Lösungen</b>: 🔒 nur mit Passwort · frei für alle (ohne Passwort).</p>'
- +'<div class="lkbz" style="margin:6px 0 10px"><label class="mut" for="lkl" style="flex:1 1 220px">Passwort der Lösungsseiten (nur zum Freigeben nötig, wird nicht gespeichert):</label><input type="password" id="lkl" autocomplete="off" placeholder="Lösungs-Passwort"></div>'
+ +'<h3 class="lkh">Arbeitsblätter</h3><p class="mut"><b>Sichtbar</b>: AB erscheint in Übersicht und Navigation. <b>Erklärungen</b>: frei oder gesperrt. <b>Aufgaben</b>: gesperrt · nur Papier (ohne Eingabefelder) · nur digital · beides (die Schüler wählen selbst). <b>Lösungen</b>: 🔒 nur für Sie (angemeldet) · frei für alle.</p>'
+ +'<div id="lkk"></div>'
  +'<div class="tw"><table id="lkt2"></table></div><div class="lkall">Alle Aufgaben: '+MODI.map(function(o){return '<button class="bt g sm" type="button" data-alle="'+o[0]+'">'+o[1]+'</button>';}).join(" ")+'</div><div id="lkm"></div>'
  +'<h3 class="lkh">Passwörter für ganze Bereiche</h3><p class="mut">Ist ein Passwort gesetzt, fragt der Bereich beim ersten Öffnen danach. Auf dem Gerät bleibt man danach ein Jahr freigeschaltet. Ein neues Passwort sperrt alle bisher freigeschalteten Geräte wieder aus. Sie selbst sind als Lehrkraft immer freigeschaltet.</p><div id="lkb"></div><div id="lkm2"></div>'
  +'<p class="mut" style="margin-top:14px">Hinweistext auf gesperrten Seiten oder Sperren über GitHub: <a href="admin.html?github">alte Verwaltung</a></p><button class="bt g" type="button" id="lko">Abmelden</button>';
- tabelle();bereiche();
+ tabelle();bereiche();keybox();
  document.querySelectorAll("[data-alle]").forEach(function(b){b.onclick=function(){for(var n=1;n<=N;n++)st.modus[n]=b.getAttribute("data-alle");speichern();};});
  $("#lko").onclick=function(){api({aktion:"abmelden"}).then(function(){formular(false);}).catch(function(e){msg(e.message);});};}
 function seg(cls,n,opts,wert){return '<span class="sw2 '+cls+'" data-n="'+n+'">'+opts.map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(String(wert)===o[0]?"on":"")+(o[0]==="gesperrt"||o[0]==="false"?" pp":"")+'">'+o[1]+'</button>';}).join("")+'</span>';}
@@ -127,11 +127,18 @@ function schluessel(n,pw){return fetch("erklaerungen/ab"+n+"_loesungen.html?t="+
  return crypto.subtle.importKey("raw",new TextEncoder().encode(pw),"PBKDF2",false,["deriveKey"]).then(function(km){return crypto.subtle.deriveKey({name:"PBKDF2",salt:b64(D.s),iterations:600000,hash:"SHA-256"},km,{name:"AES-GCM",length:256},true,["decrypt"]);})
  .then(function(k){return crypto.subtle.decrypt({name:"AES-GCM",iv:b64(D.i)},k,b64(D.c)).then(function(){return crypto.subtle.exportKey("raw",k);},function(){throw new Error("Das Lösungs-Passwort passt nicht.");});})
  .then(function(raw){var a=new Uint8Array(raw),s="";for(var i=0;i<a.length;i++)s+=String.fromCharCode(a[i]);return btoa(s);});});}
-function loesung(n,frei){var f=$("#lkl"),pw=f?f.value:"";if(!pw)try{pw=sessionStorage.getItem("lpw")||"";}catch(e){}
- if(frei&&!pw){msg("Bitte zuerst oben das Passwort der Lösungsseiten eintragen.");if(f)f.focus();return;}
- msg(frei?"Lösungen von AB "+n+" werden freigegeben …":"",true);
- (frei?schluessel(n,pw):Promise.resolve(null)).then(function(k){return api({aktion:"loesung",nr:n,frei:frei,schluessel:k});})
- .then(function(j){st=j.stand;if(frei)try{sessionStorage.setItem("lpw",pw);}catch(e){}try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}anwenden(st);if(window.TK_LFREI)window.TK_LFREI(st);tabelle();msg(frei?"Lösungen von AB "+n+" sind jetzt für alle frei (ohne Passwort).":"Lösungen von AB "+n+" sind wieder gesperrt.",true);})
+function keybox(){var b=$("#lkk");if(!b)return;var fehlt=lda.filter(function(n){return lkey.indexOf(n)<0;});
+ b.innerHTML=fehlt.length?'<div class="lkbz" style="margin:6px 0 10px"><label class="mut" for="lkl" style="flex:1 1 220px">Einmalig: Passwort der Lösungsseiten hinterlegen (für AB '+fehlt.join(", ")+'). Danach öffnen sich die Lösungen für Sie ohne Passwort.</label><input type="password" id="lkl" autocomplete="off" placeholder="Lösungs-Passwort"><button class="bt sm" type="button" id="lkls">Hinterlegen</button></div>':"";
+ if(fehlt.length)$("#lkls").onclick=function(){var pw=$("#lkl").value;if(!pw){msg("Bitte das Passwort eintragen.");return;}var x=$("#lkls");x.disabled=true;msg("Schlüssel werden berechnet … (einige Sekunden)",true);var m={};
+  fehlt.reduce(function(p,n){return p.then(function(){return schluessel(n,pw).then(function(k){m[n]=k;},function(){});});},Promise.resolve())
+  .then(function(){if(!Object.keys(m).length)throw new Error("Das Lösungs-Passwort passt nicht.");return api({aktion:"schluessel",schluessel:m});})
+  .then(function(j){lkey=lkey.concat(j.gespeichert);keybox();msg("Hinterlegt für AB "+j.gespeichert.join(", ")+". Als Lehrkraft sehen Sie die Lösungen jetzt ohne Passwort."+(j.falsch&&j.falsch.length?" Nicht passend: AB "+j.falsch.join(", ")+".":""),true);})
+  .catch(function(e){x.disabled=false;msg(e.message);});};}
+function loesung(n,frei){
+ if(frei&&lkey.indexOf(n)<0){msg("Bitte zuerst oben das Passwort der Lösungsseiten einmal hinterlegen.");var f=$("#lkl");if(f)f.focus();tabelle();return;}
+ msg("",true);
+ Promise.resolve(null).then(function(k){return api({aktion:"loesung",nr:n,frei:frei,schluessel:k});})
+ .then(function(j){st=j.stand;try{localStorage.setItem(LS,JSON.stringify(st))}catch(e){}anwenden(st);if(window.TK_LFREI)window.TK_LFREI(st);tabelle();msg(frei?"Lösungen von AB "+n+" sind jetzt für alle frei.":"Lösungen von AB "+n+" sind wieder nur für Sie sichtbar.",true);})
  .catch(function(e){tabelle();if(e.code===401){formular(false);msg("Bitte neu anmelden.");}else msg(e.message);});}
 function bereiche(){$("#lkb").innerHTML=ber.map(function(b){return '<div class="lkbr"><div><b>'+esc(b.name)+'</b> <span class="mut">'+(b.aktiv?"🔒 geschützt":"offen")+'</span></div><div class="lkbz"><input type="text" data-b="'+b.id+'" value="'+esc(b.passwort)+'" placeholder="kein Passwort" autocomplete="off" spellcheck="false"><button class="bt sm" type="button" data-bs="'+b.id+'">Passwort setzen</button>'+(b.aktiv?'<button class="bt g sm" type="button" data-bo="'+b.id+'">Schutz aus</button>':"")+'</div></div>';}).join("");
  document.querySelectorAll("[data-bs]").forEach(function(x){x.onclick=function(){var id=x.getAttribute("data-bs"),pw=document.querySelector('input[data-b="'+id+'"]').value.trim();if(!pw){msg("Bitte ein Passwort eintragen (mindestens 4 Zeichen).",false,"#lkm2");return;}bsetz(id,pw);};});

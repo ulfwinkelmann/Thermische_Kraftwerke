@@ -7,10 +7,10 @@
    - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale) + Cookie-Token
    - stand.json      öffentlich lesbar, von den Seiten gelesen:
                      modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}, loes{n: bool}
-   - loesungen.php   Schlüssel der freigegebenen Lösungsseiten (AES-Schlüssel je AB, nicht das Passwort).
-                     Freigeben: Die Verwaltung leitet den Schlüssel im Browser aus dem Lösungs-Passwort ab und schickt
-                     nur ihn; der Server prüft ihn an erklaerungen/abN_loesungen.html. Die Lösungsseite holt ihn über
-                     GET api.php?loesung=N, solange die Freigabe besteht.
+   - loesungen.php   AES-Schlüssel der Lösungsseiten je AB (nicht das Passwort). Einmal hinterlegt über die Verwaltung:
+                     Der Browser leitet die Schlüssel aus dem Lösungs-Passwort ab und schickt nur sie; der Server prüft
+                     sie an erklaerungen/abN_loesungen.html. GET api.php?loesung=N liefert den Schlüssel, wenn die Lehrkraft
+                     angemeldet ist oder die Lösungen des ABs freigegeben sind (stand.json → loes).
    Bereichsschutz: In den Ordner des Bereichs wird eine .htaccess geschrieben, die ohne passendes Cookie
    auf zugang.php umleitet. Zurücksetzen: daten/zugang.php per KAS/FTP löschen; Schutz aufheben: die
    .htaccess im Bereichsordner löschen. */
@@ -166,13 +166,16 @@ function fehler($t, $code = 400) { antwort(['ok' => false, 'fehler' => $t], $cod
 try {
   if ($_SERVER['REQUEST_METHOD'] === 'GET' && isset($_GET['loesung'])) {   // öffentlich: Schlüssel einer freigegebenen Lösungsseite
     $n = (string)(int)$_GET['loesung']; $st = stand_laden(); $k = (lade_php(LOES) ?: [])[$n] ?? '';
-    antwort(!empty($st['loes'][$n]) && $k !== '' ? ['ok' => true, 'frei' => true, 'schluessel' => $k] : ['ok' => true, 'frei' => false]);
+    $lk = is_file(ZUGANG) && angemeldet();
+    antwort((!empty($st['loes'][$n]) || $lk) && $k !== '' ? ['ok' => true, 'frei' => true, 'lehrkraft' => $lk && empty($st['loes'][$n]), 'schluessel' => $k] : ['ok' => true, 'frei' => false]);
   }
   if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $an = is_file(ZUGANG) && angemeldet();
     $r = ['ok' => true, 'eingerichtet' => is_file(ZUGANG), 'angemeldet' => $an];
     if ($an) { $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info();
-      $r['loes_da'] = []; for ($n = 1; $n <= ABS; $n++) if (loesung_da($n)) $r['loes_da'][] = $n; }
+      $r['loes_da'] = []; $r['loes_key'] = []; $ks = lade_php(LOES) ?: [];
+      for ($n = 1; $n <= ABS; $n++) if (loesung_da($n)) { $r['loes_da'][] = $n;
+        if (!empty($ks[(string)$n]) && schluessel_passt($n, base64_decode($ks[(string)$n]))) $r['loes_key'][] = $n; } }
     antwort($r);
   }
   if ($_SERVER['REQUEST_METHOD'] !== 'POST') fehler('Nicht erlaubt.', 405);
@@ -216,12 +219,19 @@ try {
     if (!loesung_da($n)) fehler('Für AB ' . $n . ' gibt es noch keine Lösungsseite.');
     $k = (string)$n; $keys = lade_php(LOES) ?: []; $s = json_decode(@file_get_contents(STAND) ?: '{}', true) ?: [];
     if (!empty($in['frei'])) {
-      $key = base64_decode((string)($in['schluessel'] ?? ''), true);
-      if ($key === false || !schluessel_passt($n, $key)) fehler('Das Lösungs-Passwort passt nicht zu AB ' . $n . '.');
+      $key = isset($in['schluessel']) && $in['schluessel'] !== null ? base64_decode((string)$in['schluessel'], true) : base64_decode($keys[$k] ?? '', true);
+      if ($key === false || !schluessel_passt($n, $key)) fehler('Für AB ' . $n . ' ist noch kein passendes Lösungs-Passwort hinterlegt.');
       $keys[$k] = base64_encode($key); $s['loes'][$k] = true;
-    } else { unset($keys[$k]); $s['loes'][$k] = false; }
+    } else { $s['loes'][$k] = false; }
     schreibe_php(LOES, $keys); $s = normalisieren($s); schreibe_json(STAND, $s);
     antwort(['ok' => true, 'stand' => $s]);
+  }
+  if ($aktion === 'schluessel') {      // Schlüssel aller Lösungsseiten einmal hinterlegen
+    $keys = lade_php(LOES) ?: []; $ok = []; $falsch = [];
+    foreach ((array)($in['schluessel'] ?? []) as $n => $b) { $n = (int)$n; $key = base64_decode((string)$b, true);
+      if ($n >= 1 && $n <= ABS && $key !== false && schluessel_passt($n, $key)) { $keys[(string)$n] = base64_encode($key); $ok[] = $n; } else $falsch[] = $n; }
+    if (!$ok) fehler('Das Lösungs-Passwort passt nicht.');
+    schreibe_php(LOES, $keys); antwort(['ok' => true, 'gespeichert' => $ok, 'falsch' => $falsch]);
   }
   if ($aktion === 'bereich') {
     $id = (string)($in['bereich'] ?? ''); if (!isset(bereich_liste()[$id])) fehler('Unbekannter Bereich.');
