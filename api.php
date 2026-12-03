@@ -6,7 +6,8 @@
    - fehlversuche.php Bremse gegen Durchprobieren
    - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale) + Cookie-Token
    - stand.json      öffentlich lesbar, von den Seiten gelesen:
-                     modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}, loes{n: bool}
+                     modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}, loes{n: bool},
+                     ausblenden (bool: nicht sichtbare ABs ganz ausblenden statt ausgrauen)
    - loesungen.php   AES-Schlüssel der Lösungsseiten je AB (nicht das Passwort). Einmal hinterlegt über die Verwaltung:
                      Der Browser leitet die Schlüssel aus dem Lösungs-Passwort ab und schickt nur sie; der Server prüft
                      sie an erklaerungen/abN_loesungen.html. GET api.php?loesung=N liefert den Schlüssel, wenn die Lehrkraft
@@ -132,6 +133,7 @@ function normalisieren($s) {
     $r['loes'][$k] = !empty($s['loes'][$k]) && loesung_da($n);
     $r['modus'][$k] = $m; $r['erkl'][$k] = $e; $r['sicht'][$k] = $v; $r['digital'][$k] = in_array($m, ['digital', 'beides'], true);
   }
+  $r['ausblenden'] = !empty($s['ausblenden']);
   $r['stand'] = date('c'); return $r;
 }
 /* ---------- Lösungsseiten ---------- */
@@ -155,8 +157,29 @@ function bereiche_info() {
   return $r;
 }
 
+/* ---------- Einmalige Umnummerierung (Dez. 2026): altes AB 10 -> AB 8, altes AB 8 -> AB 9, altes AB 9 -> AB 10 ----------
+   Verschiebt die Schalter in stand.json und die Lösungsschlüssel in loesungen.php mit. Läuft genau einmal (Merker-Datei). */
+function umnummerieren_2026_12() {
+  $merk = DIR . '/umnummerierung-2026-12.txt';
+  if (!is_dir(DIR) || is_file($merk)) return;
+  $perm = ['8' => '10', '9' => '8', '10' => '9'];   // neu => alt
+  if (is_file(STAND)) {
+    $s = json_decode(@file_get_contents(STAND) ?: '{}', true) ?: [];
+    foreach (['modus', 'erkl', 'sicht', 'digital', 'loes'] as $f) {
+      if (!isset($s[$f]) || !is_array($s[$f])) continue;
+      $alt = $s[$f];
+      foreach ($perm as $neu => $vorher) { if (array_key_exists($vorher, $alt)) $s[$f][$neu] = $alt[$vorher]; else unset($s[$f][$neu]); }
+    }
+    schreibe_json(STAND, $s);
+  }
+  $k = lade_php(LOES);
+  if (is_array($k)) { $alt = $k; foreach ($perm as $neu => $vorher) { if (isset($alt[$vorher])) $k[$neu] = $alt[$vorher]; else unset($k[$neu]); } schreibe_php(LOES, $k); }
+  @file_put_contents($merk, date('c') . " umnummeriert: AB 10->8, 8->9, 9->10\n");
+}
+
 /* ---------- Schnittstelle (nur wenn direkt aufgerufen, nicht von zugang.php eingebunden) ---------- */
 if (basename($_SERVER['SCRIPT_FILENAME']) !== basename(__FILE__)) return;
+umnummerieren_2026_12();
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
@@ -206,7 +229,8 @@ try {
   if (!angemeldet()) fehler('Bitte neu anmelden.', 401);
 
   if ($aktion === 'speichern') {
-    $alt = stand_laden(); $neu = ['modus' => [], 'erkl' => [], 'sicht' => [], 'loes' => $alt['loes']];
+    $alt = stand_laden(); $neu = ['modus' => [], 'erkl' => [], 'sicht' => [], 'loes' => $alt['loes'],
+      'ausblenden' => isset($in['ausblenden']) ? (bool)$in['ausblenden'] : !empty($alt['ausblenden'])];
     for ($n = 1; $n <= ABS; $n++) { $k = (string)$n;
       $m = $in['modus'][$k] ?? $alt['modus'][$k]; $neu['modus'][$k] = in_array($m, MODI, true) ? $m : $alt['modus'][$k];
       $neu['erkl'][$k] = isset($in['erkl'][$k]) ? (bool)$in['erkl'][$k] : $alt['erkl'][$k];
