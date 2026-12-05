@@ -238,7 +238,7 @@ function pfad(r){return r.path.map(q=>[q.s,q.T+K0]);}
  c.beginPath();c.moveTo(X(tx0),Y(0.16));c.lineTo(X(tx1),Y(0.06));c.lineTo(X(tx1),Y(0.50));c.lineTo(X(tx0),Y(0.40));c.closePath();if(F.tu){c.fillStyle=F.tu;c.fill();}c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();
  /* Kondensator */
  const ko=[tx1-0.10,0.60,0.12,0.22];if(F.ko){c.fillStyle=F.ko;c.fillRect(X(ko[0]),Y(ko[1]),ko[2]*w,ko[3]*h);}c.strokeRect(X(ko[0]),Y(ko[1]),ko[2]*w,ko[3]*h);
- ln([[ko[0]+0.09,0.63],[ko[0]+0.03,0.71],[ko[0]+0.09,0.79]],1.1);
+ ln([[ko[0]+ko[2],0.645],[ko[0]+0.025,0.645],[ko[0]+0.095,0.71],[ko[0]+0.025,0.775],[ko[0]+ko[2],0.775]],1.1);
  /* Speisewasserpumpe */
  const r=0.10*h;c.beginPath();c.arc(X(kx),Y(0.79),r,0,7);if(F.pu){c.fillStyle=F.pu;c.fill();}c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();
  c.beginPath();c.moveTo(X(kx)-r*0.86,Y(0.79)+r*0.5);c.lineTo(X(kx),Y(0.79)-r);c.lineTo(X(kx)+r*0.86,Y(0.79)+r*0.5);c.lineWidth=1.1;c.stroke();
@@ -341,17 +341,17 @@ const W={
   const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   /* Schritte: Dampferzeuger in drei Teile, dann Turbine, Kondensator, Pumpe. d = Dauer in ms (langsam, zum Mitdenken). */
   const S=[{g:'de',ic:'🌡️',n:'Wasser erwärmen',z:'4 → Siedelinie',a:'isobar',pts:seg(1,iS),d:2700,c:RT,
-            x:'*Dampferzeuger ① Wasser erwärmen – isobar* (Druck konstant, p = 100 bar): Das flüssige Wasser wird bis zur Siedelinie erwärmt. Die Temperatur steigt von 306 K auf 584 K.'},
+            x:'*Dampferzeuger: Wasser erwärmen – isobar*: Das flüssige Wasser wird bis zur Siedelinie erwärmt. Die Temperatur steigt von 306 K auf 584 K.'},
            {g:'de',ic:'♨️',n:'Verdampfen',z:'Siedel. → Taulinie',a:'isobar + isotherm',pts:seg(iS,iT),d:3300,c:RT,
-            x:'*Dampferzeuger ② Verdampfen – isobar und isotherm* (Druck und Temperatur konstant: 100 bar, 584 K): Die Wärme verdampft das Wasser, die Temperatur steigt dabei nicht – die Linie läuft waagerecht durch die Glocke bis zur Taulinie.'},
+            x:'*Dampferzeuger: Verdampfen – isobar und isotherm*: Die Wärme verdampft das Wasser, die Temperatur steigt dabei nicht – die Linie läuft waagerecht durch die Glocke bis zur Taulinie.'},
            {g:'de',ic:'🔥',n:'Überhitzen',z:'Taulinie → 1',a:'isobar',pts:seg(iT,i1),d:3000,c:RT,
-            x:'*Dampferzeuger ③ Überhitzen – isobar* (Druck konstant, p = 100 bar): Der Dampf wird weiter erhitzt bis 823 K → Punkt 1. Von 4 bis 1 wurde insgesamt die Wärme q_{zu} zugeführt.'},
+            x:'*Dampferzeuger: Überhitzen – isobar*: Der Dampf wird weiter erhitzt bis 823 K → Punkt 1. Von 4 bis 1 wurde insgesamt die Wärme q_{zu} zugeführt.'},
            {g:'',ic:'⚙️',n:'Turbine',z:'1 → 2',a:'isentrop',pts:seg(i1,i2),d:4500,c:RT,
-            x:'*Turbine 1 → 2 – isentrop* (Entropie konstant, s = 6,75 kJ/(kg·K); adiabat und ohne Reibung): Der Dampf entspannt sich von 100 auf 0,05 bar und kühlt auf 306 K ab → Punkt 2. Dabei gibt er die technische Arbeit w_{t} ab – die Linie geht senkrecht nach unten.'},
+            x:'*Turbine 1 → 2 – isentrop*: Der Dampf entspannt sich von 100 auf 0,05 bar und kühlt auf 306 K ab → Punkt 2. Dabei gibt er die technische Arbeit w_{t} ab – die Linie geht senkrecht nach unten.'},
            {g:'',ic:'💧',n:'Kondensator',z:'2 → 3',a:'isobar + isotherm',pts:seg(i2,i3),d:4500,c:BL,
-            x:'*Kondensator 2 → 3 – isobar und isotherm* (Druck und Temperatur konstant: 0,05 bar, 306 K): Der Nassdampf kondensiert vollständig bis zur Siedelinie (→ Punkt 3) und gibt die Wärme q_{ab} an das Kühlwasser ab – die Linie geht waagerecht nach links.'},
+            x:'*Kondensator 2 → 3 – isobar und isotherm*: Der Nassdampf kondensiert vollständig bis zur Siedelinie (→ Punkt 3) und gibt die Wärme q_{ab} an das Kühlwasser ab – die Linie geht waagerecht nach links.'},
            {g:'',ic:'⬆️',n:'Speisewasser­pumpe',z:'3 → 4',a:'isentrop',pts:[p3,k0],d:2100,c:GR,
-            x:'*Speisewasserpumpe 3 → 4 – isentrop* (Entropie konstant): Die Pumpe erhöht den Druck von 0,05 auf 100 bar. Die Pumpenarbeit ist so klein, dass Punkt 4 praktisch auf Punkt 3 liegt. *Der Kreislauf ist geschlossen.*'}];
+            x:'*Speisewasserpumpe 3 → 4 – isentrop*: Die Pumpe erhöht den Druck von 0,05 auf 100 bar. Die Pumpenarbeit ist so klein, dass Punkt 4 praktisch auf Punkt 3 liegt. *Der Kreislauf ist geschlossen.*'}];
   const START='Der *Clausius-Rankine-Prozess* ist der ideale Kreisprozess eines Dampfkraftwerks: ohne Reibung, ohne Wärme- und Druckverluste. *Start bei Punkt 4:* Das Speisewasser kommt mit 100 bar aus der Pumpe – flüssig, 306 K.';
   const knopf=(s,i)=>`<button type="button" class="kls" data-i="${i}" style="--c:${s.c}"><span class="ic">${s.ic}</span><span><b>${s.n}</b><small>${s.z}</small><i class="kla2">${s.a}</i></span></button>`;
   el.innerHTML=`<div class="klh">👆 Klicken Sie auf <b>Wasser erwärmen</b>, um den Prozess zu starten.</div><div class="klw"><div class="klc"><div class="klg"><div class="klgt">🏭 Dampferzeuger</div>${S.slice(0,3).map((s,i)=>(i?'<div class="klp">↓</div>':'')+knopf(s,i)).join('')}</div>`
