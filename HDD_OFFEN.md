@@ -12,5 +12,12 @@ Letzter Abgleich mit der Festplatte: 05.12.2026, 16 Uhr (AB 7 nur noch eine Ausg
 - Präsentationen und Einstieg im Verlaufsplan zeigen noch Kraftwerk A und B; neuer Einstieg folgt nach Ulfs Entscheidung.
 - AB 8 verlinkt noch `ab7b_aufgaben.html#m2` (h-s-Diagramm, gibt es in AB 7 nicht mehr) – bei AB 8 klären.
 
+### AB 7 M 1: Blockschaltbild im T-s-Diagramm (05.12.2026)
+- Datei: `07_Technische_Arbeit_aus_dem_T-s-Diagramm.docx` (M 1) und Lösungsdatei zu AB 7 (Bild „Lösung: Flächen im T-s-Diagramm“).
+- Zustandspunkte 1–4 im Blockschaltbild: weiß gefüllte Kreise, Ziffern fett und größer in Blau (vorher unlesbar, weil die Rohrlinie durch die Ziffer lief).
+- Turbine: Dampf tritt **oben links** ein (Rohr 1 läuft bis über die linke obere Ecke), Austritt **unten rechts** zum Kondensator; Punkt 2 links neben dem Rohr.
+- Neue Bilder liegen eingebettet in `erklaerungen/ab7_aufgaben.html` (M 1) und in der Lösungsseite AB 7.
+
 ### Nur online (nichts auf der Festplatte nötig)
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.
+- AB 5/6/7 Erklärungen: Blockschaltbild in den interaktiven T-s-Diagrammen – Turbinenaustritt jetzt unten rechts (05.12.2026).
