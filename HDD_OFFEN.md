@@ -18,6 +18,12 @@ Letzter Abgleich mit der Festplatte: 05.12.2026, 16 Uhr (AB 7 nur noch eine Ausg
 - Turbine: Dampf tritt **oben links** ein (Rohr 1 läuft bis über die linke obere Ecke), Austritt **unten rechts** zum Kondensator; Punkt 2 links neben dem Rohr, Punkt 4 rechts neben der Leitung (verdeckt sie nicht mehr).
 - Neue Bilder liegen eingebettet in `erklaerungen/ab7_aufgaben.html` (M 1) und in der Lösungsseite AB 7.
 
+### AB 7 Aufgabe 3: η unter die Tabelle (05.12.2026)
+- Datei: `07_Technische_Arbeit_aus_dem_T-s-Diagramm.docx`, Aufgabe 3.
+- Letzte Tabellenzeile „η = |w_t| / q_zu | – | …“ entfernt (sonst wirkt η der Spalte kJ/kg zugeordnet).
+- Stattdessen unter der Tabelle: „**η = |w_t| / q_zu** = ____________ %“.
+- Aufgabentext endet jetzt: „Tragen Sie Ihre Ergebnisse in die Tabelle ein, η darunter.“
+
 ### Nur online (nichts auf der Festplatte nötig)
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.
 - AB 5/6/7 Erklärungen: Blockschaltbild in den interaktiven T-s-Diagrammen – Turbinenaustritt jetzt unten rechts (05.12.2026).
