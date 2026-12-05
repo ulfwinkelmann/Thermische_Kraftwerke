@@ -56,5 +56,10 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
   - Zusatzaufgaben getauscht: neue 4 = h-s-Diagramm (Entspannung 1 → 2, |w_t| = h₁ − h₂, Kontrollwert in M 3), neue 5 = T_m, η ≈ 1 − T_ab/T_m und Carnot-Vergleich.
 - Lösungsdatei/Lösungszettel, Verlaufsplan AB 7: Zusatzaufgaben 4 und 5 tauschen. (Online-Lösungsseite `ab7_loesungen.html` noch alte Reihenfolge, verschlüsselt.)
 
+### Material nur für Zusatzaufgaben markiert (05.12.2026)
+- `04_…docx`: Überschrift „Zusatz · M 1: Energieflussbild unseres Kraftwerks“.
+- `07a_…docx`/`07b_…docx`: „Zusatz · M 2: h-s-Diagramm für Wasserdampf“, „Zusatz · M 3: Steckbrief Kraftwerk A/B“ (ohne „(nur für die Zusatzaufgaben)“).
+- Alle anderen ABs: kein Material nur für Zusatzaufgaben (geprüft).
+
 ### Nur online (nichts auf der Festplatte nötig)
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.
