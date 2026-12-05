@@ -51,5 +51,10 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
   - M 1: Tabelle nur noch Punkt | p in bar | T in K (1: 100 / 823,15; 2: 0,05 / 306,02; 3: 0,05 / 306,02; 4: 100 / ≈ 306). Spalten s und Bereich, Zeile „Sättigungswerte …“ und „Grenze am Turbinenende: x ≥ 0,88 …“ entfernt.
 - Lösungsdatei/Lösungszettel, Verlaufsplan AB 6: Aufgabe 3 ohne Vergleich und Nässe-Beurteilung. (Online-Lösungsseite `ab6_loesungen.html` noch unverändert, verschlüsselt.)
 
+### AB 7 (05.12.2026)
+- `07a_…docx` und `07b_…docx`: Aufgabe 2 ohne Satz „Zählen Sie dabei nach der Zählregel in E2.“
+  - Zusatzaufgaben getauscht: neue 4 = h-s-Diagramm (Entspannung 1 → 2, |w_t| = h₁ − h₂, Kontrollwert in M 3), neue 5 = T_m, η ≈ 1 − T_ab/T_m und Carnot-Vergleich.
+- Lösungsdatei/Lösungszettel, Verlaufsplan AB 7: Zusatzaufgaben 4 und 5 tauschen. (Online-Lösungsseite `ab7_loesungen.html` noch alte Reihenfolge, verschlüsselt.)
+
 ### Nur online (nichts auf der Festplatte nötig)
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.
