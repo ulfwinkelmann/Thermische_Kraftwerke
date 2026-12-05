@@ -18,6 +18,7 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
   - Bisherige Zusatzaufgabe 6 (älteres Kraftwerk) ist jetzt Aufgabe 5 (Hauptaufgabe), bisherige Aufgabe 5 (v″/v′) ist Zusatzaufgabe 6.
   - M 1: Zeile „Dampfgehalt: x = …“ ersetzt durch „Grenze am Turbinenende: x ≥ 0,88 (höchstens etwa 12 % Wasser, sonst tragen die Tröpfchen die Turbinenschaufeln ab)“.
   - M 2: neues Bild mit Blockschaltbild oben links (aus `ab6_aufgaben.html`, `<section id="m2">`).
+- `06_…_Erklaerungen.docx` (05.12.): kein Hinweis „Die Diagramme können Sie selbst bewegen“ (nur online).
 - `06_…_Erklaerungen.docx`: nur noch E1 „Der Clausius-Rankine-Prozess im T-s-Diagramm“: Bild des fertigen Prozesses (mit Blockschaltbild) + Texte der sechs Schritte aus dem Diagramm (`kreislauf` in `ab6.html`); E2-Text und E3 weg.
 - Lösungsdatei/Lösungszettel, Hilfekarten, Verlaufsplan AB 6: Aufgabennummern 5/6 tauschen, Aufgabe 3 ohne Rechnung.
 
@@ -35,6 +36,20 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
 
 ### Erklärungen ohne Verweise auf frühere ABs (Commit 74ad9a4)
 - `08_…_Erklaerungen.pdf` bis `13_…_Erklaerungen.pdf` (keine docx): Verweise wie „Aus AB 9 kennen Sie“, „(AB 4)“ wurden auf der Website gestrichen (AB 8, 9, 10, 12, 13). PDFs neu erzeugen.
+
+### Alle ABs: keine Lese-Anweisungen mehr (05.12.2026)
+- Alle Aufgaben-docx `01_…` bis `13_…` (auch `07a`/`07b`): Abschnitt „Allein: Erklärungen lesen (ca. X min)“ + „Lesen Sie E… Machen Sie sich Stichpunkte …“ entfernt; Lesehinweis/QR-Kasten „Zuerst allein lesen“ entfernt. Unter „Zu zweit: …“ nur noch „Bearbeiten Sie die Aufgaben gemeinsam.“ (ohne „Klären Sie zuerst gegenseitig Ihre offenen Fragen.“). AB 11 („Allein: Ihre Expertenerklärung“) bleibt.
+- Alle Erklärungs-docx/PDFs: Satz „Allein lesen: Machen Sie sich Stichpunkte und notieren Sie ggf. Fragen.“ entfernt („Die Diagramme können Sie selbst bewegen.“ bleibt online).
+- Verlaufspläne: Phase „Allein: Erklärungen lesen“ entfällt (Ulf gibt das ab jetzt selbst vor).
+
+### AB 6 (05.12.2026)
+- `06_Unser_Kraftwerk_im_T-s-Diagramm.docx`
+  - Aufgabe 2: „Zeichnen Sie den Clausius-Rankine-Prozess mit den Werten aus der Tabelle in M 1 rot in das Arbeitsdiagramm (M 2) ein. Beschriften Sie die Punkte 1–4.“ (ohne Verweis auf E1).
+  - Aufgabe 3: nur „Lesen Sie den Dampfgehalt x₂ am Turbinenende im Diagramm ab.“ (kein Vergleich mit AB 3, keine Beurteilung der Nässe).
+  - Aufgabe 1: Satz „Die Linienverläufe kennen Sie aus AB 5.“ entfernt.
+  - Aufgabe 5: „20 bar und 723,15 K“ statt „450 °C“.
+  - M 1: Tabelle nur noch Punkt | p in bar | T in K (1: 100 / 823,15; 2: 0,05 / 306,02; 3: 0,05 / 306,02; 4: 100 / ≈ 306). Spalten s und Bereich, Zeile „Sättigungswerte …“ und „Grenze am Turbinenende: x ≥ 0,88 …“ entfernt.
+- Lösungsdatei/Lösungszettel, Verlaufsplan AB 6: Aufgabe 3 ohne Vergleich und Nässe-Beurteilung. (Online-Lösungsseite `ab6_loesungen.html` noch unverändert, verschlüsselt.)
 
 ### Nur online (nichts auf der Festplatte nötig)
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.
