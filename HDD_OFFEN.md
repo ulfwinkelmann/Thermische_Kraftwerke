@@ -53,7 +53,7 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
 
 ### AB 7 (05.12.2026)
 - `07a_…docx` und `07b_…docx`: Aufgabe 2 ohne Satz „Zählen Sie dabei nach der Zählregel in E2.“
-  - Zusatzaufgaben getauscht: neue 4 = h-s-Diagramm (Entspannung 1 → 2, |w_t| = h₁ − h₂, Kontrollwert in M 3), neue 5 = T_m, η ≈ 1 − T_ab/T_m und Carnot-Vergleich.
+  - Zusatzaufgaben getauscht: neue 4 = h-s-Diagramm (Entspannung 1 → 2, |w_t| = h₁ − h₂; letzter Satz jetzt „Vergleichen Sie mit Ihrem Ergebnis aus der Kästchenzählung in Aufgabe 3.“ statt Kontrollwert in M 3), neue 5 = T_m, η ≈ 1 − T_ab/T_m und Carnot-Vergleich.
 - Lösungsdatei/Lösungszettel, Verlaufsplan AB 7: Zusatzaufgaben 4 und 5 tauschen. (Online-Lösungsseite `ab7_loesungen.html` noch alte Reihenfolge, verschlüsselt.)
 
 ### Material nur für Zusatzaufgaben markiert (05.12.2026)
