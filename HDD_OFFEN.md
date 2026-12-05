@@ -25,6 +25,6 @@ Letzter Abgleich mit der Festplatte: 05.12.2026, 16 Uhr (AB 7 nur noch eine Ausg
 - Aufgabentext endet jetzt: „Tragen Sie Ihre Ergebnisse in die Tabelle ein, η darunter.“
 
 ### Nur online (nichts auf der Festplatte nötig)
-- AB 7 Entwurf zum Vergleich: `erklaerungen/ab7_entwurf.html` (verschlüsselt wie die Lösungen, Schlüssel von AB 7; öffnet sich nur bei Lehrkraft-Login oder mit dem Lösungs-Passwort). Leitfrage „Warum nur 43 statt 63 %?“, Prognose, Carnot-Rechteck zählen, M 1 mit Blockschaltbild unten rechts. Erst in Word übernehmen, wenn Ulf sich für diese Fassung entscheidet.
+- AB 7 Entwurf zum Vergleich: `erklaerungen/ab7_entwurf.html` (verschlüsselt wie die Lösungen, Schlüssel von AB 7; öffnet sich nur bei Lehrkraft-Login oder mit dem Lösungs-Passwort). Leitfrage „Warum nur 43 statt 63 %?“, Prognose, Carnot-Rechteck zählen, M 1 mit Blockschaltbild unten rechts. Als Papierfassung (ohne Eingabefelder) mit Lösungsteil am Ende. Erst in Word übernehmen, wenn Ulf sich für diese Fassung entscheidet.
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.
 - AB 5/6/7 Erklärungen: Blockschaltbild in den interaktiven T-s-Diagrammen – Turbinenaustritt jetzt unten rechts (05.12.2026).
