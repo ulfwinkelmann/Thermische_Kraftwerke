@@ -43,6 +43,7 @@ Letzter Abgleich mit der Festplatte: 05.12.2026, 16 Uhr (AB 7 nur noch eine Ausg
 - Neue Bilder liegen eingebettet in `erklaerungen/ab7_aufgaben.html` (M 1, Musterlösung A3) und in der Lösungsseite AB 7.
 
 ### Nur online (nichts auf der Festplatte nötig)
+- AB 5/6/7 Erklärungen: Blockschaltbild in den interaktiven T-s-Diagrammen jetzt auch am Handy (schmale Diagramme: kleiner, ohne Bauteilnamen, nur Symbole und Punkte 1–4) (05.12.2026).
 - AB 5 E2 (interaktive Glocke): Beschriftung „← Taulinie (x = 1)“ jetzt rechts neben der Taulinie statt links daran (05.12.2026).
 - Archiv `archiv/` (05.12.2026): verschlüsselte Seiten, nur mit Lehrkraft-Login oder Lösungs-Passwort; enthält die alte AB-7-Fassung, die alten Lösungen und den Entwurf.
 - AB 5 E2: Blockschaltbild im Glocken-Diagramm.

@@ -202,7 +202,7 @@ const SIEDE=SAT.map(r=>[r[4],r[0]+K0]), TAU=SAT.map(r=>[r[5],r[0]+K0]);
 const DOME=SIEDE.concat(TAU.slice().reverse());
 function kreis(p,T,pc){return rankine({p,T,pc,etaT:1,etaP:1,rh:null});}
 function pfad(r){return r.path.map(q=>[q.s,q.T+K0]);}
-/*schaltbild*/function schaltbild(cv,L,T,pw,ph,o){o=o||{};if(pw<330)return;const c=cv.getContext('2d'),w=Math.round(Math.min(pw*0.36,240,ph*0.3/0.62)),h=Math.round(w*0.62),x0=L+8,y0=T+8;
+/*schaltbild*/function schaltbild(cv,L,T,pw,ph,o){o=o||{};if(pw<200)return;const klein=pw<330,c=cv.getContext('2d'),w=Math.round(Math.min(klein?pw*0.36:pw*0.36,240,ph*0.3/0.62)),h=Math.round(w*0.62),x0=L+8,y0=T+8;
  const X=u=>x0+u*w,Y=v=>y0+v*h,fs=Math.max(9,Math.round(w/19)),RT='#c0392b',BL='#1f5fbf',GN='#1e8449',INK='#1d2430',F=o.fill||{};
  c.save();c.fillStyle='rgba(255,255,255,.94)';c.strokeStyle='#d5dde7';c.lineWidth=1;c.fillRect(x0-4,y0-4,w+8,h+8);c.strokeRect(x0-3.5,y0-3.5,w+7,h+7);
  const ln=(pts,lw,col)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.lineWidth=lw;c.strokeStyle=col||INK;c.stroke();};
@@ -227,8 +227,8 @@ function pfad(r){return r.path.map(q=>[q.s,q.T+K0]);}
  c.beginPath();c.moveTo(X(kx)-r*0.86,Y(0.79)+r*0.5);c.lineTo(X(kx),Y(0.79)-r);c.lineTo(X(kx)+r*0.86,Y(0.79)+r*0.5);c.lineWidth=1.1;c.stroke();
  /* Beschriftung */
  c.fillStyle=INK;c.font=fs+'px system-ui,sans-serif';c.textBaseline='middle';c.textAlign='left';
- c.fillText('Dampf-',X(0.30),Y(0.40));c.fillText('erzeuger',X(0.30),Y(0.40)+fs+1);c.fillText("Pumpe",X(kx)+r+4,Y(0.85));
- c.textAlign='right';c.fillText('Turbine',X(tx0)-4,Y(0.28));c.fillText("Kondensator",X(ko[0])-4,Y(0.66));
+ if(!klein){c.fillText('Dampf-',X(0.30),Y(0.40));c.fillText('erzeuger',X(0.30),Y(0.40)+fs+1);c.fillText("Pumpe",X(kx)+r+4,Y(0.85));
+ c.textAlign='right';c.fillText('Turbine',X(tx0)-4,Y(0.28));c.fillText("Kondensator",X(ko[0])-4,Y(0.66));}
  const pkt=(n,u,v)=>{const R=fs*0.62;c.beginPath();c.arc(X(u),Y(v),R,0,7);c.fillStyle='#eaf1fb';c.fill();c.strokeStyle=BL;c.lineWidth=1.2;c.stroke();c.fillStyle=INK;c.textAlign='center';c.font='600 '+(fs-1)+'px system-ui,sans-serif';c.fillText(n,X(u),Y(v)+0.5);};
  pkt('1',0.42,0.08);pkt('2',tx1+0.06,0.55);pkt('3',0.45,0.95);pkt('4',kx+0.07,0.65);
  c.restore();}
