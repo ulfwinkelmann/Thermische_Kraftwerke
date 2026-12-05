@@ -57,7 +57,7 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
 - Lösungsdatei/Lösungszettel, Verlaufsplan AB 7: Zusatzaufgaben 4 und 5 tauschen. (Online-Lösungsseite `ab7_loesungen.html` noch alte Reihenfolge, verschlüsselt.)
 
 ### Material nur für Zusatzaufgaben markiert (05.12.2026)
-- `04_…docx`: Material getauscht: M 1 = „Unser Beispielkraftwerk“ (ohne „(Werte aus AB 3)“), M 2 = „Zusatz · M 2: Energieflussbild unseres Kraftwerks“ am Ende. Verweise: Einleitung „… Werten unseres Beispielkraftwerks (Tabelle in M 1)“, Aufgaben 2 und 4 „M 1“, Zusatzaufgabe „Energieflussbild in M 2“. Aufgabe 1 „(Blockschaltbild: AB 3, M 2)“ unverändert. Angehängte Seite „AB 3, M 2“ bleibt.
+- `04_…docx`: Material getauscht: M 1 = „Unser Beispielkraftwerk“ (ohne „(Werte aus AB 3)“), M 2 = „Zusatz · M 2: Energieflussbild unseres Kraftwerks“ am Ende. Verweise: Einleitung „… Werten unseres Beispielkraftwerks (Tabelle in M 1)“, Aufgaben 2 und 4 „M 1“, Zusatzaufgabe „Energieflussbild in M 2“. Aufgabe 1: „Füllen Sie die Tabelle für die vier Bauteile aus: …“ (ohne „(Blockschaltbild: AB 3, M 2)“). M 1 Tabelle: T bei Punkt 2 und 3 = 306,02 K, Punkt 4 ≈ 306,2 K. Lösungen: 306,05 → 306,02 (Δs Kondensator, η_C unverändert 62,8 %). Angehängte Seite „AB 3, M 2“ (Blockschaltbild) im PDF prüfen: wird nicht mehr verwiesen.
 - `07a_…docx`/`07b_…docx`: „Zusatz · M 2: h-s-Diagramm für Wasserdampf“, „Zusatz · M 3: Steckbrief Kraftwerk A/B“ (ohne „(nur für die Zusatzaufgaben)“).
 - Alle anderen ABs: kein Material nur für Zusatzaufgaben (geprüft).
 
