@@ -8,10 +8,10 @@ Letzter Abgleich mit der Festplatte: 05.12.2026, 20 Uhr (Commit 6d909f6+: AB 7 �
 
 ## Offen
 
-### AB 7 Präsentation: neuer Einstieg (offen, nur Ulf bzw. auf Zuruf)
-- `07_…_Praesentation_mit_App.pptx` / `…_ohne_App.pptx` zeigen noch den alten Einstieg (Kraftwerk A und B, Folien 1–5) und alte Aufgabennummern (Paar 2: „Aufg. 4–5“, Folie 12 älteres Kraftwerk).
-- Neu gebraucht (laut Verlaufsplan): Carnot mit Formel und Werten, Schätzfrage, Einblendung q_zu/|q_ab|/|w_t| neben Carnot, Sankey, Flächen aus AB 6; Abgleichfolien zu A1–A3 und A4 (Bilder in der Lösungsdatei), Stolperstein „nur halb so gut?“.
-- Die Verlaufspläne verweisen nur noch allgemein auf die Präsentation (keine Foliennummern), bis die Folien stehen.
+### AB 7 Präsentation mit App (offen, Ulf entscheidet)
+- `07_…_Praesentation_mit_App.pptx` zeigt noch den alten Einstieg (Kraftwerk A und B) und alte Aufgabennummern. Ulf hat „Keine App“ gesagt – ob die Fassung bleibt oder archiviert wird, entscheidet Ulf.
+- Die Fassung ohne App ist neu gebaut (16 Folien: Carnot, Schätzrunde, Einblendung, Sankey, Flächen aus AB 6, Leitfrage, Lernziel, Arbeitsauftrag, Kriterien, Musterlösungen, Zusatz 5, Sicherung, Stolperstein, Ausblick) und auf der Festplatte abgelegt. Die alte Fassung liegt in `_archive/2026-12-05_vor_Praesentation_AB7/`.
+- Verlaufsplan ohne App: Folienangaben angepasst, „Kurz gecheckt“ entfernt (Sicherung jetzt 6 min Leitfrage + 6 min Stolperstein). Verlaufsplan mit App: noch offen, gleiche Anpassung nötig, sobald Ulf über die App-Fassung entschieden hat.
 
 ### AB 8 (offen)
 - AB 8 verlinkt noch `ab7b_aufgaben.html#m2` (h-s-Diagramm, gibt es in AB 7 nicht mehr) – bei AB 8 klären; danach `ab7a_/ab7b_aufgaben.html` ins Archiv.
