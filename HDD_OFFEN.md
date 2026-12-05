@@ -48,7 +48,7 @@ Letzter Abgleich mit der Festplatte: Commit `fc3d1b1` (vor dem 04.12.2026)
   - Aufgabe 3: nur „Lesen Sie den Dampfgehalt x₂ am Turbinenende im Diagramm ab.“ (kein Vergleich mit AB 3, keine Beurteilung der Nässe).
   - Aufgabe 1: Satz „Die Linienverläufe kennen Sie aus AB 5.“ entfernt.
   - Aufgabe 5: „20 bar und 723,15 K“ statt „450 °C“.
-  - M 1: Tabelle nur noch Punkt | p in bar | T in K (1: 100 / 823,15; 2: 0,05 / 306,02; 3: 0,05 / 306,02; 4: 100 / ≈ 306). Spalten s und Bereich, Zeile „Sättigungswerte …“ und „Grenze am Turbinenende: x ≥ 0,88 …“ entfernt.
+  - M 1: Tabelle nur noch Punkt | p in bar | T in K (1: 100 / 823,15; 2: 0,05 / 306,02; 3: 0,05 / 306,02; 4: 100 / ≈ 306,2). Spalten s und Bereich, Zeile „Sättigungswerte …“ und „Grenze am Turbinenende: x ≥ 0,88 …“ entfernt.
 - Lösungsdatei/Lösungszettel, Verlaufsplan AB 6: Aufgabe 3 ohne Vergleich und Nässe-Beurteilung. (Online-Lösungsseite `ab6_loesungen.html` noch unverändert, verschlüsselt.)
 
 ### AB 7 (05.12.2026)
