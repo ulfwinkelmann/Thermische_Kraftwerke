@@ -4,9 +4,12 @@ Diese Liste wird von den Website-Skills geführt und von `/website-update-hdd` a
 Seit Dez. 2026 werden Word-Dateien, PDFs und Verlaufspläne auf Ulfs Rechner **nur** mit `/website-update-hdd` angeglichen.
 Die PDFs auf der Website (`erklaerungen/pdf/`) hinken bis dahin hinterher.
 
-Letzter Abgleich mit der Festplatte: 05.12.2026, 20 Uhr (Commit 6d909f6+: AB 7 „Warum nicht Carnot?“ – Word/PDF Aufgaben, neue Lösungsdatei und Hilfekarten, Verlaufspläne mit/ohne App)
+Letzter Abgleich mit der Festplatte: 06.12.2026 (AB 7 aus Ulfs Word-Änderung übernommen: A3 geteilt in A3 |w_t| und A4 η, Carnot jetzt A5, Zusatz 6/7; Word, Hilfekarten, Lösungen, Verlaufspläne mit/ohne App angeglichen)
 
 ## Offen
+
+### AB 7 Präsentationen (06.12.2026, nur melden – Präsentationen nicht angefasst)
+- Seit 06.12.2026 ist A3 geteilt (A3 |w_t|, A4 η), Carnot ist A5, Zusatz 6/7. Die Präsentation ohne App (Folien Arbeitsauftrag, Musterlösungen, „Zusatz 5“) und der Verlaufsplan ohne App (Folienliste „13 Zusatz 5“) nennen noch die alten Nummern.
 
 ### AB 7 Präsentation mit App (offen, Ulf entscheidet)
 - `07_…_Praesentation_mit_App.pptx` zeigt noch den alten Einstieg (Kraftwerk A und B) und alte Aufgabennummern. Ulf hat „Keine App“ gesagt – ob die Fassung bleibt oder archiviert wird, entscheidet Ulf.
