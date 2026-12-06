@@ -14,10 +14,6 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 ## Offen
 
-### AB 7 Präsentation mit App (offen, Ulf entscheidet)
-- `07_…_Praesentation_mit_App.pptx` zeigt noch den alten Einstieg (Kraftwerk A und B) und alte Aufgabennummern. Ulf hat „Keine App“ gesagt – ob die Fassung bleibt oder archiviert wird, entscheidet Ulf.
-- Verlaufsplan mit App: noch offen. Die Fassung ohne App ist angeglichen.
-
 ### AB 8 (offen)
 - AB 8 verlinkt noch `ab7b_aufgaben.html#m2` (h-s-Diagramm, gibt es in AB 7 nicht mehr) – bei AB 8 klären; danach `ab7a_/ab7b_aufgaben.html` ins Archiv.
 
