@@ -6,6 +6,12 @@ Die PDFs auf der Website (`erklaerungen/pdf/`) hinken bis dahin hinterher.
 
 Letzter Abgleich mit der Festplatte: 06.12.2026 (AB 7 aus Ulfs Word-Änderung übernommen: A3 geteilt in A3 |w_t| und A4 η, Carnot jetzt A5, Zusatz 6/7; Word, Hilfekarten, Lösungen, Verlaufspläne mit/ohne App angeglichen)
 
+## Digital offen (Eingabebereich der Aufgabenseiten)
+
+Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre Bearbeitung“, Prüfdaten `SOL`, Speicher-Schlüssel). Was dort deshalb nicht mehr zur Aufgabenstellung passt, hier notieren (AB, Aufgabe, was fehlt):
+
+- (noch nichts)
+
 ## Offen
 
 ### AB 7 Präsentationen (06.12.2026, nur melden – Präsentationen nicht angefasst)
