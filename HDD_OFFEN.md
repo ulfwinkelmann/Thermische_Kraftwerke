@@ -4,7 +4,7 @@ Diese Liste wird von den Website-Skills geführt und von `/website-update-hdd` a
 Seit Dez. 2026 werden Word-Dateien, PDFs und Verlaufspläne auf Ulfs Rechner **nur** mit `/website-update-hdd` angeglichen.
 Die PDFs auf der Website (`erklaerungen/pdf/`) hinken bis dahin hinterher.
 
-Letzter Abgleich mit der Festplatte: 07.12.2026 (AB 7 im Ordner `UB_am_11-12-2026`: Stundenziel Wirkungsgrad per Kästchenzählen, Carnot nur Zusatz 5; Erklärungen mit neuem Blockschaltbild; Präsentation Folie 8 neu; Aufgaben- und Erklärungs-PDF auf der Website aktualisiert. Vorher: AB 6 M 2)
+Letzter Abgleich mit der Festplatte: 09.12.2026 (Word-Update AB 7 aus `UB_am_11-12-2026`: neuer Titel „Technische Arbeit und Wirkungsgrad aus dem T-s-Diagramm“, A1–A4 und Zusatz 5/6 neu formuliert, Vergleich mit den Tafel-Schätzungen gestrichen; Erklärungen E2 „≈ 48 Kästchen“; Hilfekarten, Lösungen, Lösungszettel und Lösungsseite angeglichen. Vorher: 07.12.2026 AB 7 Kästchenzählen)
 
 ## Digital offen (Eingabebereich der Aufgabenseiten)
 
@@ -18,7 +18,9 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 - AB 8 verlinkt noch `ab7b_aufgaben.html#m2` (h-s-Diagramm, gibt es in AB 7 nicht mehr) – bei AB 8 klären; danach `ab7a_/ab7b_aufgaben.html` ins Archiv.
 
 ### Festplatte offen (AB 7)
-- `07_…_Hilfekarten.pdf` (UB-Ordner): docx sagt jetzt „Aufgabe 5 (Zusatz)“, die PDF ist noch alt. In Word exportieren (LibreOffice macht 3 statt 2 Seiten).
+- `07_…_Hilfekarten.pdf` (UB-Ordner): fehlt; docx ist seit 09.12.2026 aktuell (neuer Titel, Aufgabenzitate A1–A4). In Word als PDF exportieren (LibreOffice macht 3 statt 2 Seiten).
+- `07_…_Praesentation.pptx` (UB-Ordner): Titel/Aufgabentexte evtl. noch alt („Technische Arbeit aus dem T-s-Diagramm“) – nicht angefasst.
+- Verlaufsplan `07_…_Verlaufsplan_ohne_App.md` (Obsidian) beschreibt noch die Schätzrunde an der Tafel; Ulfs UB-Entwurf `07_…_Verlaufsplan.docx` (08.12.) hat den neuen Einstieg (Carnot und Ingenieur). Nur der Titel wurde angepasst.
 - `07_…_Praesentation_ohne_App.pdf` (UB-Ordner): stammt vom 06.12. und passt nicht mehr zur pptx (Ulfs Änderungen vom 07.12. und Folien 6, 8, 11 neu). In PowerPoint exportieren.
 
 ### Nur online (nichts auf der Festplatte nötig)
