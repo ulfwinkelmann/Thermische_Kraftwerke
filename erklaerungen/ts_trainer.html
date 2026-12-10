@@ -621,6 +621,5 @@ SCHRITTE.push({k:'s9',kurz:'Verbesserungen',titel:'Verbesserungen: Wie ändert s
 let start=0;try{start=+(localStorage.getItem(KEY+'-akt')||0);}catch(e){}if(!(start>=0&&start<SCHRITTE.length))start=0;
 $('#alles').onclick=()=>{if(!confirm('Alle Eingaben in allen Schritten löschen?'))return;ST={};save();zeige(0);};
 zeige(start);
-if(window.TK_SICHT)window.TK_SICHT.then(v=>{if(v&&!v[8]){document.querySelector('main.tr').hidden=true;$('#zu8').hidden=false;}});
 })();
 </script></body></html>
