@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="de"><head><script>/*umzug*/(function(){if(/\.github\.io$/i.test(location.hostname)){var p=location.pathname.replace(/^\/[^\/]+/,"");location.replace("https://ulfwinkelmann.de/kraftwerke"+(p||"/")+location.search+location.hash)}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>T-s-Diagramm-Trainer – Thermische Kraftwerke</title><style>
+:root{--cA:#c0392b;--cM:#1f5fbf;--cE:#1e8449;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--soft:#f4f7fa}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(4vw,14px);background:#1d2430;color:#fff;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.sn a{color:#fff;text-decoration:none}.sn .home{font-weight:700;margin-right:6px}
+.snk{display:flex;flex-wrap:wrap;gap:6px 14px}.kg{display:inline-flex;align-items:center;gap:4px}
+.kl{font-size:12px;color:#b9c6d6;margin-right:2px}
+.abn{display:inline-block;min-width:28px;text-align:center;padding:3px 6px;border:1px solid #5b6675;border-radius:5px}
+.abn:hover{border-color:#fff}.abn.on{background:#fff;color:#1d2430!important;font-weight:700}
+header.abh{padding:18px max(5vw,16px) 12px;border-bottom:none}
+header.abh .k{color:var(--mut);font-size:14px}header.abh h1{margin:4px 0 8px}
+.lz{background:#eef2f6;border-left:5px solid #1d2430;padding:8px 12px;border-radius:4px;max-width:980px;font-size:16px}
+.tabbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px max(4vw,14px) 6px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink)!important;text-decoration:none!important;font-size:15px;font-weight:600;background:#fff}
+.tab b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;color:#fff;font-size:13px}
+.tA b{background:var(--cA)}.tM b{background:var(--cM)}.tE b{background:var(--cE)}
+.tA.on{border-color:var(--cA);background:#fbeeec}.tE.on{border-color:var(--cE);background:#eaf5ee}.tM.on{border-color:var(--cM);background:#ebf1fb}
+.tab:hover{border-color:var(--ink)}.grow{flex:1}.tx{font-weight:500;font-size:14px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;padding:0 max(4vw,14px) 8px;font-size:14px}
+.chip{display:inline-block;padding:3px 9px;border-radius:12px;text-decoration:none!important;border:1px solid var(--line);color:var(--ink)!important;background:#fff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{border-color:var(--ink)}.chip.cA{border-color:var(--cA)}.chip.cM{border-color:var(--cM)}.chip.cE{border-color:var(--cE)}
+.chip .k{font-weight:700}.cA .k{color:var(--cA)}.cM .k{color:var(--cM)}.cE .k{color:var(--cE)}
+.jl{color:var(--mut);align-self:center;margin-right:2px}
+.fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
+.fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
+.weiter{display:block;max-width:980px;margin:18px auto 0;padding:14px 16px;border:2px solid var(--cA);border-radius:8px;text-decoration:none!important;color:var(--ink)!important;font-weight:700;background:#fbeeec;text-align:center}
+section[id]{scroll-margin-top:110px}
+section[id^="e"] h2 span{color:var(--cE)}section[id^="m"] h2{border-left:5px solid var(--cM);padding-left:10px}
+.hint{margin:14px 0 0;color:#5b6675;font-size:15px;text-align:left!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:700px){.tabbar{position:static}.jump{display:none}.tab{padding:5px 9px;font-size:14px}section[id]{scroll-margin-top:10px}}
+@media print{.sn,.tabbar,.fn,.weiter,.hint{display:none}}
+
+body{margin:0;font:16px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:#1d2430;background:#fff}
+header.abh h1{font-size:clamp(26px,4vw,38px)}main{max-width:980px;margin:0 auto;padding:10px max(4vw,14px) 50px}
+.frei{background:#f8f3fb;border-left:5px solid #8e44ad;padding:8px 12px;border-radius:4px;max-width:980px}
+h2.zk{font-size:22px;border-bottom:2px solid #1d2430;padding-bottom:4px;margin:28px 0 10px;scroll-margin-top:60px}h2.zk span{color:#5b6675;font-weight:400}
+.zi{border:1px solid #d5dde7;border-radius:10px;padding:14px 16px;margin:12px 0;scroll-margin-top:60px}
+.zi h3{margin:4px 0 2px;font-size:20px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:13px;font-weight:700;border-radius:12px;padding:1px 9px;background:#8e44ad;color:#fff}.tag.g{background:#eef2f6;color:#1d2430}.tag.x{background:#fff;color:#a04000;border:1px solid #a04000}.tag.e{background:#fff;color:#1e8449;border:1px solid #1e8449}
+.lmod{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0}.lmod img{width:min(100%,320px);border:1px solid #d5dde7;border-radius:6px}
+.lmod a.go{display:inline-block;padding:10px 16px;border-radius:6px;background:#1d2430;color:#fff!important;text-decoration:none;font-weight:700}.lmod a.go:hover{background:#34405a}
+.src{color:#5b6675;font-size:14px}.auf{background:#f6f8fb;border-radius:6px;padding:8px 12px;margin:8px 0;font-size:15px}
+.vid{position:relative;aspect-ratio:16/9;background:#1d2430;border-radius:8px;overflow:hidden;margin:10px 0;max-width:760px}
+.vid button{position:absolute;inset:0;width:100%;height:100%;border:0;background:#1d2430;color:#fff;font:inherit;font-size:17px;cursor:pointer}
+.vid button b{display:block;font-size:44px;line-height:1.2}.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.links a{margin-right:12px}.leer{color:#5b6675;font-style:italic}a{color:#1f5fbf}
+footer{color:#5b6675;font-size:13px;text-align:center;padding:20px}
+main.tr{max-width:1280px;margin:0 auto;padding:10px max(3vw,12px) 40px}
+.tabs9{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}
+.tb{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.tb b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:#eef2f6;font-size:13px}
+.tb.on{border-color:#8e44ad;background:#f8f3fb}.tb.ok b{background:var(--cE);color:#fff}.tb.ok b::after{content:""}
+.pgw{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mut);margin-bottom:8px}.pg{flex:0 0 160px;height:7px;background:#eef2f6;border-radius:4px;overflow:hidden}.pg div{height:100%;background:var(--cE)}
+.lay{display:grid;grid-template-columns:minmax(300px,420px) 1fr;gap:18px;align-items:start}
+#side h2{font-size:20px;margin:4px 0 8px}#side h2 span{color:#8e44ad;margin-right:4px}
+.dgw{position:sticky;top:6px;min-width:0}.dgb{position:relative;display:inline-block}#cv{display:block;max-width:100%}
+#ov{position:absolute;inset:0;pointer-events:none}
+@media(max-width:900px){.lay{grid-template-columns:1fr}.dgw{position:static}}
+.mut{color:var(--mut);font-size:14px}
+.bank{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0;padding:8px;border:1px dashed #b9c3cf;border-radius:8px;background:#fafbfc;min-height:40px}
+.chip,.pin{display:inline-flex;align-items:center;justify-content:center;padding:5px 10px;border:1.5px solid #8e44ad;border-radius:14px;background:#fff;color:var(--ink);font:600 14px system-ui,sans-serif;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.chip:hover{background:#f8f3fb}.chip.used{opacity:.3;cursor:default;border-style:dashed}.chip.sel,.pin.sel{background:#8e44ad;color:#fff;box-shadow:0 0 0 3px rgba(142,68,173,.25)}
+.chip.ghost{position:fixed;z-index:99;transform:translate(-50%,-60%);box-shadow:0 4px 12px rgba(0,0,0,.25);pointer-events:none;background:#fff}
+.chip.pt,.pin.pt{width:30px;height:30px;padding:0;border-radius:50%;border-color:var(--cA);font-size:15px}
+.zone{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:108px;min-height:26px;padding:1px 3px;border:1.5px dashed #8e44ad;border-radius:8px;background:rgba(255,255,255,.88);font:12px system-ui,sans-serif;color:var(--mut);text-align:center}
+.zone.pz{min-width:28px;width:28px;height:28px;border-radius:50%;padding:0}.zone.pz .pin{padding:0;width:24px;height:24px;border-radius:50%}
+.zone .pin{padding:2px 7px;font-size:13px;border-radius:10px}
+.zone small{font-weight:700;color:var(--ink);font-size:11px}
+body.waehlt .zone{animation:pul 1.2s infinite}@keyframes pul{50%{box-shadow:0 0 0 4px rgba(142,68,173,.25)}}
+.zone.hov{background:#f0e4f7;border-style:solid}
+.zone.ok{border:2px solid var(--cE);background:#eaf5ee}.zone.ok .pin{border-color:var(--cE)}
+.zone.bad{border:2px solid var(--cA);background:#fbeeec}.zone.bad .pin{border-color:var(--cA)}
+.zone.voll{border-style:solid}
+.pin.fix{cursor:default}
+#ov .pin.pt{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;z-index:3;background:#fff}
+#ov .pin.pt.ok{background:var(--cE);border-color:var(--cE);color:#fff}#ov .pin.pt.bad{background:#fbeeec;border-color:var(--cA);border-style:dashed}
+#ov .pin.pt.p4.ok{transform:translate(-50%,-50%) translate(-24px,-18px);width:24px;height:24px;font-size:13px}
+.freiz{position:absolute;inset:0;pointer-events:auto}
+.dgw.s8 #cv{cursor:crosshair}
+.dgw.s7 #cv{cursor:pointer}
+.lzo{min-width:96px}.lzo .pin{font-size:12px;white-space:normal;max-width:150px}
+.kn{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.kn button,.seg button,.rm button,#alles{padding:7px 12px;border:1px solid #b9c3cf;border-radius:6px;background:#fff;font:600 14px system-ui,sans-serif;color:var(--ink);cursor:pointer}
+.kn button.pr{background:var(--ink);color:#fff;border-color:var(--ink)}.kn button:hover,.seg button:hover{border-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.seg button.on{background:#8e44ad;color:#fff;border-color:#8e44ad}
+.seg button.gzu.on{background:var(--cA);border-color:var(--cA)}.seg button.gab.on{background:var(--cM);border-color:var(--cM)}.seg button.gw.on{background:var(--cE);border-color:var(--cE)}
+.rm{margin:8px 0;padding:9px 12px;border-radius:6px;background:#eef2f6;border-left:5px solid #5b6675;font-size:15px}
+.rm.ok{background:#eaf5ee;border-left-color:var(--cE)}.rm.bad{background:#fbeeec;border-left-color:var(--cA)}.rm button{margin-left:6px;padding:4px 10px}
+.mess{font-size:14px;color:var(--ink);background:#f4f7fa;border-radius:6px;padding:6px 10px;margin:8px 0;min-height:22px}
+table.t{border-collapse:collapse;font-size:14px;margin:8px 0;width:100%}table.t th,table.t td{border:1px solid var(--line);padding:4px 6px;text-align:left}table.t th{background:#f4f7fa}
+.tin input{width:86px}
+.inp{margin:8px 0}.inp input,.tin input{font:15px system-ui,sans-serif;padding:5px 8px;border:1px solid #b9c3cf;border-radius:5px;width:96px}
+details.hl{margin:8px 0;font-size:14px;background:#f8f3fb;border-radius:6px;padding:6px 10px}details.hl summary{cursor:pointer;font-weight:600;color:#6c3483}
+.lt p{line-height:2.2;font-size:15px;margin:6px 0}
+.zone.gap{position:static;transform:none;display:inline-flex;min-width:96px;min-height:24px;vertical-align:middle;margin:0 2px}
+.wb .chip{font-size:13px;padding:4px 9px}
+fieldset.mc{border:1px solid var(--line);border-radius:6px;margin:8px 0;padding:6px 10px;font-size:14px}fieldset.mc legend{font-weight:600;padding:0 4px}fieldset.mc label{display:block;margin:3px 0;cursor:pointer}
+@media(max-width:420px){.zone{min-width:88px;font-size:11px}.zone .pin{font-size:11px;padding:1px 5px}.chip{font-size:13px;padding:4px 8px}}
+.alles{display:flex;justify-content:flex-end;margin-top:20px}
+</style><script data-rel="../">(function(){var R=document.currentScript.getAttribute('data-rel')||'';
+window.TK_STAND=fetch(R+"daten/stand.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});window.TK_SICHT=window.TK_STAND.then(function(st){if(st&&st.sicht){var s={},n;for(n in st.sicht)if(st.sicht[n])s[+n]=1;return s;}return fetch(R+"sichtbar.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+ t=(t||"").replace(/#.*$/mg,"").trim().split(/\n/)[0]||"";if(!t||/alle/i.test(t))return null;var s={};
+ t.replace(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g,function(m,a,b,c){if(c)s[+c]=1;else for(var i=+a;i<=+b;i++)s[i]=1;});return s;}).catch(function(){return null;});});
+Promise.all([window.TK_SICHT,window.TK_STAND]).then(function(v){var s=v[0],aus=!!(v[1]&&v[1].ausblenden);if(!s)return;var go=function(){
+ if(!document.getElementById('tk-zu-css')){var st=document.createElement('style');st.id='tk-zu-css';st.textContent='.tk-zu{opacity:.45;filter:grayscale(1)}a.tk-zl,.tk-zu a{pointer-events:none;cursor:default;text-decoration:none}a.tk-zl{opacity:.4;filter:grayscale(1)}.tk-zu a.tk-zl{opacity:1;filter:none}.abn.tk-zl{border-style:dashed!important}.tk-badge{margin-left:10px;font-size:13px;font-weight:600;color:#5b6675;background:#eef1f5;border:1px solid #b9c3cf;border-radius:12px;padding:1px 9px;vertical-align:3px;white-space:nowrap}';document.head.appendChild(st);}
+ var zu=function(l){if(l.tagName!=='A')return;if(l.hasAttribute('href')){l.setAttribute('data-href',l.getAttribute('href'));l.removeAttribute('href');}l.removeAttribute('download');l.setAttribute('aria-disabled','true');l.setAttribute('tabindex','-1');l.classList.add('tk-zl');l.title='Noch nicht freigegeben';};
+ document.querySelectorAll('.abn,.fn a').forEach(function(e){var m=(e.getAttribute('href')||e.getAttribute('data-href')||'').match(/ab(\d+)/);if(m&&!s[+m[1]])zu(e);});
+ document.querySelectorAll('.card[id^="ab"]').forEach(function(c){var m=c.id.match(/ab(\d+)/);if(!m||s[+m[1]])return;c.classList.add('tk-zu');c.querySelectorAll('a').forEach(zu);var h=c.querySelector('h3');if(h&&!h.querySelector('.tk-badge')){var b=document.createElement('span');b.className='tk-badge';b.textContent='🔒 noch nicht freigegeben';h.appendChild(b);}});
+ document.querySelectorAll('[data-abs]').forEach(function(e){if(e.getAttribute('data-abs').split(',').some(function(k){return s[+k];}))return;e.classList.add('tk-zu');if(e.tagName==='A')zu(e);else e.querySelectorAll('a').forEach(zu);});
+ if(aus){/*ausblenden*/var weg=function(e){e.style.display='none';e.classList.add('tk-weg');};
+  document.querySelectorAll('.tk-zu,a.tk-zl').forEach(weg);
+  document.querySelectorAll('.kg').forEach(function(g){if(!g.querySelector('a.abn:not(.tk-weg)'))weg(g);});
+  document.querySelectorAll('h2.kap').forEach(function(h){var e=h.nextElementSibling,teil=[],karten=0,offen=0;while(e&&!(e.matches&&e.matches('h2.kap'))){teil.push(e);if(e.matches('.card[id^="ab"]')){karten++;if(!e.classList.contains('tk-weg'))offen++;}e=e.nextElementSibling;}
+   if(karten&&!offen){weg(h);teil.forEach(weg);document.querySelectorAll('.kn a[href="#'+h.id+'"]').forEach(weg);}});}
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();});})();</script></head><body><div class="sn"><a class="home" href="../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg" title="Kapitel 1: Aufbau des Kraftwerks"><span class="kl">K1</span><a class="abn" href="ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg" title="Kapitel 2: Grundlagen der Thermodynamik"><span class="kl">K2</span><a class="abn" href="ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg" title="Kapitel 3: Diagramme zur Prozessanalyse"><span class="kl">K3</span><a class="abn" href="ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="ab7.html" title="AB 7: Technische Arbeit und Wirkungsgrad aus dem T-s-Diagramm">7</a><a class="abn" href="ab8.html" title="AB 8: Mehr Strom aus derselben Kohle">8</a></span><span class="kg" title="Kapitel 4: Wirkungsgrad in der Praxis"><span class="kl">K4</span><a class="abn" href="ab9.html" title="AB 9: Vom Brennstoff zur Steckdose">9</a><a class="abn" href="ab10.html" title="AB 10: Kraftwerke in der Region">10</a></span><span class="kg" title="Kapitel 5: Umwelt und Bewertung"><span class="kl">K5</span><a class="abn" href="ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div><header class="abh"><div class="k">Kapitel 6 · freiwillig · zu Kapitel 3 (AB 5–8)</div><h1>T-s-Diagramm-Trainer</h1><div class="frei0 lzx" style="background:#f8f3fb;border-left:5px solid #8e44ad;padding:8px 12px;border-radius:4px;max-width:980px"><b>Üben am Bildschirm – mit Kontrolle.</b> Die Aufgaben aus AB 5–8 noch einmal digital: Blockschaltbild und Diagramm beschriften, den Kreisprozess unseres Kraftwerks eintragen, Dampfgehalt, Fachbegriffe, Flächen, Kästchenzählen und Verbesserungen. Begriffe ziehen Sie mit Maus, Finger oder Stift – oder Sie tippen erst den Begriff und dann das Feld an. Ihre Eingaben bleiben in diesem Browser gespeichert.</div></header>
+<main class="tr"><nav class="tabs9" id="tabs" aria-label="Schritte"></nav><div class="pgw"><div class="pg" id="pg"></div><span id="pgt"></span></div>
+<div class="lay"><section id="side"></section><div class="dgw" id="dg"><div class="dgb"><canvas id="cv" aria-label="T-s-Diagramm"></canvas><div id="ov"></div></div></div></div>
+<div class="alles"><button type="button" id="alles">Alle Eingaben löschen</button></div></main>
+<div class="fn"><a href="zusatz.html">← Zusatzmaterial</a><a href="../index.html">Übersicht</a><a href="ab5.html">AB 5: Die Landkarte T-s-Diagramm →</a></div><footer>Werte: Dampftafel nach IAPWS-IF97, vereinfachtes Modell. Kraftwerk aus AB 6/7: 100 bar, 823 K, Kondensation bei 0,05 bar; Kraftwerk B aus AB 8.<br><small>Erstellt mit Claude Opus 5.5</small></footer>
+<script>(function(){
+const SAT = [
+ [10,0.01228,42.0,2519.2,0.1511,8.8999],[20,0.02339,83.9,2537.4,0.2965,8.6661],[25,0.03170,104.8,2546.5,0.3672,8.5567],
+ [30,0.04247,125.7,2555.6,0.4368,8.4520],[35,0.05629,146.6,2564.6,0.5051,8.3517],[40,0.07384,167.5,2573.5,0.5724,8.2555],
+ [45,0.09595,188.4,2582.4,0.6386,8.1633],[50,0.1235,209.3,2591.3,0.7038,8.0748],[60,0.1995,251.2,2608.8,0.8313,7.9081],
+ [80,0.4741,335.0,2643.0,1.0756,7.6111],[100,1.0142,419.2,2675.6,1.3072,7.3541],[120,1.9867,503.8,2706.0,1.5279,7.1291],
+ [140,3.6154,589.2,2733.5,1.7392,6.9293],[160,6.1823,675.5,2757.4,1.9426,6.7491],[180,10.028,763.1,2777.2,2.1392,6.5841],
+ [200,15.549,852.3,2792.0,2.3305,6.4302],[220,23.196,943.6,2801.1,2.5177,6.2840],[240,33.469,1037.6,2803.0,2.7020,6.1423],
+ [250,39.76,1085.7,2800.9,2.7935,6.0721],[260,46.923,1135.0,2796.6,2.8849,6.0016],[270,55.03,1185.1,2789.7,2.9763,5.9304],
+ [280,64.166,1236.7,2779.9,3.0685,5.8565],[290,74.46,1289.8,2766.7,3.1594,5.7821],[300,85.879,1344.8,2749.6,3.2552,5.7059],
+ [310,98.65,1402.2,2727.0,3.3523,5.6198],[320,112.84,1461.2,2700.6,3.4494,5.5376],[330,128.65,1525.9,2665.0,3.5518,5.4352],
+ [340,145.99,1594.5,2622.2,3.6601,5.3359],[350,165.29,1670.9,2563.6,3.7784,5.2110],[360,186.66,1760.5,2481.0,3.9167,5.0536],
+ [370,210.43,1890.7,2334.5,4.1112,4.8012],[373.95,220.64,2084.3,2084.3,4.4070,4.4070]
+];
+// Überhitzter Dampf: p[bar] -> [[T,h,s]...], erster Eintrag = Sattdampf
+const SH = {
+ 0.1:[[45.81,2583.9,8.1488],[50,2592.0,8.1741],[100,2687.5,8.4489],[150,2783.0,8.6893],[200,2879.6,8.9049],[300,3076.7,9.2827],[400,3280.0,9.6094],[500,3489.7,9.8998]],
+ 1:[[99.61,2674.9,7.3588],[150,2776.6,7.6148],[200,2875.5,7.8356],[300,3074.5,8.2172],[400,3278.6,8.5452],[500,3488.7,8.8362],[600,3705.6,9.0999]],
+ 5:[[151.83,2748.1,6.8207],[200,2855.8,7.0610],[250,2961.0,7.2725],[300,3064.6,7.4614],[400,3272.4,7.7956],[500,3484.5,8.0893],[600,3702.5,8.3544]],
+ 10:[[179.88,2777.1,6.5850],[200,2828.3,6.6956],[250,2943.1,6.9265],[300,3051.6,7.1246],[350,3158.2,7.3029],[400,3264.5,7.4670],[500,3479.1,7.7642],[600,3698.6,8.0311]],
+ 20:[[212.38,2798.3,6.3390],[250,2903.3,6.5475],[300,3024.2,6.7684],[350,3137.7,6.9583],[400,3248.4,7.1292],[500,3468.3,7.4337],[600,3690.7,7.7043]],
+ 40:[[250.35,2800.8,6.0696],[275,2887.3,6.2312],[300,2961.7,6.3639],[350,3093.3,6.5843],[400,3214.5,6.7714],[500,3446.0,7.0922],[600,3674.9,7.3706]],
+ 60:[[275.59,2784.6,5.8902],[300,2885.6,6.0703],[350,3043.9,6.3357],[400,3178.3,6.5432],[500,3423.1,6.8826],[600,3658.8,7.1693]],
+ 80:[[295.01,2758.7,5.7450],[300,2786.5,5.7937],[350,2988.1,6.1321],[400,3139.4,6.3658],[500,3399.5,6.7266],[600,3642.4,7.0221]],
+ 100:[[311.00,2725.5,5.6159],[325,2810.3,5.7596],[350,2924.0,5.9460],[400,3097.5,6.2141],[500,3375.1,6.5995],[600,3625.8,6.9045]],
+ 125:[[327.81,2674.3,5.4638],[350,2826.6,5.7130],[400,3040.0,6.0433],[500,3343.6,6.4651],[600,3604.6,6.7885]],
+ 150:[[342.16,2610.8,5.3108],[350,2693.1,5.4438],[400,2975.7,5.8819],[450,3157.9,6.1434],[500,3310.8,6.3480],[600,3583.1,6.6796]],
+ 175:[[354.67,2529.5,5.1435],[400,2902.4,5.7211],[450,3111.4,6.0212],[500,3276.7,6.2424],[600,3561.3,6.5828]],
+ 200:[[365.75,2412.3,4.9310],[400,2816.9,5.5525],[450,3061.7,5.9043],[500,3241.2,6.1446],[600,3539.0,6.5075]]
+};
+const lerp=(a,b,t)=>a+(b-a)*t;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function satRow(i,t){const a=SAT[i],b=SAT[i+1];return {T:lerp(a[0],b[0],t),p:Math.exp(lerp(Math.log(a[1]),Math.log(b[1]),t)),hf:lerp(a[2],b[2],t),hg:lerp(a[3],b[3],t),sf:lerp(a[4],b[4],t),sg:lerp(a[5],b[5],t)};}
+function satT(T){T=clamp(T,SAT[0][0],373.9);let i=0;while(i<SAT.length-2&&SAT[i+1][0]<T)i++;return satRow(i,(T-SAT[i][0])/(SAT[i+1][0]-SAT[i][0]));}
+function satP(p){p=clamp(p,SAT[0][1],220);const lp=Math.log(p);let i=0;while(i<SAT.length-2&&Math.log(SAT[i+1][1])<lp)i++;
+ const t=(lp-Math.log(SAT[i][1]))/(Math.log(SAT[i+1][1])-Math.log(SAT[i][1]));return satRow(i,t);}
+const SHR=Object.entries(SH).map(([p,r])=>({p:+p,lp:Math.log(+p),rows:r.map(x=>[x[0]-r[0][0],x[1]-r[0][1],x[2]-r[0][2]])})).sort((a,b)=>a.p-b.p);
+/* monotone kubische Interpolation (Fritsch-Carlson): glatte Isobaren ohne Knicke zwischen den Tabellenpunkten */
+function mono(xs,ys,x){const n=xs.length,d=[],m=[];for(let k=0;k<n-1;k++)d.push((ys[k+1]-ys[k])/(xs[k+1]-xs[k]));if(x>=xs[n-1])return ys[n-1]+(x-xs[n-1])*d[n-2];
+ m[0]=d[0];m[n-1]=d[n-2];for(let k=1;k<n-1;k++)m[k]=d[k-1]*d[k]<=0?0:(d[k-1]+d[k])/2;
+ for(let k=0;k<n-1;k++){if(d[k]===0){m[k]=0;m[k+1]=0;continue;}const a=m[k]/d[k],b=m[k+1]/d[k],q=a*a+b*b;if(q>9){const f=3/Math.sqrt(q);m[k]=f*a*d[k];m[k+1]=f*b*d[k];}}
+ let i=0;while(xs[i+1]<x)i++;const h=xs[i+1]-xs[i],t=(x-xs[i])/h,t2=t*t,t3=t2*t;
+ return (2*t3-3*t2+1)*ys[i]+(t3-2*t2+t)*h*m[i]+(-2*t3+3*t2)*ys[i+1]+(t3-t2)*h*m[i+1];}
+function shDev(e,dT){const r=e.rows,xs=r.map(q=>q[0]);return [mono(xs,r.map(q=>q[1]),dT),mono(xs,r.map(q=>q[2]),dT)];}
+function steamPT(p,T){ // Zustand bei p [bar], T [°C]
+ const s=satP(p);
+ if(T<=s.T){const l=satT(T);return {T,p,h:l.hf+0.00101*(p-l.p)*100,s:l.sf,x:0};}
+ const dT=T-s.T,lp=Math.log(p);let j=0;while(j<SHR.length-2&&SHR[j+1].lp<lp)j++;
+ const t=clamp((lp-SHR[j].lp)/(SHR[j+1].lp-SHR[j].lp),0,1);const a=shDev(SHR[j],dT),b=shDev(SHR[j+1],dT);
+ return {T,p,h:s.hg+lerp(a[0],b[0],t),s:s.sg+lerp(a[1],b[1],t),x:1,sup:true};
+}
+function bisect(f,a,b,n=50){let fa=f(a);for(let i=0;i<n;i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm;}else b=m;}return (a+b)/2;}
+function statePS(p,s){const st=satP(p);if(s<=st.sg){const x=clamp((s-st.sf)/(st.sg-st.sf),0,1);return {T:st.T,p,s,x,h:st.hf+x*(st.hg-st.hf)};}
+ const T=bisect(T=>steamPT(p,T).s-s,st.T,st.T+700);return steamPT(p,T);}
+function statePH(p,h){const st=satP(p);if(h<=st.hg){const x=clamp((h-st.hf)/(st.hg-st.hf),0,1);return {T:st.T,p,h,x,s:st.sf+x*(st.sg-st.sf)};}
+ const T=bisect(T=>steamPT(p,T).h-h,st.T,st.T+700);return steamPT(p,T);}
+function expansion(a,pout,eta,n=14){const L=[a];let st=a;for(let k=1;k<=n;k++){const p=a.p*Math.pow(pout/a.p,k/n);const hs=statePS(p,a.s).h;st=statePH(p,a.h-eta*(a.h-hs));L.push(st);}
+ const hs=statePS(pout,a.s).h;return {end:st,st:L,pts:L.map(q=>[q.s,q.T]),hs};}
+// ---- spezifisches Volumen (für das p-v-Diagramm) ----
+// Wasser: Dichte-Näherung; Sattdampf: Clausius-Clapeyron v'' - v' = r / (T · dp/dT) aus der Sättigungstafel;
+// überhitzter Dampf: ideales Gas mit Realgasfaktor, der vom Sattdampfwert mit zunehmender Überhitzung gegen 1 geht.
+const RW=0.4615;   // kJ/(kg K)
+function vf(T){return 1/Math.max(450,1000-0.0034*T*T);}
+function vg(T){T=Math.min(T,373.5);if(T>=373.4)return vf(T);const a=satT(T),dpdT=(satT(T+0.5).p-satT(T-0.5).p)*100;return vf(T)+(a.hg-a.hf)/((T+273.15)*dpdT);}
+function vOf(q){const st=satP(q.p);
+ if(q.sup){const Zs=q.p*100*vg(st.T)/(RW*(st.T+273.15));const Z=1-(1-Zs)*Math.exp(-(q.T-st.T)/150);return Z*RW*(q.T+273.15)/(q.p*100);}
+ if(q.x>0&&q.x<=1)return vf(st.T)+q.x*(vg(st.T)-vf(st.T));return vf(q.T);}
+const ZP=(s,T,h,p,x,sup)=>({s,T,h,p,x,sup:!!sup});
+function heatIsobar(p,Tfrom,Tto,startState){ // Zustände entlang einer Isobare (Wärmezufuhr)
+ const sat=satP(p),pts=[];
+ if(!startState||startState.x<1&&!startState.sup){
+  if(!startState){for(let T=Tfrom;T<sat.T;T+=Math.max(2,(sat.T-Tfrom)/30)){const l=satT(T);pts.push(ZP(l.sf,T,l.hf,p,0));}pts.push(ZP(sat.sf,sat.T,sat.hf,p,0));}
+  else pts.push(startState);
+  for(let k=1;k<=10;k++){const x=k/10;pts.push(ZP(sat.sf+x*(sat.sg-sat.sf),sat.T,sat.hf+x*(sat.hg-sat.hf),p,x));}Tfrom=sat.T;}
+ else pts.push(startState);
+ if(Tto>Tfrom+0.5)for(let i=1;i<=30;i++){const T=lerp(Tfrom,Tto,i/30);pts.push(steamPT(p,T));}
+ return pts;
+}
+function rankine(o){ // o: p, T, pc, etaT, etaP, rh {p,T}
+ const c=satP(o.pc),s1={T:c.T,p:o.pc,h:c.hf,s:c.sf,x:0};
+ const wp=0.00101*(o.p-o.pc)*100/o.etaP;const s2={T:c.T+wp/4.18*0.3,p:o.p,h:c.hf+wp,s:c.sf+0.002,x:0};
+ const ps=satP(o.p);let sup=o.T>ps.T+0.5;
+ const s3=sup?steamPT(o.p,o.T):{T:ps.T,p:o.p,h:ps.hg,s:ps.sg,x:1};
+ const path=[s1,s2];
+ path.push(...heatIsobar(o.p,c.T,sup?o.T:ps.T));
+ let wT=0,qin=s3.h-s2.h,end,states=[s1,s2,s3],xMid=null;
+ if(o.rh){const e1=expansion(s3,o.rh.p,o.etaT);path.push(...e1.st.slice(1));const s4=e1.end;wT+=s3.h-s4.h;xMid=s4.x;
+  const s5=steamPT(o.rh.p,Math.max(o.rh.T,s4.T));qin+=s5.h-s4.h;path.push(...heatIsobar(o.rh.p,s4.T,s5.T,s4).slice(1));
+  const e2=expansion(s5,o.pc,o.etaT);path.push(...e2.st.slice(1));end=e2.end;wT+=s5.h-end.h;states.push(s4,s5,end);}
+ else{const e=expansion(s3,o.pc,o.etaT);path.push(...e.st.slice(1));end=e.end;wT+=s3.h-end.h;states.push(end);}
+ for(let k=9;k>=0;k--){const x=end.x*k/10;path.push(ZP(c.sf+x*(c.sg-c.sf),c.T,c.hf+x*(c.hg-c.hf),o.pc,x));}   // Kondensation
+ const Tmax=Math.max(s3.T,o.rh?o.rh.T:0);
+ return {eta:(wT-wp)/qin,wT,wp,qin,qout:end.h-s1.h,end,path,states,sup,Tsat:ps.T,Tc:c.T,xEnd:end.x,xMid,Tmax,carnot:1-(c.T+273.15)/(Tmax+273.15)};
+}
+function domeSeries(){const L=SAT.map(r=>[r[4],r[0]]),V=SAT.map(r=>[r[5],r[0]]).reverse();return L.concat(V);}
+function domeDaten(){return SAT.map(r=>({T:r[0],p:r[1],hf:r[2],hg:r[3],sf:r[4],sg:r[5],vf:vf(r[0]),vg:vg(r[0])}));}
+
+
+const K0=273.15,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const fmt=(v,d=0)=>isFinite(v)?v.toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const zahl=v=>{v=String(v||'').trim().replace(/\s/g,'').replace(',', '.');if(v==='')return NaN;return +v;};
+const SIEDE=SAT.map(r=>[r[4],r[0]+K0]),TAU=SAT.map(r=>[r[5],r[0]+K0]);
+const RT='#c0392b',BL='#1f5fbf',GN='#1e8449',GR='#7f8c8d',LI='#8e44ad',INK='#1d2430';
+
+/* ---------- Kreisprozess (ideal, Pumpenarbeit vernachlässigt) ---------- */
+function cyc(p,TC,pc){const c=satP(pc),T3=c.T+K0,s3=c.sf,st=satP(p),Ts=st.T+K0,liq=[];
+ for(let T=c.T;T<st.T-0.5;T+=Math.max(2,(st.T-c.T)/30))liq.push([satT(T).sf,T+K0]);
+ const a=[st.sf,Ts],b=[st.sg,Ts];liq.push(a);const sup=[b];
+ for(let i=1;i<=30;i++){const T=st.T+(TC-st.T)*i/30;sup.push([steamPT(p,T).s,T+K0]);}
+ const p1=sup[sup.length-1],s1=p1[0],e=statePS(pc,s1),down=[];
+ if(e.sup){down.push([s1,e.T+K0]);for(let i=1;i<15;i++){const T=e.T+(c.T-e.T)*i/15;down.push([steamPT(pc,T).s,T+K0]);}down.push([c.sg,T3]);}
+ else down.push([s1,T3]);
+ const heat=liq.concat(sup),p2=down[0],p3=[s3,T3];
+ return {p,TC,pc,a,b,liq,sup,heat,down,p1,p2,p3,s1,s3,T3,Ts,x2:e.sup?null:e.x,ueber:e.sup?e.T:null,
+  w:heat.concat(down),zu:[[s3,0]].concat(heat,[[s1,0]]),sat:st,con:c};}
+const KW=cyc(100,550,0.05);              // unser Kraftwerk (AB 6/7)
+const X2=KW.x2;                           // ≈ 0,79
+
+/* ---------- Zeichnen (wie in den Erklärungen: T ab 0 K, Raster 0,5 × 50 K) ---------- */
+function plot(cv,o){const dpr=window.devicePixelRatio||1;const xm=o.xmax||10,ym=o.ymax||900;const eng=cv.closest('.dgw').clientWidth<420;const L=eng?40:52,R=eng?8:12,T=10,B=o.achsen===false?22:40;
+ const pe=cv.closest('.dgw'),avail=pe.clientWidth;
+ const ar=1.22*(ym/900)/(xm/10),mh=Math.max(300,Math.min(window.innerHeight*0.84,800))-T-B;let pw=avail-L-R,ph=pw*ar;if(ph>mh){ph=mh;pw=ph/ar;}
+ const W=Math.round(pw+L+R),H=Math.round(ph+T+B);pw=W-L-R;ph=H-T-B;cv.style.width=W+'px';cv.style.height=H+'px';cv.width=W*dpr;cv.height=H*dpr;const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,W,H);
+ const X=s=>L+s/xm*pw,Y=t=>T+ph-t/ym*ph;
+ c.lineWidth=1;for(let s=0;s<=xm+1e-6;s+=0.5){c.strokeStyle=Math.abs(s-Math.round(s))<1e-6?'#b9c6d6':'#e1e7ef';c.beginPath();c.moveTo(X(s),T);c.lineTo(X(s),T+ph);c.stroke();}
+ for(let t=0;t<=ym;t+=50){c.strokeStyle=t%100===0?'#b9c6d6':'#e1e7ef';c.beginPath();c.moveTo(L,Y(t));c.lineTo(L+pw,Y(t));c.stroke();}
+ c.strokeStyle='#5b6675';c.strokeRect(L,T,pw,ph);c.fillStyle='#5b6675';c.font='12px system-ui,sans-serif';c.textAlign='center';for(let s=0;s<=xm;s++)c.fillText(s,X(s),T+ph+15);
+ c.textAlign='right';for(let t=0;t<=ym;t+=100)c.fillText(t,L-5,Y(t)+4);
+ if(o.achsen!==false){c.textAlign='center';c.font='600 12px system-ui,sans-serif';c.fillText('spezifische Entropie s in kJ/(kg·K)',L+pw/2,H-5);
+  c.save();c.translate(12,T+ph/2);c.rotate(-Math.PI/2);c.fillText('absolute Temperatur T in K',0,0);c.restore();}
+ c.save();c.beginPath();c.rect(L,T,pw,ph);c.clip();
+ const pfad=pts=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));};
+ for(const f of o.fills||[]){pfad(f.pts);c.closePath();c.fillStyle=f.c;c.fill();if(f.rand){c.strokeStyle=f.rand;c.lineWidth=f.rw||1.5;c.setLineDash(f.d||[]);c.stroke();c.setLineDash([]);}}
+ for(const q of o.cells||[]){c.fillStyle=q.c;c.fillRect(X(q.s)+1,Y(q.t+50)+1,X(0.5)-X(0)-2,Y(0)-Y(50)-2);if(q.lab){c.fillStyle='#fff';c.font='700 '+Math.max(8,Math.min(12,(X(0.5)-X(0))*0.45))+'px system-ui';c.textAlign='center';c.fillText(q.lab,X(q.s+0.25),Y(q.t+25)+4);}}
+ if(o.dome!==false){c.strokeStyle=INK;c.lineWidth=2.2;for(const L_ of [SIEDE,TAU]){pfad(L_);c.stroke();}}
+ for(const s of o.lines||[]){pfad(s.pts);c.strokeStyle=s.c;c.lineWidth=s.w||2;c.setLineDash(s.d||[]);c.stroke();c.setLineDash([]);}
+ c.restore();
+ for(const m of o.marks||[]){c.beginPath();c.arc(X(m.x),Y(m.y),m.r||5,0,7);if(m.hohl){c.fillStyle='#fff';c.fill();c.lineWidth=2;c.strokeStyle=m.c||RT;c.stroke();}else{c.fillStyle=m.c||RT;c.fill();}
+  if(m.lab){c.fillStyle=m.c||RT;c.font='700 13px system-ui,sans-serif';c.textAlign=m.al||'left';c.fillText(m.lab,X(m.x)+(m.al==='right'?-8:m.al==='center'?0:8),Y(m.y)+(m.dy||-8));}}
+ for(const t of o.texts||[]){c.font=(t.b?'700 ':'')+(t.fs||13)+'px system-ui,sans-serif';c.textAlign=t.al||'center';c.fillStyle=t.c||INK;c.fillText(t.t,X(t.x),Y(t.y));}
+ for(const a of o.pfeile||[]){c.beginPath();c.moveTo(a.x0,a.y0);c.lineTo(X(a.s),Y(a.T));c.strokeStyle=a.c||'#5b6675';c.lineWidth=1.2;c.setLineDash([3,3]);c.stroke();c.setLineDash([]);c.beginPath();c.arc(X(a.s),Y(a.T),3,0,7);c.fillStyle=a.c||'#5b6675';c.fill();}
+ const r={X,Y,L,T,pw,ph,xm,ym,W,H,c,S:px=>(px-L)/pw*xm,TT:py=>(T+ph-py)/ph*ym};cv._r=r;return r;}
+
+/* Isobaren: Flüssigkeit dünn auf der Siedelinie, Glocke waagerecht, Heißdampf steil */
+function isobare(p,Tmax){const st=satP(p),liq=[],pts=[[st.sf,st.T+K0],[st.sg,st.T+K0]];for(let T=10;T<st.T-0.5;T+=5)liq.push([satT(T).sf,T+K0]);liq.push([st.sf,st.T+K0]);
+ for(let T=st.T+5;T<=(Tmax||640);T+=10)pts.push([steamPT(p,T).s,T+K0]);return [{pts:liq,c:BL,w:1.2},{pts,c:BL,w:1.8}];}
+function isoText(p,r){const st=satP(p);const pts=[];for(let T=st.T+5;T<=640;T+=10)pts.push([steamPT(p,T).s,T+K0]);const q=pts.filter(v=>v[0]<=9.9&&v[1]<=r.ym-15).pop();return {x:q[0]-0.1,y:q[1]-10,t:String(p).replace('.',',')+' bar',c:BL,al:'right',fs:12};}
+
+/* Blockschaltbild (wie in AB 5–7); o.leer: ohne Namen und Punktnummern; o.gross: größer, für das Beschriften */
+function schaltbild(cv,r,o){o=o||{};const c=r.c,pw=r.pw,ph=r.ph;const klein=pw<330&&!o.gross;
+ const w=Math.round(o.gross?Math.min(Math.max(pw*0.66,Math.min(pw,250)),360):Math.min(pw*0.36,240,ph*0.3/0.62)),h=Math.round(w*(o.gross?0.8:0.62)),x0=r.L+8,y0=r.T+8;
+ const X=u=>x0+u*w,Y=v=>y0+v*h,fs=Math.max(9,Math.round(w/19)),F=o.fill||{};
+ c.save();c.fillStyle='rgba(255,255,255,.95)';c.strokeStyle='#d5dde7';c.lineWidth=1;c.fillRect(x0-4,y0-4,w+8,h+8);c.strokeRect(x0-3.5,y0-3.5,w+7,h+7);
+ const ln=(pts,lw,col)=>{c.beginPath();pts.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.lineWidth=lw;c.strokeStyle=col||INK;c.stroke();};
+ const kx=0.17,tx0=0.64,tx1=0.76;
+ [[[[kx,0.30],[kx,0.08],[tx0,0.08],[tx0,0.16]],2.4],[[[tx1,0.50],[tx1,0.60]],2.4],[[[tx1-0.04,0.82],[tx1-0.04,0.95],[kx,0.95],[kx,0.88]],1.2],[[[kx,0.70],[kx,0.60]],1.2]].forEach(q=>ln(q[0],q[1]));
+ const de=[0.07,0.30,0.20,0.30];if(F.de){c.fillStyle=F.de;c.fillRect(X(de[0]),Y(de[1]),de[2]*w,de[3]*h);}
+ c.lineWidth=1.4;c.strokeStyle=INK;c.strokeRect(X(de[0]),Y(de[1]),de[2]*w,de[3]*h);
+ ln([[kx,0.60],[kx,0.56],[kx+0.06,0.52],[kx-0.06,0.47],[kx+0.06,0.42],[kx-0.06,0.37],[kx,0.34],[kx,0.30]],1.2);
+ c.beginPath();c.moveTo(X(tx0),Y(0.16));c.lineTo(X(tx1),Y(0.06));c.lineTo(X(tx1),Y(0.50));c.lineTo(X(tx0),Y(0.40));c.closePath();c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();
+ const ko=[tx1-0.10,0.60,0.12,0.22];c.strokeRect(X(ko[0]),Y(ko[1]),ko[2]*w,ko[3]*h);
+ ln([[ko[0]+ko[2],0.645],[ko[0]+0.025,0.645],[ko[0]+0.095,0.71],[ko[0]+0.025,0.775],[ko[0]+ko[2],0.775]],1.1);
+ const rr=0.10*Math.min(h,w*0.62);c.beginPath();c.arc(X(kx),Y(0.79),rr,0,7);c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();
+ c.beginPath();c.moveTo(X(kx)-rr*0.86,Y(0.79)+rr*0.5);c.lineTo(X(kx),Y(0.79)-rr);c.lineTo(X(kx)+rr*0.86,Y(0.79)+rr*0.5);c.lineWidth=1.1;c.stroke();
+ const PK={1:[0.42,0.08],2:[tx1+0.07,0.55],3:[0.45,0.95],4:[kx+0.08,0.65]};
+ if(!o.leer){c.fillStyle=INK;c.font=fs+'px system-ui,sans-serif';c.textBaseline='middle';c.textAlign='left';
+  if(!klein){c.fillText('Dampf-',X(0.30),Y(0.40));c.fillText('erzeuger',X(0.30),Y(0.40)+fs+1);c.fillText('Pumpe',X(kx)+rr+4,Y(0.85));
+   c.textAlign='right';c.fillText('Turbine',X(tx0)-4,Y(0.28));c.fillText('Kondensator',X(ko[0])-4,Y(0.66));}
+  for(const n in PK){const [u,v]=PK[n],R=fs*0.62;c.beginPath();c.arc(X(u),Y(v),R,0,7);c.fillStyle='#eaf1fb';c.fill();c.strokeStyle=BL;c.lineWidth=1.2;c.stroke();c.fillStyle=INK;c.textAlign='center';c.font='600 '+(fs-1)+'px system-ui,sans-serif';c.fillText(n,X(u),Y(v)+0.5);}}
+ c.restore();
+ /* Lage der Beschriftungsfelder (für die Zuordnung) */
+ return {X,Y,w,h,PK,ZO:{de:[0.43,0.45],tu:[0.43,0.25],ko:[0.47,0.70],pu:[0.42,0.84]}};}
+
+/* ---------- Hilfsfunktionen Flächen ---------- */
+function inPoly(x,y,P){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const [xi,yi]=P[i],[xj,yj]=P[j];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c;}return c;}
+function zellen(P){const out=[];const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]);for(let s=Math.floor(Math.min(...xs)*2+1e-9)/2;s<Math.max(...xs)-1e-9;s+=0.5)for(let t=Math.floor(Math.min(...ys)/50+1e-9)*50;t<Math.max(...ys)-1e-9;t+=50){let n=0;for(let a=0;a<6;a++)for(let b=0;b<6;b++)if(inPoly(s+(a+0.5)/12,t+(b+0.5)*50/6,P))n++;if(n===36)out.push({s,t,v:1});else if(n>0){const v=Math.round(n/36*4)/4;if(v>0)out.push({s,t,v});}}return out;}
+function flaeche(P){let a=0;for(let i=0,j=P.length-1;i<P.length;j=i++)a+=(P[j][0]+P[i][0])*(P[j][1]-P[i][1]);return Math.abs(a/2);}
+
+/* ---------- Speicher (nur in diesem Browser) ---------- */
+const KEY='tk-tstrainer1';let ST={};try{ST=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){ST={};}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST));}catch(e){}};
+const sst=k=>(ST[k]=ST[k]||{});
+
+/* ---------- Ziehen und Ablegen (Maus, Finger, Stift) – oder antippen und dann Feld antippen ---------- */
+let SEL=null,DRAG=null,IGN=false;
+function chipHtml(c,used){return `<button type="button" class="chip${used?' used':''}" data-v="${c.v}">${c.t}</button>`;}
+function waehle(ch){$$('.chip.sel').forEach(x=>x.classList.remove('sel'));if(SEL&&SEL===ch){SEL=null;document.body.classList.remove('waehlt');return;}SEL=ch;ch.classList.add('sel');document.body.classList.add('waehlt');}
+function abwahl(){SEL=null;$$('.chip.sel').forEach(x=>x.classList.remove('sel'));document.body.classList.remove('waehlt');}
+document.addEventListener('pointerdown',e=>{const ch=e.target.closest('.chip,.pin');if(!ch||ch.classList.contains('used')||ch.closest('.fix'))return;
+ DRAG={ch,x:e.clientX,y:e.clientY,on:false,id:e.pointerId};});
+document.addEventListener('pointermove',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const d=Math.hypot(e.clientX-DRAG.x,e.clientY-DRAG.y);
+ if(!DRAG.on&&d>6){DRAG.on=true;const g=DRAG.ch.cloneNode(true);g.className='chip ghost';g.style.pointerEvents='none';document.body.appendChild(g);DRAG.g=g;abwahl();if(DRAG.ch.classList.contains('pin'))DRAG.ch.style.opacity='.3';}
+ if(!DRAG.on)return;e.preventDefault();DRAG.g.style.left=(e.clientX)+'px';DRAG.g.style.top=(e.clientY)+'px';
+ $$('.zone.hov').forEach(z=>z.classList.remove('hov'));const el=document.elementFromPoint(e.clientX,e.clientY),z=el&&el.closest('.zone');if(z)z.classList.add('hov');
+ if(e.clientY<50)window.scrollBy(0,-12);else if(e.clientY>window.innerHeight-50)window.scrollBy(0,12);},{passive:false});
+document.addEventListener('pointerup',e=>{if(!DRAG||e.pointerId!==DRAG.id)return;const D=DRAG;DRAG=null;$$('.zone.hov').forEach(z=>z.classList.remove('hov'));
+ if(!D.on){IGN=true;setTimeout(()=>IGN=false,400);if(SEL&&SEL!==D.ch&&D.ch.closest('.zone')){const ch=SEL;abwahl();ablegen(ch,D.ch,e.clientX,e.clientY);}else waehle(D.ch);return;}
+ D.g.remove();D.ch.style.opacity='';const el=document.elementFromPoint(e.clientX,e.clientY);ablegen(D.ch,el,e.clientX,e.clientY);});
+document.addEventListener('pointercancel',()=>{if(DRAG&&DRAG.g)DRAG.g.remove();if(DRAG)DRAG.ch.style.opacity='';DRAG=null;});
+document.addEventListener('click',e=>{if(IGN){IGN=false;return;}if(!SEL)return;if(e.target.closest('.chip,.pin'))return;const z=e.target.closest('.zone,.freiz');if(!z){abwahl();return;}
+ const ch=SEL;abwahl();ablegen(ch,e.target,e.clientX,e.clientY);});
+function ablegen(ch,el,cx,cy){const z=el&&el.closest('.zone');const step=SCHRITTE[AKT];const von=ch.classList.contains('pin')&&ch.closest('.zone');
+ if(von&&(!z||z!==von)&&step.raus)step.raus(von.dataset.z);
+ if(z){if(z!==von&&step.drop)step.drop(z.dataset.z,ch.dataset.v,ch);else draw();return;}
+ const f=el&&el.closest('.freiz');if(f&&step.frei){step.frei(ch.dataset.v,cx,cy);return;}
+ if(ch.classList.contains('pin')&&step.weg)step.weg(ch.dataset.v);}
+
+/* ---------- Gerüst ---------- */
+const DG=$('#dg'),CV=$('#cv'),OV=$('#ov'),SIDE=$('#side');let AKT=0;
+function zone(id,x,y,inhalt,cls,st){return `<div class="zone ${cls||''}" data-z="${id}" style="left:${x}px;top:${y}px;${st||''}">${inhalt||''}</div>`;}
+function rueck(txt,typ){return `<div class="rm ${typ||''}">${txt}</div>`;}
+function knopfLeiste(extra){return `<div class="kn"><button type="button" class="pr" data-a="pruefen">✔ Prüfen</button><button type="button" data-a="loesung">Lösung zeigen</button><button type="button" data-a="reset">↺ Neu</button>${extra||''}</div><div class="fb" aria-live="polite"></div>`;}
+function fb(html,typ){const f=SIDE.querySelector('.fb');if(f)f.innerHTML=html?rueck(html,typ):'';}
+function fertig(k,ok){const d=sst('done');d[k]=ok?1:0;save();tabs();}
+SIDE.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const s=SCHRITTE[AKT];
+ if(b.dataset.a==='pruefen')s.pruefen();else if(b.dataset.a==='loesung'){if(!confirm('Lösung wirklich anzeigen? Versuchen Sie es erst selbst.'))return;s.loesung();}
+ else if(b.dataset.a==='reset'){s.reset();}else if(b.dataset.a==='weiter'&&AKT<SCHRITTE.length-1)zeige(AKT+1);else if(s.aktion)s.aktion(b.dataset.a,b);});
+function tabs(){const d=sst('done');$('#tabs').innerHTML=SCHRITTE.map((s,i)=>`<button type="button" class="tb${i===AKT?' on':''}${d[s.k]?' ok':''}" data-i="${i}"><b>${i+1}</b><span>${s.kurz}</span></button>`).join('');
+ const n=SCHRITTE.filter(s=>d[s.k]).length;$('#pg').innerHTML=`<div style="width:${n/SCHRITTE.length*100}%"></div>`;$('#pgt').textContent=`${n} von ${SCHRITTE.length} Schritten gelöst`;}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('.tb');if(b)zeige(+b.dataset.i);});
+function zeige(i){AKT=i;abwahl();const s=SCHRITTE[i];
+ SIDE.innerHTML=`<h2><span>Schritt ${i+1}</span> ${s.titel}</h2>`+s.html();tabs();DG.className='dgw '+(s.k||'');DG.style.paddingBottom='';CV.style.touchAction=s.k==='s8'?'none':'';draw();
+ if(s.nach)s.nach();try{localStorage.setItem(KEY+'-akt',i);}catch(e){}
+ const top=$('#tabs').getBoundingClientRect().top;if(top<0)window.scrollBy(0,top-8);}
+function draw(){const s=SCHRITTE[AKT];OV.innerHTML='';s.zeichne();}
+let rz,bw=window.innerWidth;window.addEventListener('resize',()=>{if(window.innerWidth===bw)return;bw=window.innerWidth;clearTimeout(rz);rz=setTimeout(draw,90);});
+
+/* ==================== Schritt 1: Blockschaltbild ==================== */
+const S1C=[{v:'de',t:'Dampferzeuger'},{v:'tu',t:'Turbine'},{v:'ko',t:'Kondensator'},{v:'pu',t:'Speisewasserpumpe'},{v:'ge',t:'Generator'},{v:'kt',t:'Kühlturm'},{v:'p1',t:'1'},{v:'p2',t:'2'},{v:'p3',t:'3'},{v:'p4',t:'4'}];
+const S1Z={de:'de',tu:'tu',ko:'ko',pu:'pu',z1:'p1',z2:'p2',z3:'p3',z4:'p4'};
+const txt=(L,v)=>(L.find(c=>c.v===v)||{}).t||'';
+function zuordnung(key,L,Z){return {
+ drop(z,v){const s=sst(key);if(s._ok)return;for(const k in s)if(s[k]===v&&!L.find(c=>c.v===v&&c.mehr))delete s[k];s[z]=v;delete s._g;save();draw();chips();fb('');},
+ weg(){},
+ raus(z){const s=sst(key);if(s._ok)return;delete s[z];delete s._g;save();draw();chips();},
+ pruefen(){const s=sst(key);let n=0,N=Object.keys(Z).length,leer=0;for(const z in Z){if(!s[z])leer++;else if(s[z]===Z[z]||(Array.isArray(Z[z])&&Z[z].includes(s[z])))n++;}
+  s._g=1;save();draw();if(n===N){s._ok=1;save();fertig(key,1);draw();chips();fb(`Alles richtig! ${N} von ${N} Feldern stimmen. <button type="button" data-a="weiter">Weiter →</button>`,'ok');}
+  else fb(`${n} von ${N} Feldern richtig${leer?`, ${leer} noch leer`:''}. Rot markierte Felder: Begriff herausziehen oder einen anderen darauf ziehen.`,'bad');},
+ loesung(){const s=sst(key);for(const z in Z)s[z]=Array.isArray(Z[z])?Z[z][0]:Z[z];s._g=1;s._ok=1;save();fertig(key,0);draw();chips();fb('Die Lösung ist eingetragen. Gehen Sie sie in Ruhe durch.','');},
+ reset(){ST[key]={};fertig(key,0);save();draw();chips();fb('');}};}
+function zonenInhalt(key,z,L,Z){const s=sst(key),v=s[z];if(!v)return {h:'',c:''};const ok=s._g?(v===Z[z]||(Array.isArray(Z[z])&&Z[z].includes(v))?'ok':'bad'):'voll';
+ return {h:`<span class="pin${s._ok?' fix':''}" data-v="${v}" data-von="${z}">${txt(L,v)}</span>`,c:ok};}
+let chips=()=>{};
+const SCHRITTE=[];
+SCHRITTE.push(Object.assign({k:'s1',kurz:'Blockschaltbild',titel:'Das Blockschaltbild beschriften',
+ html:()=>`<p>Oben links im T-s-Diagramm steht das Blockschaltbild unseres Kraftwerks. Ziehen Sie die Namen der Bauteile und die Zustandspunkte <b>1–4</b> in die passenden Felder. <span class="mut">(Oder: Begriff antippen, dann Feld antippen.)</span></p>
+ <p class="mut">Zur Erinnerung (AB 2): Punkt 1 liegt nach dem Dampferzeuger, 2 nach der Turbine, 3 nach dem Kondensator, 4 nach der Pumpe. Zwei Begriffe bleiben übrig.</p><div class="bank" id="bank"></div>`+knopfLeiste(),
+ nach(){chips=()=>{const s=sst('s1'),b=$('#bank');if(!b)return;b.innerHTML=S1C.map(c=>chipHtml(c,Object.values(s).includes(c.v))).join('');};chips();},
+ zeichne(){const r=plot(CV,{}),g=schaltbild(CV,r,{gross:true,leer:true}),s=sst('s1');let h='';
+  for(const z of ['de','tu','ko','pu']){const [u,v]=g.ZO[z],I=zonenInhalt('s1',z,S1C,S1Z);h+=zone(z,g.X(u),g.Y(v),I.h,'wz '+I.c);}
+  for(const n of [1,2,3,4]){const [u,v]=g.PK[n],I=zonenInhalt('s1','z'+n,S1C,S1Z);h+=zone('z'+n,g.X(u),g.Y(v),I.h,'pz '+I.c);}
+  OV.innerHTML=h;}},zuordnung('s1',S1C,S1Z)));
+
+/* ==================== Schritt 2: Bereiche und Linien ==================== */
+const S2C=[{v:'fl',t:'Flüssigkeit'},{v:'nd',t:'Nassdampf'},{v:'hd',t:'Heißdampf'},{v:'kp',t:'kritischer Punkt K'},{v:'si',t:'Siedelinie (x = 0)'},{v:'ta',t:'Taulinie (x = 1)'},{v:'ib',t:'Isobare (p = 100 bar)'},{v:'ax',t:'Entropie s in kJ/(kg·K)'},{v:'ay',t:'Temperatur T in K'},
+ {v:'it',t:'Isotherme'},{v:'ie',t:'Isentrope'},{v:'uk',t:'überkritisches Gebiet'},{v:'ei',t:'Eis'}];
+const S2Z={fl:'fl',nd:'nd',hd:'hd',kp:'kp',si:'si',ta:'ta',ib:'ib',ax:'ax',ay:'ay'};
+SCHRITTE.push(Object.assign({k:'s2',kurz:'Bereiche & Linien',titel:'Bereiche, Linien und Achsen benennen',
+ html:()=>`<p>Ziehen Sie die Begriffe in die Felder im Diagramm: die drei <b>Bereiche</b>, die <b>Linien</b> der Glocke, den <b>kritischen Punkt</b>, die blaue <b>Isobare</b> und die beiden <b>Achsen</b>. Die gestrichelten Linien zeigen, wohin ein Feld gehört. Vier Begriffe bleiben übrig.</p><div class="bank" id="bank"></div>`+knopfLeiste(),
+ nach(){chips=()=>{const s=sst('s2'),b=$('#bank');if(!b)return;b.innerHTML=S2C.map(c=>chipHtml(c,Object.values(s).includes(c.v))).join('');};chips();},
+ zeichne(){const eng=DG.clientWidth<420;const ziel={si:[satT(520-K0).sf,520],ta:[satT(470-K0).sg,470],ib:[steamPT(100,430).s,430+K0],kp:[4.407,647.1]};
+  const pos={fl:[0.95,500],nd:[4.4,400],hd:[8.4,560],kp:[4.4,800],si:[1.25,600],ta:[8.4,410],ib:[8.4,760]};
+  let r=plot(CV,{achsen:false,lines:isobare(100,650),marks:[{x:4.407,y:647.1,c:INK,r:5}],pfeile:[]});
+  const pf=['si','ta','ib','kp'].map(k=>({x0:r.X(pos[k][0]),y0:r.Y(pos[k][1]),s:ziel[k][0],T:ziel[k][1]}));
+  r=plot(CV,{achsen:false,lines:isobare(100,650),marks:[{x:4.407,y:647.1,c:INK,r:5}],pfeile:pf});
+  let h='';for(const k in pos){const I=zonenInhalt('s2',k,S2C,S2Z);h+=zone(k,r.X(pos[k][0]),r.Y(pos[k][1]),I.h,'wz '+I.c);}
+  {const I=zonenInhalt('s2','ax',S2C,S2Z);h+=zone('ax',r.L+r.pw/2,r.T+r.ph+30,I.h||'→ x-Achse','wz '+I.c);}
+  {const I=zonenInhalt('s2','ay',S2C,S2Z);h+=zone('ay',r.L+(eng?62:78),r.T+16,I.h?I.h:'↑ y-Achse','wz '+I.c);}
+  OV.innerHTML=h;DG.style.paddingBottom='26px';}},zuordnung('s2',S2C,S2Z)));
+
+/* ==================== Schritt 3: Zustandspunkte 1–4 ==================== */
+const PZ={1:KW.p1,2:KW.p2,3:KW.p3,4:KW.p3};
+const PH={1:'Schnittpunkt der 100-bar-Isobare mit der Linie T = 823 K (Heißdampf).',2:'Die Turbine arbeitet isentrop: Punkt 2 liegt senkrecht unter Punkt 1, auf der 0,05-bar-Isobare (306 K).',3:'Siedendes Wasser bei 0,05 bar: Punkt 3 liegt auf der Siedelinie bei 306 K.',4:'Die Pumpenarbeit ist sehr klein: Punkt 4 liegt praktisch auf Punkt 3.'};
+function istGenau(n){const q=sst('s3')[n];return q&&q.g;}
+SCHRITTE.push({k:'s3',kurz:'Punkte 1–4',titel:'Die Zustandspunkte 1–4 eintragen',
+ html:()=>`<p>Ziehen Sie die Punkte <b>1–4</b> an die richtige Stelle im Diagramm. Druck und Temperatur sind gegeben (Werte aus AB 6, M 1). Liegt ein Punkt nah genug (± 25 K, ± 0,5 kJ/(kg·K)), rutscht er an die genaue Stelle und wird grün.</p>
+ <table class="t"><tr><th>Punkt</th><th>p in bar</th><th>T in K</th><th>s in kJ/(kg·K)</th></tr>
+ <tr><td><b>1</b> Turbineneintritt</td><td>100</td><td>823,15</td><td id="sw1">?</td></tr>
+ <tr><td><b>2</b> Turbinenende</td><td>0,05</td><td>306,0</td><td id="sw2">?</td></tr>
+ <tr><td><b>3</b> nach dem Kondensator (siedendes Wasser)</td><td>0,05</td><td>306,0</td><td id="sw3">?</td></tr>
+ <tr><td><b>4</b> nach der Pumpe</td><td>100</td><td>≈ 306,2</td><td id="sw4">?</td></tr></table>
+ <div class="bank" id="bank"></div><div class="mess" id="mess">Beim Ziehen sehen Sie hier T und s.</div>`+knopfLeiste('<button type="button" data-a="weiter" id="w3" hidden>Weiter →</button>'),
+ nach(){chips=()=>{const s=sst('s3'),b=$('#bank');if(!b)return;b.innerHTML=[1,2,3,4].map(n=>s[n]?'':`<button type="button" class="chip pt" data-v="${n}">${n}</button>`).join('')||'<span class="mut">Alle Punkte liegen im Diagramm. Falsch liegende Punkte können Sie verschieben.</span>';
+   [1,2,3,4].forEach(n=>{const e=$('#sw'+n);if(e)e.textContent=istGenau(n)?fmt(PZ[n][0],2):'?';});const w=$('#w3');if(w)w.hidden=![1,2,3,4].every(istGenau);};chips();
+},
+ zeichne(){const r=plot(CV,{lines:isobare(100,650).concat(isobare(0.05,650)),texts:[isoText(100,{ym:900}),isoText(0.05,{ym:900})],marks:[]});
+  const s=sst('s3');let h='<div class="freiz"></div>';
+  for(const n of [1,2,3,4]){const q=s[n];if(!q)continue;const x=r.X(q.s),y=r.Y(q.T);h+=`<span class="pin pt ${q.g?'ok fix':(q.f?'bad':'voll')}${n==4?' p4':''}" data-v="${n}" style="left:${x}px;top:${y}px">${n}</span>`;}
+  OV.innerHTML=h;},
+ frei(v,cx,cy){const r=CV._r,b=CV.getBoundingClientRect(),sx=r.S(cx-b.left),T=r.TT(cy-b.top);if(sx<0||sx>r.xm||T<0||T>r.ym)return;const s=sst('s3'),z=PZ[v];
+  const ok=Math.abs(T-z[1])<=25&&Math.abs(sx-z[0])<=0.5;s[v]=ok?{s:z[0],T:z[1],g:1}:{s:sx,T,f:1};save();draw();chips();
+  if(ok)fb(`Punkt ${v} sitzt. ${[1,2,3,4].every(istGenau)?'<b>Alle vier Punkte stimmen!</b>':''}`,'ok');else fb(`Punkt ${v} liegt noch nicht richtig (T = ${fmt(T)} K, s = ${fmt(sx,2)}). Tipp: ${PH[v]}`,'bad');
+  if([1,2,3,4].every(istGenau))fertig('s3',1);},
+ weg(v){},
+ pruefen(){const s=sst('s3'),f=[1,2,3,4].filter(n=>!istGenau(n));if(!f.length){fertig('s3',1);fb('Alle vier Punkte liegen richtig. Punkt 3 und 4 fallen praktisch zusammen. <button type="button" data-a="weiter">Weiter →</button>','ok');}
+  else fb(f.map(n=>`<b>Punkt ${n}:</b> ${s[n]?'liegt noch falsch. ':'fehlt noch. '}${s[n]?PH[n]:''}`).join('<br>'),'bad');},
+ loesung(){const s=sst('s3');[1,2,3,4].forEach(n=>s[n]={s:PZ[n][0],T:PZ[n][1],g:1});save();fertig('s3',0);draw();chips();fb('Die Punkte sind eingetragen: '+[1,2,3,4].map(n=>`${n}: ${PH[n]}`).join(' '),'');},
+ reset(){ST.s3={};save();fertig('s3',0);draw();chips();fb('');}});
+function mess3(e){if(SCHRITTE[AKT].k!=='s3')return;const r=CV._r;if(!r)return;const b=CV.getBoundingClientRect(),s=r.S(e.clientX-b.left),T=r.TT(e.clientY-b.top);const m=$('#mess');if(m&&s>=0&&s<=r.xm&&T>=0&&T<=r.ym)m.innerHTML=`Zeiger: T = <b>${fmt(T)} K</b> · s = <b>${fmt(s,2)} kJ/(kg·K)</b>`;}
+document.addEventListener('pointermove',e=>{if(SCHRITTE[AKT].k==='s3')mess3(e);});
+
+/* ==================== Schritt 4: Linien einsetzen ==================== */
+const S4C=[{v:'waag',t:'━ waagerecht',mehr:1},{v:'senk',t:'┃ senkrecht',mehr:1},{v:'siede',t:'↗ entlang der Siedelinie',mehr:1},{v:'steil',t:'⤴ steil ansteigend (Isobare im Heißdampf)',mehr:1},{v:'tau',t:'↘ entlang der Taulinie',mehr:1},{v:'schraeg',t:'╱ gerade schräge Linie',mehr:1}];
+const S4Z={z4a:'siede',zab:'waag',zb1:'steil',z12:'senk',z23:'waag',z34:'senk'};
+const SEG={z4a:{pts:KW.liq,c:RT,n:'4 → a',w:'Wasser erwärmen'},zab:{pts:[KW.a,KW.b],c:RT,n:'a → b',w:'verdampfen'},zb1:{pts:KW.sup,c:RT,n:'b → 1',w:'überhitzen'},z12:{pts:[KW.p1,KW.p2],c:RT,n:'1 → 2',w:'Turbine'},z23:{pts:[KW.p2,KW.p3],c:BL,n:'2 → 3',w:'Kondensator'},z34:{pts:[KW.p3,[KW.p3[0],KW.p3[1]+6]],c:GR,n:'3 → 4',w:'Pumpe'}};
+const ZPOS={z4a:[1.05,470],zab:[4.5,530],zb1:[8.3,770],z12:[7.9,430],z23:[3.6,250],z34:[1.1,170]};
+const pkt=n=>({x:PZ[n][0],y:PZ[n][1],c:RT,lab:n==3?'3 = 4':String(n),dy:n==1?-8:18,al:'left',r:5});
+SCHRITTE.push(Object.assign({},zuordnung('s4',S4C,S4Z),{k:'s4',kurz:'Linien',titel:'Den Kreisprozess mit Linien schließen',
+ html:()=>`<p>Die Punkte 1–4 liegen. <b>a</b> und <b>b</b> sind die Punkte, an denen die 100-bar-Isobare die Siedelinie und die Taulinie schneidet. Ziehen Sie zu jedem Abschnitt die passende Linie in das Feld. Jede Linienart können Sie mehrmals verwenden. Richtig eingesetzte Linien werden eingezeichnet.</p>`+
+ `<div class="bank" id="bank"></div><p class="mut">3 → 4 (Pumpe) ist so kurz, dass Sie die Linie im Diagramm kaum sehen.</p>`+knopfLeiste(),
+ nach(){chips=()=>{const b=$('#bank');if(b)b.innerHTML=S4C.map(c=>chipHtml(c,false)).join('');};chips();},
+ drop(z,v){const s=sst('s4');if(s._ok)return;s[z]=v;delete s._g;save();
+  if(S4Z[z]===v){const n=Object.keys(S4Z).filter(k=>s[k]===S4Z[k]).length;fb(`${SEG[z].n} (${SEG[z].w}) passt. ${n===6?'<b>Der Kreisprozess ist geschlossen!</b> <button type="button" data-a="weiter">Weiter →</button>':''}`,'ok');if(n===6){s._ok=1;s._g=1;fertig('s4',1);}}
+  else{s._g=1;fb(`${SEG[z].n} (${SEG[z].w}): Diese Linie passt nicht. ${z==='z4a'?'Flüssiges Wasser wird bei 100 bar erwärmt – die Isobare liegt im Flüssigkeitsgebiet praktisch auf der Siedelinie.':z==='zb1'?'Im Heißdampf steigt die Isobare steil an.':z==='z12'||z==='z34'?'Isentrop heißt: s bleibt gleich.':'Isobar und isotherm in der Glocke: T bleibt gleich.'}`,'bad');}
+  save();draw();},
+ zeichne(){const s=sst('s4'),L=isobare(100,650).map(l=>({...l,c:'#9bb4d8',w:1.2})).concat(isobare(0.05,650).map(l=>({...l,c:'#9bb4d8',w:1.2})));
+  for(const z in SEG)if(s[z]===S4Z[z])L.push({pts:SEG[z].pts,c:SEG[z].c,w:3});
+  const r=plot(CV,{lines:L,texts:[isoText(100,{ym:900}),isoText(0.05,{ym:900})],marks:[pkt(1),pkt(2),pkt(3),{x:KW.a[0],y:KW.a[1],hohl:1,lab:'a',al:'right',c:INK,r:4},{x:KW.b[0],y:KW.b[1],hohl:1,lab:'b',c:INK,r:4,dy:-8}]});
+  let h='';for(const z in ZPOS){const v=s[z],ok=v&&v===S4Z[z];h+=zone(z,r.X(ZPOS[z][0]),r.Y(ZPOS[z][1]),`<small>${SEG[z].n}</small>`+(v?`<span class="pin${ok?' fix':''}" data-v="${v}">${txt(S4C,v)}</span>`:''),'lzo '+(v?(ok?'ok':'bad'):''));}
+  OV.innerHTML=h;},
+ loesung(){const s=sst('s4');for(const z in S4Z)s[z]=S4Z[z];s._ok=1;s._g=1;save();fertig('s4',0);draw();fb('Alle Linien sind eingesetzt.','');}}));
+
+/* ==================== Schritt 5: Dampfgehalt ==================== */
+function kreisLinien(C,farbe){return [{pts:C.heat,c:farbe||RT,w:3},{pts:C.down.concat([C.p3]),c:farbe||RT,w:3}].concat(farbe?[]:[{pts:[C.p2,C.p3],c:BL,w:3}]);}
+SCHRITTE.push({k:'s5',kurz:'Dampfgehalt',titel:'Wie nass ist der Dampf hinter der Turbine?',
+ html:()=>{const s=sst('s5');return `<p>Punkt 2 liegt im Nassdampfgebiet. Die lila Linien sind Linien gleichen Dampfgehalts (<b>Isovaporen</b>, x = 0,1 bis 0,9). Lesen Sie den Dampfgehalt x<sub>2</sub> am Turbinenende ab.</p>
+ <div class="inp"><label>x<sub>2</sub> = <input id="i5x" inputmode="decimal" value="${s.x||''}" placeholder="z. B. 0,5"></label></div>
+ <div class="inp"><label>Anteil flüssiges Wasser im Dampf = <input id="i5w" inputmode="decimal" value="${s.w||''}" placeholder="z. B. 50"> %</label></div>
+ <details class="hl"><summary>Hilfe: genauer rechnen statt ablesen</summary><p>Im Nassdampf gilt x = (s − s′) / (s″ − s′). Bei 0,05 bar ist s′ = ${fmt(KW.con.sf,2)} und s″ = ${fmt(KW.con.sg,2)} kJ/(kg·K) (Dampftafel). s<sub>2</sub> = s<sub>1</sub> lesen Sie im Diagramm ab.</p></details>`+knopfLeiste();},
+ nach(){['i5x','i5w'].forEach(id=>$('#'+id).oninput=e=>{const s=sst('s5');s[id==='i5x'?'x':'w']=e.target.value;save();});},
+ zeichne(){const L=[];const tx=[];for(let k=1;k<=9;k++){const x=k/10;L.push({pts:SAT.filter(r=>r[0]>=10).map(r=>[r[4]+x*(r[5]-r[4]),r[0]+K0]),c:LI,w:1.1,d:[4,3]});const T=380;const st=satT(T-K0);tx.push({x:st.sf+x*(st.sg-st.sf),y:T,t:String(x).replace('.',','),c:LI,fs:11});}
+  plot(CV,{lines:L.concat(kreisLinien(KW)),texts:tx,marks:[pkt(1),pkt(2),pkt(3)]});},
+ pruefen(){const x=zahl($('#i5x').value),w=zahl($('#i5w').value);let m=[],ok=0;
+  if(isNaN(x))m.push('Tragen Sie x<sub>2</sub> ein.');else if(x>1)m.push('x ist ein Anteil zwischen 0 und 1 (nicht in %).');else if(Math.abs(x-X2)<=0.035){ok++;m.push(`x<sub>2</sub> = ${fmt(x,2)} ✔ (genau: ${fmt(X2,3)})`);}else m.push(`x<sub>2</sub> = ${fmt(x,2)} stimmt noch nicht. Punkt 2 liegt zwischen den Isovaporen 0,7 und 0,8 – näher an welcher?`);
+  if(isNaN(w))m.push('Tragen Sie den Wasseranteil ein.');else if(Math.abs(w-(1-X2)*100)<=3.5){ok++;m.push(`Wasseranteil ${fmt(w)} % ✔ – etwa ein Fünftel des Dampfes ist flüssig (Tröpfchen).`);}else m.push(`Wasseranteil: ${fmt(w)} % stimmt nicht. Wasseranteil = (1 − x<sub>2</sub>) · 100 %.`);
+  if(ok===2){fertig('s5',1);m.push('Für die Turbinenschaufeln ist das zu nass (Richtwert: x ≥ 0,88). Wie man das ändert, sehen Sie in Schritt 9. <button type="button" data-a="weiter">Weiter →</button>');}
+  fb(m.join('<br>'),ok===2?'ok':'bad');},
+ loesung(){$('#i5x').value=fmt(X2,2);$('#i5w').value=fmt((1-X2)*100);const s=sst('s5');s.x=$('#i5x').value;s.w=$('#i5w').value;save();fertig('s5',0);fb(`x<sub>2</sub> ≈ ${fmt(X2,2)}: Punkt 2 liegt knapp unter der Isovapore x = 0,8. Rechnung: x = (${fmt(KW.s1,2)} − ${fmt(KW.con.sf,2)}) / (${fmt(KW.con.sg,2)} − ${fmt(KW.con.sf,2)}) = ${fmt(X2,3)}. Also sind etwa ${fmt((1-X2)*100)} % flüssiges Wasser.`,'');},
+ reset(){ST.s5={};save();fertig('s5',0);zeige(AKT);}});
+
+/* ==================== Schritt 6: Lückentext ==================== */
+const S6W=[{v:'isobar',t:'isobar'},{v:'isotherm',t:'isotherm'},{v:'isentrop',t:'isentrop'},{v:'isochor',t:'isochor'},{v:'isenthalp',t:'isenthalp'},{v:'waagerecht',t:'waagerecht'},{v:'senkrecht',t:'senkrecht'},
+ {v:'Siedelinie',t:'Siedelinie'},{v:'Taulinie',t:'Taulinie'},{v:'Nassdampfgebiet',t:'Nassdampfgebiet'},{v:'Heißdampfgebiet',t:'Heißdampfgebiet'},{v:'Dampferzeuger',t:'Dampferzeuger'},{v:'Turbine',t:'Turbine'},{v:'Kondensator',t:'Kondensator'},{v:'Speisewasserpumpe',t:'Speisewasserpumpe'},{v:'zugeführt',t:'zugeführt'},{v:'abgegeben',t:'abgegeben'}].map(c=>({...c,mehr:1}));
+const S6T=`Im [Dampferzeuger] (4 → 1) bleibt der Druck gleich: Die Zustandsänderung ist [isobar]. Dem Wasser wird dabei die Wärme q<sub>zu</sub> [zugeführt]. Zuerst wird das flüssige Wasser erwärmt, bis es die [Siedelinie] erreicht.
+|Beim Verdampfen bleibt zusätzlich die Temperatur gleich, die Zustandsänderung ist also auch [isotherm]. Die Linie läuft [waagerecht] durch das [Nassdampfgebiet], bis sie die [Taulinie] erreicht. Danach wird der Dampf im [Heißdampfgebiet] überhitzt; dort steigt die Isobare steil an.
+|In der [Turbine] (1 → 2) entspannt sich der Dampf ohne Wärmeaustausch und ohne Verluste. Die Entropie bleibt gleich, die Zustandsänderung ist [isentrop]: Die Linie verläuft [senkrecht] nach unten. Dabei gibt der Dampf die technische Arbeit w<sub>t</sub> ab.
+|Im [Kondensator] (2 → 3) kondensiert der Nassdampf bei 0,05 bar und 306 K vollständig. Druck und Temperatur bleiben gleich: Die Zustandsänderung ist isobar und [isotherm]. Die Wärme q<sub>ab</sub> wird an das Kühlwasser [abgegeben].
+|Die [Speisewasserpumpe] (3 → 4) bringt das Wasser zurück auf 100 bar. Auch sie arbeitet im Idealfall [isentrop]. Weil sich Wasser kaum zusammendrücken lässt, liegt Punkt 4 praktisch auf Punkt 3.`;
+const S6L={};let S6N=0;const S6H=S6T.replace(/\[([^\]]+)\]/g,(m,w)=>{const id='g'+(S6N++);S6L[id]=w;return '{{'+id+'}}';});
+SCHRITTE.push(Object.assign({},zuordnung('s6',S6W,S6L),{k:'s6',kurz:'Lückentext',titel:'Lückentext: Der Kreisprozess Schritt für Schritt',
+ html:()=>`<p>Ziehen Sie die Fachbegriffe in die Lücken (oder antippen, dann Lücke antippen). Begriffe dürfen mehrmals vorkommen, manche passen nirgends. Das Diagramm rechts bzw. unten hilft.</p><div class="bank wb" id="bank"></div><div class="lt" id="lt"></div>`+knopfLeiste(),
+ nach(){chips=()=>{const b=$('#bank');if(b)b.innerHTML=S6W.map(c=>chipHtml(c,false)).join('');const s=sst('s6'),lt=$('#lt');if(!lt)return;
+   lt.innerHTML=S6H.split('|').map(p=>'<p>'+p.replace(/\{\{(g\d+)\}\}/g,(m,id)=>{const v=s[id],c=v?(s._g?(v===S6L[id]?'ok':'bad'):'voll'):'';return `<span class="zone gap ${c}" data-z="${id}">${v?`<span class="pin${s._ok?' fix':''}" data-v="${v}">${v}</span>`:'&nbsp;'}</span>`;})+'</p>').join('');};chips();},
+ drop(z,v){const s=sst('s6');if(s._ok)return;s[z]=v;delete s._g;save();chips();fb('');},
+ zeichne(){const C=KW;plot(CV,{xmax:10,lines:isobare(100,650).map(l=>({...l,c:'#9bb4d8',w:1.2})).concat(kreisLinien(C)),marks:[pkt(1),pkt(2),pkt(3)],texts:[{x:2.0,y:470,t:'Dampferzeuger',c:RT,al:'right',fs:12},{x:6.9,y:560,t:'Turbine',c:RT,al:'left',fs:12},{x:3.6,y:275,t:'Kondensator',c:BL,fs:12}]});},
+ pruefen(){const s=sst('s6');const N=Object.keys(S6L).length;let n=0,leer=0;for(const z in S6L){if(!s[z])leer++;else if(s[z]===S6L[z])n++;}s._g=1;save();chips();
+  if(n===N){s._ok=1;save();chips();fertig('s6',1);fb(`Alle ${N} Lücken richtig! <button type="button" data-a="weiter">Weiter →</button>`,'ok');}else fb(`${n} von ${N} Lücken richtig${leer?`, ${leer} noch leer`:''}. Rote Lücken: einen anderen Begriff darauf ziehen.`,'bad');},
+ loesung(){const s=sst('s6');for(const z in S6L)s[z]=S6L[z];s._g=1;s._ok=1;save();fertig('s6',0);chips();fb('Die Lösung ist eingetragen.','');},
+ reset(){ST.s6={};save();fertig('s6',0);chips();fb('');}}));
+
+/* ==================== Schritt 7: Flächen q_zu, q_ab, w_t ==================== */
+const RG={A:{pts:KW.w,n:'A'},B:{pts:[[KW.s3,0],[KW.s3,KW.T3],[KW.s1,KW.T3],[KW.s1,0]],n:'B'},C:{pts:[[KW.s1,0],[KW.s1,KW.T3],[10,KW.T3],[10,0]],n:'C'}};
+const GR7={zu:['A','B'],ab:['B'],w:['A']},GN7={zu:'q<sub>zu</sub>',ab:'|q<sub>ab</sub>|',w:'|w<sub>t</sub>|'},GC7={zu:'rgba(192,57,43,.38)',ab:'rgba(31,95,191,.38)',w:'rgba(30,132,73,.42)'};
+function sel7(){const s=sst('s7');s.akt=s.akt||'zu';['zu','ab','w'].forEach(k=>s[k]=s[k]||[]);return s;}
+SCHRITTE.push({k:'s7',kurz:'Flächen',titel:'Welche Fläche ist q<sub>zu</sub>, q<sub>ab</sub> und w<sub>t</sub>?',
+ html:()=>`<p>Das Diagramm ist in drei Teilflächen <b>A</b>, <b>B</b> und <b>C</b> geteilt. Wählen Sie eine Größe und tippen Sie dann <b>alle Teilflächen</b> an, die zusammen diese Größe darstellen. Erneutes Antippen nimmt eine Fläche wieder heraus.</p>
+ <div class="seg" id="seg7">${['zu','ab','w'].map(k=>`<button type="button" data-a="g7" data-g="${k}" class="g${k}">${GN7[k]}</button>`).join('')}</div><div id="sum7" class="mess"></div>`+knopfLeiste(),
+ nach(){this.leiste();CV.onclick=e=>{if(SCHRITTE[AKT].k!=='s7')return;const r=CV._r,b=CV.getBoundingClientRect(),s=r.S(e.clientX-b.left),T=r.TT(e.clientY-b.top);
+   const hit=['A','B','C'].find(k=>inPoly(s,T,RG[k].pts));if(!hit)return;const st=sel7();if(st._ok)return;const L=st[st.akt];const i=L.indexOf(hit);if(i>=0)L.splice(i,1);else L.push(hit);delete st._g;save();draw();this.leiste();fb('');};},
+ leiste(){const s=sel7();$$('#seg7 button').forEach(b=>b.classList.toggle('on',b.dataset.g===s.akt));
+  $('#sum7').innerHTML=['zu','ab','w'].map(k=>`${GN7[k]} = ${s[k].length?s[k].slice().sort().join(' + '):'–'}${s._g?(s[k].slice().sort().join()===GR7[k].join()?' ✔':' ✘'):''}`).join(' · ');},
+ aktion(a,b){if(a==='g7'){sel7().akt=b.dataset.g;save();draw();this.leiste();}},
+ zeichne(){const s=sel7(),F=[];s[s.akt].forEach(k=>F.push({pts:RG[k].pts,c:GC7[s.akt]}));
+  ['A','B','C'].forEach(k=>F.push({pts:RG[k].pts,c:'rgba(0,0,0,0)',rand:'#5b6675',rw:1,d:[4,3]}));
+  plot(CV,{fills:F,lines:kreisLinien(KW),marks:[pkt(1),pkt(2),pkt(3)],texts:[{x:4.6,y:450,t:'A',b:1,fs:20},{x:3.6,y:150,t:'B',b:1,fs:20},{x:8.4,y:150,t:'C',b:1,fs:20},{x:5,y:860,t:'Jetzt markieren: '+GN7[s.akt].replace(/<[^>]+>/g,''),c:'#5b6675',fs:12}]});},
+ pruefen(){const s=sel7();s._g=1;let n=0;['zu','ab','w'].forEach(k=>{if(s[k].slice().sort().join()===GR7[k].join())n++;});save();this.leiste();
+  if(n===3){s._ok=1;save();fertig('s7',1);fb('Richtig! q<sub>zu</sub> = A + B (alles unter 4 → 1 bis 0 K), |q<sub>ab</sub>| = B (unter 2 → 3), |w<sub>t</sub>| = A = q<sub>zu</sub> − |q<sub>ab</sub>|. Fläche C gehört zu keiner Größe: Unter ihr verläuft keine Prozesslinie. <button type="button" data-a="weiter">Weiter →</button>','ok');}
+  else fb(`${n} von 3 Größen richtig. Tipp: Wärme ist die Fläche <b>unter</b> einer Prozesslinie bis 0 K. Die Arbeit ist die vom Prozess umschlossene Fläche.`,'bad');},
+ loesung(){const s=sel7();s.zu=['A','B'];s.ab=['B'];s.w=['A'];s._g=1;s._ok=1;save();fertig('s7',0);draw();this.leiste();fb('q<sub>zu</sub> = A + B, |q<sub>ab</sub>| = B, |w<sub>t</sub>| = A.','');},
+ reset(){ST.s7={};save();fertig('s7',0);draw();this.leiste();fb('');}});
+
+/* ==================== Schritt 8: Kästchen zählen ==================== */
+const P8={ab:RG.B.pts,zu:KW.zu},N8={ab:'|q<sub>ab</sub>|',zu:'q<sub>zu</sub>'};
+const EX={ab:flaeche(P8.ab)/25,zu:flaeche(P8.zu)/25};EX.w=EX.zu-EX.ab;
+const ZW=[1,0.75,0.5,0.25,0],ZL={1:'',0.75:'¾',0.5:'½',0.25:'¼'};
+function s8(){const s=sst('s8');s.akt=s.akt||'ab';s.m=s.m||{ab:{},zu:{}};s.i=s.i||{};return s;}
+const summe=m=>Object.values(m).reduce((a,b)=>a+b,0);
+SCHRITTE.push({k:'s8',kurz:'Kästchen zählen',titel:'Kästchen zählen: Wirkungsgrad aus dem Diagramm',
+ html:()=>{const s=s8(),I=s.i;const f=(k,ph)=>`<input data-i="${k}" inputmode="decimal" value="${I[k]||''}" placeholder="${ph||''}">`;return `<p>1 Kästchen = 0,5 kJ/(kg·K) · 50 K = <b>25 kJ/kg</b>. Ganze Kästchen zählen voll, angeschnittene schätzen Sie (¾, ½, ¼).</p>
+ <p><b>Zählhilfe:</b> Fläche wählen, dann Kästchen antippen: 1 → ¾ → ½ → ¼ → leer. Mit gedrückter Maus oder dem Finger über mehrere Kästchen streichen markiert sie als ganze Kästchen (bzw. löscht sie, wenn Sie auf einem markierten Kästchen beginnen).</p>
+ <div class="seg" id="seg8">${['ab','zu'].map(k=>`<button type="button" data-a="g8" data-g="${k}">${N8[k]} zählen</button>`).join('')}<button type="button" data-a="leer8">Markierung löschen</button></div><div class="mess" id="z8"></div>
+ <table class="t tin"><tr><th></th><th>Kästchen</th><th>kJ/kg</th></tr><tr><td>|q<sub>ab</sub>|</td><td>${f('abK')}</td><td>${f('abE')}</td></tr><tr><td>q<sub>zu</sub></td><td>${f('zuK')}</td><td>${f('zuE')}</td></tr><tr><td>|w<sub>t</sub>| = q<sub>zu</sub> − |q<sub>ab</sub>|</td><td>${f('wK')}</td><td>${f('wE')}</td></tr></table>
+ <div class="inp"><label>η = |w<sub>t</sub>| / q<sub>zu</sub> = ${f('eta')} %</label></div>
+ <details class="hl"><summary>Tipp für |q<sub>ab</sub>|</summary><p>Die Fläche unter 2 → 3 ist ein Rechteck: Breite (von s<sub>3</sub> bis s<sub>2</sub>) mal Höhe (306 K) – beides in Kästchen. Sie müssen also nicht jedes Kästchen einzeln zählen.</p></details>`+knopfLeiste();},
+ nach(){const self=this;$$('[data-i]').forEach(i=>i.oninput=()=>{s8().i[i.dataset.i]=i.value;save();});
+  let mal=null;const zelle=e=>{const r=CV._r,b=CV.getBoundingClientRect(),s=r.S(e.clientX-b.left),T=r.TT(e.clientY-b.top);if(s<0||s>=r.xm||T<0||T>=r.ym)return null;return (Math.floor(s*2)/2).toFixed(1)+'|'+Math.floor(T/50)*50;};
+  CV.onpointerdown=e=>{if(SCHRITTE[AKT].k!=='s8')return;const z=zelle(e);if(!z)return;e.preventDefault();CV.setPointerCapture(e.pointerId);const m=s8().m[s8().akt];mal={start:z,wert:m[z]?0:1,bew:false};};
+  CV.onpointermove=e=>{if(!mal)return;const z=zelle(e);if(!z)return;if(z!==mal.start||mal.bew){mal.bew=true;const m=s8().m[s8().akt];[mal.start,z].forEach(q=>{if(mal.wert)m[q]=1;else delete m[q];});draw();self.zaehl();}};
+  CV.onpointerup=e=>{if(!mal)return;const m=s8().m[s8().akt];if(!mal.bew){const v=m[mal.start]||0;const nx=v?ZW[ZW.indexOf(v)+1]:1;if(nx)m[mal.start]=nx;else delete m[mal.start];}mal=null;save();draw();self.zaehl();};
+  this.zaehl();},
+ zaehl(){const s=s8();$$('#seg8 [data-g]').forEach(b=>b.classList.toggle('on',b.dataset.g===s.akt));const m=s.m[s.akt],v=Object.values(m);
+  $('#z8').innerHTML=`${N8[s.akt]} markiert: ${v.filter(x=>x===1).length} ganze + ${v.filter(x=>x<1).length} angeschnittene = <b>${fmt(summe(m),2)} Kästchen</b> ≈ ${fmt(summe(m)*25)} kJ/kg`;},
+ aktion(a,b){const s=s8();if(a==='g8'){s.akt=b.dataset.g;save();draw();this.zaehl();}if(a==='leer8'){s.m[s.akt]={};save();draw();this.zaehl();}},
+ zeichne(){const s=s8(),m=s.m[s.akt];const cells=Object.entries(m).map(([k,v])=>{const [a,t]=k.split('|');return {s:+a,t:+t,c:v===1?'rgba(31,95,191,.55)':'rgba(31,95,191,'+(0.12+0.3*v).toFixed(2)+')',lab:ZL[v]};});
+  plot(CV,{xmax:7.5,fills:[{pts:P8[s.akt],c:s.akt==='ab'?'rgba(31,95,191,.10)':'rgba(192,57,43,.12)',rand:s.akt==='ab'?BL:RT,rw:2}],cells,lines:kreisLinien(KW),marks:[pkt(1),pkt(2),pkt(3)]});},
+ pruefen(){const I=s8().i,g=k=>zahl(I[k]);let m=[],ok=0;const rel=(a,b,t)=>Math.abs(a-b)<=t*Math.abs(b);
+  const aK=g('abK'),zK=g('zuK'),wK=g('wK'),aE=g('abE'),zE=g('zuE'),wE=g('wE'),eta=g('eta');
+  if(rel(aK,EX.ab,0.05)){ok++;m.push(`|q<sub>ab</sub>| = ${fmt(aK,1)} Kästchen ✔`);}else m.push(isNaN(aK)?'|q<sub>ab</sub>| in Kästchen fehlt.':`|q<sub>ab</sub>| = ${fmt(aK,1)} Kästchen liegt zu weit daneben. Breite mal Höhe in Kästchen!`);
+  if(rel(zK,EX.zu,0.06)){ok++;m.push(`q<sub>zu</sub> = ${fmt(zK,1)} Kästchen ✔`);}else m.push(isNaN(zK)?'q<sub>zu</sub> in Kästchen fehlt.':`q<sub>zu</sub> = ${fmt(zK,1)} Kästchen liegt zu weit daneben. Zählen Sie die ganze Fläche unter 4 → 1 bis 0 K – auch das Rechteck unter 306 K.`);
+  if(!isNaN(wK)&&!isNaN(zK)&&!isNaN(aK)&&Math.abs(wK-(zK-aK))<=1){ok++;m.push(`|w<sub>t</sub>| = ${fmt(wK,1)} Kästchen ✔ (Differenz)`);}else m.push('|w<sub>t</sub>| in Kästchen: Differenz q<sub>zu</sub> − |q<sub>ab</sub>| aus Ihren Werten bilden.');
+  const kj=[[aE,aK,'|q<sub>ab</sub>|'],[zE,zK,'q<sub>zu</sub>'],[wE,wK,'|w<sub>t</sub>|']].filter(q=>!(rel(q[0],q[1]*25,0.02)));if(!kj.length){ok++;m.push('Umrechnung in kJ/kg ✔');}else m.push('kJ/kg: Kästchen · 25 kJ/kg rechnen ('+kj.map(q=>q[2]).join(', ')+').');
+  if(!isNaN(eta)&&!isNaN(wK)&&!isNaN(zK)&&Math.abs(eta-wK/zK*100)<=1.5){ok++;m.push(`η = ${fmt(eta,1)} % ✔`);}else m.push('η = |w<sub>t</sub>| / q<sub>zu</sub> · 100 % aus Ihren Werten berechnen.');
+  const gut=ok===5&&eta>=37&&eta<=49;if(gut){fertig('s8',1);m.push(`<b>Stark!</b> Genau (mit der Dampftafel) sind es ${fmt(EX.ab,1)} und ${fmt(EX.zu,1)} Kästchen, also η ≈ ${fmt(EX.w/EX.zu*100,1)} %. Der Carnot-Wirkungsgrad wäre 63 %. <button type="button" data-a="weiter">Weiter →</button>`);}
+  fb(m.join('<br>'),gut?'ok':'bad');},
+ loesung(){const s=s8();s.m.ab={};s.m.zu={};for(const k of ['ab','zu'])zellen(P8[k]).forEach(q=>s.m[k][q.s.toFixed(1)+'|'+q.t]=q.v);
+  const A=summe(s.m.ab),Z=summe(s.m.zu);s.i={abK:fmt(A,2),abE:fmt(A*25),zuK:fmt(Z,2),zuE:fmt(Z*25),wK:fmt(Z-A,2),wE:fmt((Z-A)*25),eta:fmt((Z-A)/Z*100,1)};save();fertig('s8',0);zeige(AKT);
+  fb(`Musterzählung (angeschnittene Kästchen auf ¼ gerundet): |q<sub>ab</sub>| ≈ ${fmt(A,2)}, q<sub>zu</sub> ≈ ${fmt(Z,2)} Kästchen → |w<sub>t</sub>| ≈ ${fmt(Z-A,2)} Kästchen ≈ ${fmt((Z-A)*25)} kJ/kg, η ≈ ${fmt((Z-A)/Z*100,1)} %. Mit der Dampftafel: η = 42,7 %. Schalten Sie oben zwischen |q<sub>ab</sub>| und q<sub>zu</sub> um.`,'');},
+ reset(){ST.s8={};save();fertig('s8',0);zeige(AKT);}});
+
+/* ==================== Schritt 9: Verbesserungen (AB 8) ==================== */
+const B0=cyc(20,450,0.5);
+const V9=[{k:'v1',n:'Variante 1: neuer Kondensator',d:'20 bar, 450 °C, Kondensation bei 0,02 bar statt 0,5 bar',C:cyc(20,450,0.02),eta:37.8,wt:1243,x2:'0,83',a:{l:'ko',w:'gr',x:'sinkt',e:'steigt'}},
+ {k:'v2',n:'Variante 2: höherer Druck',d:'50 bar statt 20 bar, 450 °C, 0,5 bar',C:cyc(50,450,0.5),eta:31.8,wt:946,x2:'0,88',a:{l:'ve',w:'gr',x:'sinkt',e:'steigt'}},
+ {k:'v3',n:'Variante 3: höhere Temperatur',d:'20 bar, 600 °C statt 450 °C, 0,5 bar',C:cyc(20,600,0.5),eta:30.0,wt:1005,x2:'überhitzt',a:{l:'p1',w:'gr',x:'steigt',e:'steigt'}},
+ {k:'v4',n:'Kombination 1 + 2 + 3',d:'50 bar, 600 °C, 0,02 bar',C:cyc(50,600,0.02),eta:43.4,wt:1559,x2:'0,83',a:{l:'alle',w:'gr',x:'sinkt',e:'steigt'}}];
+const Q9=[{k:'l',f:'Welche Linie im T-s-Diagramm verschiebt sich?',o:[['ko','Die Kondensationslinie 2 → 3 rutscht nach unten.'],['ve','Die Verdampfungslinie (waagerecht in der Glocke) rutscht nach oben.'],['p1','Punkt 1 (Ende der Überhitzung) rutscht nach oben.'],['alle','Alle drei Linien verschieben sich.']]},
+ {k:'w',f:'Die w<sub>t</sub>-Fläche (vom Prozess umschlossen) wird …',o:[['gr','größer'],['kl','kleiner'],['gl','bleibt gleich']]},
+ {k:'x',f:'Der Dampfgehalt x<sub>2</sub> nach der Turbine …',o:[['steigt','steigt (trockener)'],['sinkt','sinkt (nasser)'],['gleich','bleibt gleich']]},
+ {k:'e',f:'Der Wirkungsgrad η …',o:[['steigt','steigt'],['sinkt','sinkt'],['gleich','bleibt gleich']]}];
+function s9(){const s=sst('s9');s.v=s.v||'v1';s.a=s.a||{};s.r=s.r||{};return s;}
+SCHRITTE.push({k:'s9',kurz:'Verbesserungen',titel:'Verbesserungen: Wie ändert sich die w<sub>t</sub>-Fläche?',
+ html:()=>{const s=s9(),V=V9.find(v=>v.k===s.v),A=s.a[s.v]||{},ok=s.r[s.v];return `<p>Kraftwerk B aus AB 8 (20 bar, 450 °C, Kondensation bei 0,5 bar) soll mehr Strom aus derselben Kohle liefern. Im Diagramm ist der <b>Ausgangsprozess</b> grau, seine w<sub>t</sub>-Fläche hellgrün. Wählen Sie eine Variante, sagen Sie die Wirkung voraus und prüfen Sie. Danach wird die Variante eingezeichnet.</p>
+ <div class="seg" id="seg9">${V9.map(v=>`<button type="button" data-a="v9" data-g="${v.k}" class="${v.k===s.v?'on':''}">${s.r[v.k]?'✔ ':''}${v.n.split(':')[0]}</button>`).join('')}</div>
+ <p><b>${V.n}</b><br><span class="mut">${V.d}</span></p>
+ ${Q9.map(q=>`<fieldset class="mc"><legend>${q.f}</legend>${q.o.map(o=>`<label><input type="radio" name="q9${q.k}" value="${o[0]}" ${A[q.k]===o[0]?'checked':''} ${ok?'disabled':''}> ${o[1]}</label>`).join('')}</fieldset>`).join('')}
+ <div id="t9"></div>
+ <fieldset class="mc"><legend>Zum Schluss: Welche <b>einzelne</b> Maßnahme (1, 2 oder 3) verbessert den Wirkungsgrad am stärksten, welche am wenigsten?</legend>
+ <label>am stärksten: <select id="r9a"><option value="">–</option><option>1</option><option>2</option><option>3</option></select></label> <label>am wenigsten: <select id="r9b"><option value="">–</option><option>1</option><option>2</option><option>3</option></select></label></fieldset>`+knopfLeiste();},
+ nach(){const s=s9();$$('#side input[type=radio]').forEach(i=>i.onchange=()=>{const a=s.a[s.v]=s.a[s.v]||{};a[i.name.slice(2)]=i.value;save();});
+  ['r9a','r9b'].forEach(id=>{const e=$('#'+id);e.value=s[id]||'';e.onchange=()=>{s[id]=e.value;save();};});if(s.r[s.v])this.tabelle();},
+ aktion(a,b){if(a==='v9'){s9().v=b.dataset.g;save();zeige(AKT);}},
+ tabelle(){const s=s9(),V=V9.find(v=>v.k===s.v);$('#t9').innerHTML=`<table class="t"><tr><th></th><th>Ausgang</th><th>${V.n.split(':')[0]}</th></tr><tr><td>|w<sub>t</sub>| in kJ/kg</td><td>822 (≈ 33 Kästchen)</td><td>${fmt(V.wt)} (≈ ${fmt(V.wt/25)} Kästchen)</td></tr><tr><td>η</td><td>27,2 %</td><td>${fmt(V.eta,1)} %</td></tr><tr><td>x<sub>2</sub></td><td>0,95</td><td>${V.x2}</td></tr></table><p class="mut">Werte aus AB 8, M 1 (Dampftafel). Dunkelgrün: w<sub>t</sub>-Fläche der Variante.</p>`;},
+ zeichne(){const s=s9(),V=V9.find(v=>v.k===s.v),zeig=!!s.r[s.v];const F=[{pts:B0.w,c:'rgba(30,132,73,.22)'}];const L=kreisLinien(B0,'#8a96a6');
+  if(zeig){F.push({pts:V.C.w,c:'rgba(30,132,73,.38)',rand:GN,rw:1.5});L.push(...kreisLinien(V.C,RT));}
+  const mk=[{x:B0.p1[0],y:B0.p1[1],c:'#5b6675',lab:'1',r:4},{x:B0.p2[0],y:B0.p2[1],c:'#5b6675',lab:'2',dy:18,r:4}];if(zeig)mk.push({x:V.C.p1[0],y:V.C.p1[1],c:RT,lab:'1′',r:5},{x:V.C.p2[0],y:V.C.p2[1],c:RT,lab:'2′',dy:18,r:5});
+  plot(CV,{fills:F,lines:L,marks:mk,texts:[{x:9.9,y:870,t:zeig?'grau: Ausgang · rot: '+V.n.split(':')[0]:'grau: Ausgangsprozess Kraftwerk B',al:'right',c:'#5b6675',fs:12}]});},
+ pruefen(){const s=s9(),V=V9.find(v=>v.k===s.v),A=s.a[s.v]||{};const fe=Q9.filter(q=>A[q.k]!==V.a[q.k]);const m=[];
+  if(Q9.some(q=>!A[q.k])){fb('Beantworten Sie zuerst alle vier Fragen.','bad');return;}
+  if(fe.length){fb(`${4-fe.length} von 4 Vorhersagen stimmen. Überlegen Sie noch einmal: ${fe.map(q=>q.f.replace(/<[^>]+>/g,'').replace(' …','').replace('?','')).join('; ')}. Tipp: Was ändert die Maßnahme am Druck oder an der Temperatur – und wo liegt diese Linie im Diagramm?`,'bad');return;}
+  s.r[s.v]=1;save();draw();this.tabelle();$$('#side input[type=radio]').forEach(i=>i.disabled=true);$$('#seg9 [data-g]').forEach(b=>{if(b.dataset.g===s.v&&!b.textContent.startsWith('✔'))b.textContent='✔ '+b.textContent;});
+  const erk={v1:'Die Kondensation liegt tiefer (290 K statt 355 K): Unten kommt ein Streifen w<sub>t</sub>-Fläche hinzu, q<sub>zu</sub> wächst kaum. Aber: Der Dampf wird nasser.',v2:'Das Verdampfen liegt höher (537 K statt 486 K): Oben wächst die Fläche. Punkt 1 rückt nach links, deshalb liegt Punkt 2 tiefer in der Glocke – nasser Dampf.',v3:'Punkt 1 liegt höher und weiter rechts: Oben rechts kommt Fläche dazu. Punkt 2 rückt nach rechts – der Dampf bleibt sogar überhitzt.',v4:'Alle Maßnahmen zusammen: Die Fläche wächst oben und unten – η steigt von 27 % auf 43 %. Der Dampf ist mit x<sub>2</sub> = 0,83 aber zu nass: Abhilfe schafft die Zwischenüberhitzung (AB 8, E3).'}[s.v];
+  const alle=V9.every(v=>s.r[v.k]),rk=s.r9a==='1'&&s.r9b==='3';
+  m.push(`Alle Vorhersagen stimmen! ${erk}`);
+  if(alle&&rk){fertig('s9',1);m.push('<b>Rangfolge richtig:</b> Variante 1 (neuer Kondensator) bringt am meisten (37,8 %), dann 2 (31,8 %), dann 3 (30,0 %). Fläche zählt dort am meisten, wo sie wenig q<sub>zu</sub> kostet – also unten. <b>Alle Schritte erledigt!</b>');}
+  else if(alle)m.push(s.r9a||s.r9b?'Die Rangfolge stimmt noch nicht. Vergleichen Sie η in den Tabellen der drei Varianten.':'Alle Varianten geschafft. Beantworten Sie jetzt noch die Frage zur Rangfolge und prüfen Sie erneut.');
+  else m.push('Prüfen Sie jetzt die nächste Variante.');
+  fb(m.join('<br>'),'ok');},
+ loesung(){const s=s9();V9.forEach(v=>{s.a[v.k]={...v.a};s.r[v.k]=1;});s.r9a='1';s.r9b='3';save();fertig('s9',0);zeige(AKT);fb('Alle Vorhersagen und die Rangfolge (1 vor 2 vor 3) sind eingetragen. Klicken Sie die Varianten durch und vergleichen Sie die Flächen.','');},
+ reset(){ST.s9={};save();fertig('s9',0);zeige(AKT);}});
+
+/* Start */
+let start=0;try{start=+(localStorage.getItem(KEY+'-akt')||0);}catch(e){}if(!(start>=0&&start<SCHRITTE.length))start=0;
+$('#alles').onclick=()=>{if(!confirm('Alle Eingaben in allen Schritten löschen?'))return;ST={};save();zeige(0);};
+zeige(start);
+})();
+</script></body></html>
