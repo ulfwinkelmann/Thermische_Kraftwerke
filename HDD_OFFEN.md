@@ -18,9 +18,9 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 ### AB 8 – noch offen nach dem Abgleich vom 12.12.2026
 - **Präsentation** `08_…_Praesentation.pptx` ist noch auf dem alten Stand (Kraftwerk B, 27 % → 43 %, alte Aufgaben 1–4). Nicht angefasst – Ulf entscheidet, ob neu (Vorlage: AB 7).
-- **Lösungszettel** `08_…_Loesungszettel.docx` und **Verlaufsplan** `08_…_Verlaufsplan.md` (Obsidian) hängen an der Präsentation (Folien, Einstieg, Zeiten) → erst nach der neuen Präsentation angleichen. Neue Struktur: gemeinsam 1–2 (ca. 15 min), Blatt A 3 / Blatt B 3–4 (ca. 12 min), Rest Zusatz; zwei iPads (Erklärungen + Eintragen).
-- **Bitte prüfen** (Werte nicht aus AB 3, M 3): 200 bar/823 K (h = 3396,2, s = 6,3390), 100 bar/873 K (3625,8; 6,9045), 5 bar Sättigung (424,98 K, h′ = 640,1), 20 bar/823 K interpoliert (3579,5; 7,5690), daraus Tabelle 3 in Blatt B, M 1. Mit Anhang A1 vergleichen.
-- T-s-Trainer Schritt 9: 43,1 % → 42,9 % (nur online).
+- Verlaufsplan AB 8: braucht Ulf nicht (12.12.2026), entfällt.
+- **Lösungszettel** `08_…_Loesungszettel.docx` ist veraltet; Ulf braucht nur eine Lösungsdatei (Lösungen oder Lösungszettel) – Rückfrage offen.
+- Dampftafel-Werte geprüft (12.12.2026, NIST/IAPWS-95, NISTIR 5078): 5 bar Sättigung exakt; 100 bar/600 °C exakt; 200 bar/550 °C 3395,9/6,3384 (wir: 3396,2/6,3390); 20 bar/550 °C 3579,0/7,5724 (wir linear 3579,5/7,5690). Abweichungen ≤ 0,5 kJ/kg, bleibt so.
 
 ### Festplatte offen (AB 7)
 - `07_…_Praesentation.pptx` (UB-Ordner): Titel/Aufgabentexte evtl. noch alt („Technische Arbeit aus dem T-s-Diagramm“) – nicht angefasst.
@@ -45,4 +45,3 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 - Hinweis „Nutzen Sie zwei iPads: eins für die Erklärungen, eins zum Eintragen“ statt „zweiter Tab“.
 - Kästchenzählen digital zum Antippen (Widget `zaehlen` in AB 8 Blatt A, `zaehlen8` in E2) statt Zeichenfläche – z. B. AB 7 Aufgaben 1–4 und E2.
 - Blockschaltbilder: Turbine oben links rein, unten rechts raus; Punkt 4 zwischen Pumpe und Dampferzeuger – in allen ABs/Trainer prüfen.
-- T-s-Trainer Schritt 9: 43,1 % → 42,9 %.
