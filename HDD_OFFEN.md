@@ -45,3 +45,9 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 - Hinweis „Nutzen Sie zwei iPads: eins für die Erklärungen, eins zum Eintragen“ statt „zweiter Tab“.
 - Kästchenzählen digital zum Antippen (Widget `zaehlen` in AB 8 Blatt A, `zaehlen8` in E2) statt Zeichenfläche – z. B. AB 7 Aufgaben 1–4 und E2.
 - Blockschaltbilder: Turbine oben links rein, unten rechts raus; Punkt 4 zwischen Pumpe und Dampferzeuger – in allen ABs/Trainer prüfen.
+
+## Gemeinsamer Baustein der Aufgabenseiten (12.12.2026, nur online)
+- `erklaerungen/lernprodukt.js` lädt in AB 1–8 Kopf mit HvK-Logo, Name + Datum und Fußzeile des Lernprodukts. Änderungen am Lernprodukt künftig nur dort.
+- In AB 1–8 nur noch ein Namensfeld (Partner:in ausgeblendet), Hinweis „Nutzen Sie zwei iPads …“ bei „Zu zweit“.
+- Reiter/Weiter-Links aller ABs ohne `#aufgaben` (Reiter am Handy sichtbar).
+- Eingabefelder, Prüfdaten und Speicherschlüssel unverändert → gespeicherte Einträge bleiben. Word/PDF nicht betroffen.
