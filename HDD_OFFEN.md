@@ -4,7 +4,7 @@ Diese Liste wird von den Website-Skills geführt und von `/website-update-hdd` a
 Seit Dez. 2026 werden Word-Dateien, PDFs und Verlaufspläne auf Ulfs Rechner **nur** mit `/website-update-hdd` angeglichen.
 Die PDFs auf der Website (`erklaerungen/pdf/`) hinken bis dahin hinterher.
 
-Letzter Abgleich mit der Festplatte: 12.12.2026 (AB 8 neu: `08_…_A.docx/.pdf` und `08_…_B.docx/.pdf` ersetzen `08_Mehr_Strom_aus_derselben_Kohle.docx/.pdf` (alte Fassung in `_archive/2026-12-12_vor_HDD-Update_AB8`); Hilfekarten und Lösungen neu; Erklärungs-PDF aus der Erklärseite; PDF-Links auf A/B umgestellt. Vorher: 09.12.2026 Word-Update AB 7)
+Letzter Abgleich mit der Festplatte: 12.12.2026 (AB 8 neu: `08_…_A.docx/.pdf` und `08_…_B.docx/.pdf` ersetzen `08_Mehr_Strom_aus_derselben_Kohle.docx/.pdf` (alte Fassung in `_archive/2026-12-12_vor_HDD-Update_AB8`); Hilfekarten und Lösungen neu; Erklärungen jetzt als Papierfassung wie AB 7: neue `08_…_Erklaerungen.docx` (E1 mit sechs Diagrammen + Text, E2 Flächen/Tafel), PDF daraus; PDF-Links auf A/B umgestellt. Vorher: 09.12.2026 Word-Update AB 7)
 
 ## Digital offen (Eingabebereich der Aufgabenseiten)
 
