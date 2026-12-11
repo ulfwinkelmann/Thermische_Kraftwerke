@@ -319,37 +319,37 @@ function schaltbild8(cv,a,x0,y0,w){const c=cv.getContext('2d'),h=Math.round(w*0.
  const ln=(P,lw,col)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.lineWidth=lw;c.strokeStyle=col||INK;c.stroke();};
  const box=(x,y,bw,bh,fill)=>{if(fill){c.fillStyle=fill;c.fillRect(X(x),Y(y),bw*w,bh*h);}c.lineWidth=1.4;c.strokeStyle=INK;c.strokeRect(X(x),Y(y),bw*w,bh*h);};
  const turb=(P,fill)=>{c.beginPath();P.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1])));c.closePath();if(fill){c.fillStyle=fill;c.fill();}c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();};
- const kx=0.125,PO=(P)=>P;
- /* Rohre: dick = Dampf, dünn = Wasser, orange = neue Bauteile */
- ln([[kx,0.24],[kx,0.10],[0.36,0.10]],2.4);                                   // Frischdampf (1)
- if(a.Z){ln([[0.46,0.20],[0.49,0.20],[0.49,0.34]],2.4,OR);ln([[0.59,0.34],[0.59,0.28],[0.62,0.28]],2.4,OR);}
- else ln([[0.46,0.20],[0.62,0.20]],2.4);
- ln([[0.80,0.47],[0.80,0.62]],2.4);                                           // ND → Kondensator
- ln([[0.80,0.82],[0.80,0.94],[kx,0.94],[kx,0.87]],1.2);                        // Kondensat → Pumpe
- if(a.V){ln([[kx,0.73],[kx,0.68]],1.2);ln([[kx,0.58],[kx,0.54]],1.2);ln([[0.66,0.40],[0.66,0.56],[0.30,0.56],[0.30,0.63],[0.185,0.63]],1.6,OR);}
- else ln([[kx,0.73],[kx,0.54]],1.2);
+ const kx=0.125;
+ /* Rohre: dick = Dampf, dünn = Wasser, orange = neue Bauteile. Turbinen: Dampf oben links rein, unten rechts raus */
+ ln([[kx,0.22],[kx,0.05],[0.42,0.05],[0.42,0.14]],2.4);                        // Frischdampf (1) → HD
+ if(a.Z){ln([[0.52,0.32],[0.52,0.38]],2.4,OR);ln([[0.60,0.38],[0.60,0.05],[0.66,0.05],[0.66,0.14]],2.4,OR);}
+ else ln([[0.52,0.32],[0.52,0.37],[0.59,0.37],[0.59,0.05],[0.66,0.05],[0.66,0.14]],2.4);
+ ln([[0.83,0.50],[0.83,0.62]],2.4);                                            // ND → Kondensator
+ ln([[0.83,0.82],[0.83,0.94],[kx,0.94],[kx,0.87]],1.2);                         // Kondensat → Pumpe
+ if(a.V){ln([[kx,0.73],[kx,0.63]],1.2);ln([[kx,0.55],[kx,0.50]],1.2);ln([[0.71,0.43],[0.71,0.54],[0.30,0.54],[0.30,0.59],[0.185,0.59]],1.6,OR);}
+ else ln([[kx,0.73],[kx,0.50]],1.2);
  /* Dampferzeuger */
- box(0.03,0.24,0.19,0.30);ln([[kx,0.54],[kx,0.50],[kx+0.055,0.46],[kx-0.055,0.42],[kx+0.055,0.38],[kx-0.055,0.34],[kx,0.30],[kx,0.24]],1.2);
+ box(0.03,0.22,0.19,0.28);ln([[kx,0.50],[kx,0.46],[kx+0.055,0.42],[kx-0.055,0.38],[kx+0.055,0.34],[kx-0.055,0.30],[kx,0.26],[kx,0.22]],1.2);
  /* Turbinen */
- turb([[0.36,0.06],[0.46,0.01],[0.46,0.27],[0.36,0.20]]);turb([[0.62,0.10],[0.86,0.01],[0.86,0.50],[0.62,0.38]]);
- if(a.Z){box(0.47,0.34,0.14,0.13,'rgba(211,84,0,.22)');c.fillStyle=OR;c.font='700 '+fs+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('ZÜ',X(0.54),Y(0.405)+1);}
+ turb([[0.42,0.14],[0.52,0.06],[0.52,0.32],[0.42,0.26]]);turb([[0.66,0.14],[0.89,0.04],[0.89,0.52],[0.66,0.41]]);
+ if(a.Z){box(0.49,0.38,0.14,0.10,'rgba(211,84,0,.22)');c.fillStyle=OR;c.font='700 '+fs+'px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText('ZÜ',X(0.56),Y(0.43)+1);}
  /* Kondensator */
- box(0.73,0.62,0.14,0.20);ln([[0.87,0.66],[0.755,0.66],[0.83,0.72],[0.755,0.78],[0.87,0.78]],1.1);
+ box(0.76,0.62,0.14,0.20);ln([[0.90,0.66],[0.785,0.66],[0.86,0.72],[0.785,0.78],[0.90,0.78]],1.1);
  /* Vorwärmer */
- if(a.V)box(0.065,0.58,0.12,0.10,'rgba(211,84,0,.22)');
+ if(a.V)box(0.065,0.55,0.12,0.08,'rgba(211,84,0,.22)');
  /* Pumpe */
  const r=0.063*w;c.beginPath();c.arc(X(kx),Y(0.80),r,0,7);c.fillStyle='#fff';c.fill();c.lineWidth=1.4;c.strokeStyle=INK;c.stroke();
  c.beginPath();c.moveTo(X(kx)-r*0.86,Y(0.80)+r*0.5);c.lineTo(X(kx),Y(0.80)-r);c.lineTo(X(kx)+r*0.86,Y(0.80)+r*0.5);c.lineWidth=1.1;c.stroke();
  /* Beschriftung */
  c.fillStyle=INK;c.font=fs+'px system-ui,sans-serif';c.textBaseline='middle';
- if(!klein){c.textAlign='left';c.fillText('Dampf-',X(0.235),Y(0.30));c.fillText('erzeuger',X(0.235),Y(0.30)+fs+1);c.fillText('Pumpe',X(kx)+r+5,Y(0.84));
-  c.textAlign='center';c.fillText('HD',X(0.41),Y(0.14));c.fillText('ND',X(0.76),Y(0.25));
-  c.textAlign='right';c.fillText('Kondensator',X(0.71),Y(0.78));
-  if(a.V){c.textAlign='left';c.fillStyle=OR;c.fillText('Vorwärmer',X(0.31),Y(0.69));}}
+ if(!klein){c.textAlign='left';c.fillText('Dampf-',X(0.235),Y(0.28));c.fillText('erzeuger',X(0.235),Y(0.28)+fs+1);c.fillText('Pumpe',X(kx)+r+5,Y(0.84));
+  c.textAlign='center';c.fillText('HD',X(0.47),Y(0.19));c.fillText('ND',X(0.79),Y(0.27));
+  c.textAlign='right';c.fillText('Kondensator',X(0.74),Y(0.72));
+  if(a.V){c.textAlign='left';c.fillStyle=OR;c.fillText('Vorwärmer',X(0.32),Y(0.62));}}
  const pkt=(n,u,v,col)=>{const R=fs*0.62;c.beginPath();c.arc(X(u),Y(v),R,0,7);c.fillStyle='#eaf1fb';c.fill();c.strokeStyle=col||BL;c.lineWidth=1.2;c.stroke();c.fillStyle=INK;c.textAlign='center';c.font='600 '+(fs-1)+'px system-ui,sans-serif';c.fillText(n,X(u),Y(v)+0.5);c.font=fs+'px system-ui,sans-serif';};
- pkt('1',0.25,0.10);pkt('2',0.88,0.56);pkt('3',0.47,0.94);pkt('4',0.27,0.50);
- if(a.Z){pkt('A',0.49,0.25,OR);pkt('B',0.59,0.20,OR);}
- if(a.V)pkt('V',0.48,0.56,OR);
+ pkt('1',0.27,0.05);pkt('2',0.92,0.57);pkt('3',0.47,0.94);pkt('4',kx,a.V?0.68:0.62);
+ if(a.Z){pkt('A',0.455,0.475,OR);pkt('B',0.60,0.22,OR);}
+ if(a.V)pkt('V',0.66,0.54,OR);
  c.restore();}
 const W8={
  massnahmen(el){const a={};let letzt='';const auf=[];
