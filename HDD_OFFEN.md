@@ -8,14 +8,25 @@ Letzter Abgleich mit der Festplatte: 09.12.2026 (Word-Update AB 7 aus `UB_am_11-
 
 ## Digital offen (Eingabebereich der Aufgabenseiten)
 
+Ausnahme AB 8 (11.12.2026, von Ulf freigegeben): Eingabebereich, Prüfdaten und Speicher für Blatt A (`tk-ab8av1`) und Blatt B (`tk-ab8bv1`) neu gebaut; nichts offen.
+
 Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre Bearbeitung“, Prüfdaten `SOL`, Speicher-Schlüssel). Was dort deshalb nicht mehr zur Aufgabenstellung passt, hier notieren (AB, Aufgabe, was fehlt):
 
 - AB 7, Aufgabe 5 ist seit 07.12.2026 Zusatzaufgabe (Text und Überschrift auf der Website angepasst). Im Eingabebereich hat der Kasten zu Aufgabe 5 noch nicht die Klasse `za`, und die Prüfdaten `SOL` behandeln Aufgabe 5 evtl. noch als Pflichtaufgabe (Punktzählung, „Fertig?“).
 
 ## Offen
 
-### AB 8 (offen)
-- AB 8 verlinkt noch `ab7b_aufgaben.html#m2` (h-s-Diagramm, gibt es in AB 7 nicht mehr) – bei AB 8 klären; danach `ab7a_/ab7b_aufgaben.html` ins Archiv.
+### AB 8 neu aufgebaut (11.12.2026, Commit „AB 8: neues E1 …“)
+Auf Ulfs Wunsch komplett umgebaut; Ausgangsprozess ist jetzt **unser Kraftwerk** (100 bar, 550 °C, 0,05 bar, η = 42,9 %) statt Kraftwerk B. Word, PDFs, Verlaufsplan, Hilfekarten, Lösungszettel fehlen noch:
+- **Aufteilung in zwei Aufgabenblätter**: `08_Mehr_Strom_aus_derselben_Kohle.docx` → Blatt A (Flächen, Website `ab8_aufgaben.html`) und Blatt B (Enthalpien, Website `ab8b_aufgaben.html`), z. B. `08_…_A.docx` und `08_…_B.docx` (Dateinamen mit Ulf klären). Danach die PDF-Links „⬇ PDF A + M“ in `ab8.html`, `ab8_aufgaben.html`, `ab8b_aufgaben.html` und auf der Übersicht (`index.html`, Karte AB 8) auf die neuen PDFs umstellen – bis dahin zeigen sie auf die alte PDF.
+- **Gemeinsam (A und B), Aufgaben 1–3**: 1. Fünf Maßnahmen in E1 einzeln testen, Tabelle (Maßnahme | Veränderung im T-s-Diagramm | q_zu | |w_t| | η | x₂; Zeile Ausgangsprozess vorgegeben: 3364 / 1442 kJ/kg, 42,9 %, 0,79). 2. Erklären, warum jede Maßnahme η erhöht (Temperatur der Wärmezu-/-abfuhr), besonders Vorwärmung (|w_t| kleiner, η größer). 3. Alle Maßnahmen ein (η = 52,2 %, x₂ = 0,88), dann ZÜ aus; erläutern, warum hoher Druck nur mit ZÜ sinnvoll ist.
+- **Blatt A**: Infokasten (AB 7: q_zu ≈ 135 Kästchen, |w_t| ≈ 58 Kästchen, η = 42,9 %). 4. Kondensator 0,02 bar: Zusatzflächen in M 1 färben, Kästchen schätzen (Δ|w_t| ≈ 3,9, Δq_zu ≈ 2,6), η_neu = 44,9 %. 5. ZÜ: q_ZÜ ≈ 22,4 und Δ|q_ab| ≈ 9,9 Kästchen, η = 44,7 %. Zusatz 6: Grenzen der fünf Maßnahmen. Zusatz 7: Aussage „ZÜ lohnt sich vor allem wegen der Dampfnässe …“. Material: M 1 T-s-Diagramm Kondensator 0,02 bar, M 2 T-s-Diagramm mit ZÜ bei 20 bar (Bilder in der Seite eingebettet; Lösungsbilder in der Lösungsseite).
+- **Blatt B**: Infokasten (h₁ = 3502,0, h₂ = 2060,2, h₃ = 137,7 kJ/kg). 4. Kondensator 0,02 bar: x₂ = 0,768, h₂ = 1962,0, |w_t| = 1540,0, q_zu = 3428,6 kJ/kg, η = 44,9 %. 5. 200 bar: x₂ = 0,741, h₂ = 1931,9 kJ/kg, η = 44,9 %, zu nass. 6. 200 bar + ZÜ (A auf der Taulinie, h_A = 2798,3): x₂ = 0,896, |w_t| = 1869,2, q_zu = 4039,7 kJ/kg, η = 46,3 %. Zusatz 7: Vorwärmung (h_V = 2721,7 kJ/kg, m = 0,194, η = 45,9 %). Zusatz 8: Aussage ZÜ. Material: M 1 Dampftafel-Auszug (Sättigung 0,02/0,05/5/20 bar; Heißdampf 100 bar 823/873 K, 200 bar 823/873 K, 20 bar 823/873 K), M 2 T-s-Diagramm 200 bar mit ZÜ.
+- **Bitte prüfen** (nicht aus AB 3, M 3, sondern aus einer Dampftafel ergänzt): 200 bar/823 K (h = 3396,2, s = 6,3390), 100 bar/873 K (3625,8; 6,9045), 5 bar Sättigung (T = 424,98 K, h′ = 640,1, h″ = 2748,1, s′ = 1,8604, s″ = 6,8207), 20 bar/823 K linear interpoliert (3579,5; 7,5690). Mit Anhang A1 vergleichen; bei Abweichungen Website-Werte (Tabelle in `ab8b_aufgaben.html` M 1, Prüfwerte, E1) anpassen lassen.
+- **Erklärungen** (für 08 gibt es keine Erklärungs-docx; PDF `08_…_Erklaerungen.pdf` neu erzeugen): E1 „Maßnahmen im T-s-Diagramm“ (interaktiv: fünf Maßnahmen einzeln/kombiniert, Erklärung über dem Diagramm, |w_t|, q_zu, η, x₂ rechts oben; Papierfassung: Diagramm mit allen Maßnahmen + Tabelle der Einzelwerte), E2 „Rückblick: Wirkungsgrad berechnen“ (Weg A Flächen wie AB 7 inkl. Tipp „nur Zusatzkästchen zählen“, Weg B Enthalpien mit Rechenbeispiel unser Kraftwerk, Formeln ZÜ und Vorwärmung), E3 „Grenzen der Maßnahmen“ (alte E3 „Dampfnässe und ZÜ“ samt Tabelle mit h₂ = 2051,9 / η = 43,1 % entfällt – diese Werte waren falsch, richtig: h₂ = 2060,2, η = 42,9 %).
+- Verlaufsplan AB 8, Hilfekarten, Lösungszettel und Lösungsdatei an die neue Struktur anpassen.
+- Erledigt: Der alte Verweis auf `ab7b_aufgaben.html#m2` ist weg. `ab7a_/ab7b_aufgaben.html` können jetzt ins Archiv.
+- Hinweis: Der T-s-Trainer (Schritt 9) nennt für unser Kraftwerk noch η = 43,1 % (richtig 42,9 %) und rechnet die Maßnahmen 1–3 mit Kraftwerk B (0,02 bar / 50 bar / 600 °C). Nur online; bei Gelegenheit an AB 8 angleichen.
 
 ### Festplatte offen (AB 7)
 - `07_…_Praesentation.pptx` (UB-Ordner): Titel/Aufgabentexte evtl. noch alt („Technische Arbeit aus dem T-s-Diagramm“) – nicht angefasst.
