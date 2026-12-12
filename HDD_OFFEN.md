@@ -19,7 +19,7 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 ### AB 8 – noch offen nach dem Abgleich vom 12.12.2026
 - **Präsentation** `08_…_Praesentation.pptx` ist noch auf dem alten Stand (Kraftwerk B, 27 % → 43 %, alte Aufgaben 1–4). Nicht angefasst – Ulf entscheidet, ob neu (Vorlage: AB 7).
 - Verlaufsplan AB 8: braucht Ulf nicht (12.12.2026), entfällt.
-- **Lösungszettel** `08_…_Loesungszettel.docx` ist veraltet; Ulf braucht nur eine Lösungsdatei (Lösungen oder Lösungszettel) – Rückfrage offen.
+- Lösungszettel AB 8 entfällt (12.12.2026): Ulf nutzt nur `08_…_Loesungen.docx/.pdf`; alter Zettel liegt in `_archive/2026-12-12_vor_HDD-Update_AB8/`.
 - Dampftafel-Werte geprüft (12.12.2026, NIST/IAPWS-95, NISTIR 5078): 5 bar Sättigung exakt; 100 bar/600 °C exakt; 200 bar/550 °C 3395,9/6,3384 (wir: 3396,2/6,3390); 20 bar/550 °C 3579,0/7,5724 (wir linear 3579,5/7,5690). Abweichungen ≤ 0,5 kJ/kg, bleibt so.
 
 ### Festplatte offen (AB 7)
