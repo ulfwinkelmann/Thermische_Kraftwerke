@@ -244,7 +244,7 @@ const HILFE=[
   <tr hidden><td><td>erklärt, wie man das Diagramm liest</td></tr>
   <tr hidden><td><td>prüft deine Ergebnisse in Schritt 3; richtige Teile werden grün</td></tr>
   <tr hidden><td><td>zeigt die nötige Formel (dann gibt es keinen ★ für „ohne Tipp“)</td></tr>
-  <tr hidden><td><td>im Fenster „Erfolge“: nimmt deinen Spielstand als Datei auf ein anderes Gerät mit</td></tr>
+  <tr hidden><td><td>im Fenster „Erfolge“: nimmt deinen Arbeitsstand als Datei auf ein anderes Gerät mit</td></tr>
   <tr><td>Esc</td><td>schließt ein Fenster</td></tr></table>`},
  {name:'Hinweis',text:()=>`<p>${HINWEIS_LERNSPIEL}</p>
   <p>Deine Sterne werden nur in diesem Browser gespeichert.</p>
@@ -843,10 +843,10 @@ const LEVELS=[
 
 // ===== spieler.js =====
 // ===================== SPIELER, SPIELSTAND, ERFOLGE =====================
-// Jeder Spieler hat einen eigenen Spielstand im localStorage dieses Browsers:
+// Jeder Spieler hat einen eigenen Arbeitsstand im localStorage dieses Browsers:
 //   kraftwerk-baukasten.spieler        Liste der Namen
-//   kraftwerk-baukasten.datei.<Name>   Spielstand, absichtlich nicht lesbar (wie in der Schaltzentrale)
-// Über „Spielstand herunterladen“ / „Spielstand laden“ wandert er als Datei auf ein anderes Gerät.
+//   kraftwerk-baukasten.datei.<Name>   Arbeitsstand, absichtlich nicht lesbar (wie in der Schaltzentrale)
+// Über „Arbeitsstand herunterladen“ / „Arbeitsstand laden“ wandert er als Datei auf ein anderes Gerät.
 const SPK='kraftwerk-baukasten';
 const MARKE='KRAFTWERKS-BAUKASTEN-SPIELSTAND-1';
 const _SCHLUESSEL='HvK-Bochum-Kraftwerke-2026';
@@ -894,8 +894,8 @@ function _maske(bytes){let x=_h32(_SCHLUESSEL,2166136261)||1;const out=new Uint8
  for(let i=0;i<bytes.length;i++){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;out[i]=bytes[i]^(x&255);}return out;}
 function verpacke(inhalt){const json=JSON.stringify(inhalt);const pr=_h32(_SCHLUESSEL+json,2166136261).toString(16).padStart(8,'0');
  const roh=new TextEncoder().encode(pr+json);const m=_maske(roh);let bin='';m.forEach(b=>bin+=String.fromCharCode(b));const t=btoa(bin);
- return 'Kraftwerks-Baukasten – Spielstand von '+inhalt.name+' (bitte nicht von Hand ändern)\n'+MARKE+'\n'+t.match(/.{1,76}/g).join('\n');}
-function entpacke(text){const s=text.indexOf(MARKE);if(s<0)throw new Error('keine Spielstand-Datei');
+ return 'Kraftwerks-Baukasten – Arbeitsstand von '+inhalt.name+' (bitte nicht von Hand ändern)\n'+MARKE+'\n'+t.match(/.{1,76}/g).join('\n');}
+function entpacke(text){const s=text.indexOf(MARKE);if(s<0)throw new Error('keine Arbeitsstand-Datei');
  const bin=atob(text.slice(s+MARKE.length).replace(/\s/g,''));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
  const roh=new TextDecoder().decode(_maske(b));const pr=roh.slice(0,8),json=roh.slice(8);
  if(_h32(_SCHLUESSEL+json,2166136261).toString(16).padStart(8,'0')!==pr)throw new Error('Datei wurde verändert');return JSON.parse(json);}
@@ -907,14 +907,14 @@ function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}
 function spielerListe(){try{return JSON.parse(lsGet(SPK+'.spieler')||'[]')}catch(e){return []}}
 function ladeSpieler(name){const t=lsGet(SPK+'.datei.'+name);if(!t)return null;try{return entpacke(t)}catch(e){return null}}
-function speichern(){if(MODUS==='bauen'){if(SP.d)lsSet('kraftwerk-bauen.stand',JSON.stringify({sterne:SP.d.sterne,tutorial:SP.d.tutorial||{}}));return;}if(!SP.name)return;lsSet(SPK+'.datei.'+SP.name,verpacke(SP.d));const l=spielerListe();if(!l.includes(SP.name)){l.push(SP.name);lsSet(SPK+'.spieler',JSON.stringify(l));}}
+function speichern(){if(MODUS!=='voll'){if(SP.d)lsSet('kraftwerk-'+MODUS+'.stand',JSON.stringify({sterne:SP.d.sterne,tutorial:SP.d.tutorial||{}}));return;}if(!SP.name)return;lsSet(SPK+'.datei.'+SP.name,verpacke(SP.d));const l=spielerListe();if(!l.includes(SP.name)){l.push(SP.name);lsSet(SPK+'.spieler',JSON.stringify(l));}}
 function anmelden(name){name=name.trim().slice(0,30);if(!name)return false;SP.name=name;SP.d=ladeSpieler(name)||leererStand(name);
  // alter Stand aus der Zeit vor den Namen geht an den ersten Spieler
  const alt=lsGet('kraftwerk-baukasten-v1');if(alt&&!spielerListe().length){try{const p=JSON.parse(alt);for(const k in p){const q=p[k];SP.d.sterne[k]=q.stars!=null&&!q.mittel?{mittel:q.stars,gebaut:true}:q;}}catch(e){}lsSet('kraftwerk-baukasten-v1.uebernommen',alt);try{localStorage.removeItem('kraftwerk-baukasten-v1')}catch(e){}}
  ['sterne','erfolge','rechnen','zaehler'].forEach(k=>SP.d[k]=SP.d[k]||{});SP.d.gelesen=SP.d.gelesen||[];
  lsSet(SPK+'.zuletzt',name);speichern();return true;}
 function spielerLoeschen(name){lsSet(SPK+'.spieler',JSON.stringify(spielerListe().filter(n=>n!==name)));try{localStorage.removeItem(SPK+'.datei.'+name)}catch(e){}}
-function zusammenfuehren(a,b){ // Spielstand b (Datei) in a übernehmen: jeweils das Bessere
+function zusammenfuehren(a,b){ // Arbeitsstand b (Datei) in a übernehmen: jeweils das Bessere
  for(const l in b.sterne){a.sterne[l]=a.sterne[l]||{};for(const k in b.sterne[l]){const v=b.sterne[l][k];if(typeof v==='number')a.sterne[l][k]=Math.max(a.sterne[l][k]||0,v);else if(v)a.sterne[l][k]=v;}}
  for(const e in b.erfolge)a.erfolge[e]=Math.max(a.erfolge[e]||0,b.erfolge[e]);
  a.gelesen=[...new Set([...(a.gelesen||[]),...(b.gelesen||[])])];
@@ -923,7 +923,7 @@ function zusammenfuehren(a,b){ // Spielstand b (Datei) in a übernehmen: jeweils
 
 // ---- Erfolge vergeben -----------------------------------------------------------
 function erfolgStufe(e,wert){if(!e.stufen)return wert?1:0;if(typeof e.stufen[0]==='string')return wert||0;let s=0;e.stufen.forEach((g,i)=>{if(wert>=g)s=i+1;});return s;}
-function vergib(id,stufe){if(MODUS==='bauen')return;const e=ERFOLGE.find(x=>x.id===id);if(!e||!SP.d)return;const alt=SP.d.erfolge[id]||0;if(stufe<=alt)return;
+function vergib(id,stufe){if(MODUS!=='voll')return;const e=ERFOLGE.find(x=>x.id===id);if(!e||!SP.d)return;const alt=SP.d.erfolge[id]||0;if(stufe<=alt)return;
  SP.d.erfolge[id]=stufe;speichern();toast(e,stufe);if(id!=='sammler')pruefeZaehler();}
 function zaehlerWerte(){const d=SP.d;let gebaut=0,sterne=0,geloest=0,ohne=0,komplett=0;
  for(const l in d.sterne){const s=d.sterne[l];if(s.gebaut||s.leicht||s.mittel||s.schwer)gebaut++;sterne+=s.bau||0;}
@@ -1465,10 +1465,10 @@ const sterneVon=id=>(SP.d&&SP.d.sterne[id])||{};
 const gebaut=id=>{const p=sterneVon(id);return !!(p.gebaut||p.leicht||p.mittel||p.schwer);};
 
 function kopf(extra,mitte){const name=SP.name?`<div class="spname"><span id="spsym">👤</span> ${esc(SP.name)}</div>`:'';
- return `<header class="top">${extra||''}<div class="titel"><div class="brand" id="brand">${MODUS==='bauen'?'KRAFTWERK BAUEN':'KRAFTWERKS-BAUKASTEN'}</div><div class="sub">${S.lvl==null?'Baue Kraftwerke zusammen – und bringe sie zum Laufen!':LEVELS[S.lvl].name}</div></div>${mitte||''}<div class="sp"></div>${name}
+ return `<header class="top">${extra||''}<div class="titel"><div class="brand" id="brand">${{bauen:'KRAFTWERK BAUEN',betreiben:'KRAFTWERK BETREIBEN'}[MODUS]||'KRAFTWERKS-BAUKASTEN'}</div><div class="sub">${S.lvl==null?'Baue Kraftwerke zusammen – und bringe sie zum Laufen!':LEVELS[S.lvl].name}</div></div>${mitte||''}<div class="sp"></div>${name}
  ${S.lvl!=null?'<button class="kn" id="tutbtn">Tutorial</button>':''}${SP.name?`<button class="kn" id="erf">Erfolge ${Object.keys(SP.d.erfolge).length}</button>`:''}<button class="kn" id="hilfe">Hilfe</button></header>`;}
 function kopfKnoepfe(){const b=$('#brand');if(b)b.onclick=titelKlick;const h=$('#hilfe');if(h)h.onclick=()=>hilfe(0);const e=$('#erf');if(e)e.onclick=()=>erfolgeFenster();const ps=$('#spsym');if(ps)ps.onclick=personKlick;const t=$('#tutbtn');if(t)t.onclick=()=>tutorial(S.phase==='build'||S.phase==='quiz1'?'bau':S.phase==='rechnen'?'rechnen':'betrieb');}
-function titelKlick(){if(MODUS==='bauen')return;titelKlicks++;if(titelKlicks<GEHEIM_KLICKS)return;titelKlicks=0;alleSichtbar=!alleSichtbar;
+function titelKlick(){if(MODUS!=='voll')return;titelKlicks++;if(titelKlicks<GEHEIM_KLICKS)return;titelKlicks=0;alleSichtbar=!alleSichtbar;
  infoToast(alleSichtbar?'<b>Alle Kraftwerke sind jetzt sichtbar.</b>':'<b>Nur noch die freigegebenen Kraftwerke sind sichtbar.</b>');if(S.lvl==null&&SP.name)home();}
 // Easter Egg zum Testen: 14 Klicks auf 👤 neben dem Namen schalten den nächsten Schritt frei
 let personKlicks=0;
@@ -1483,19 +1483,19 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 // ------------------------------------------------ STARTBILD (Anmeldung)
 function startbild(){S.lvl=null;document.body.dataset.view='home';const l=spielerListe();
- $('#app').innerHTML=kopf()+`<main class="home"><div class="anmeldung kachel" style="--c:#1f5fbf"><h2>Wer spielt?</h2>
+ $('#app').innerHTML=kopf()+`<main class="home"><div class="anmeldung kachel" style="--c:#1f5fbf"><h2>Anmelden</h2>
  <p class="lead">Gib deinen Namen ein (er muss nicht echt sein). Unter diesem Namen werden deine Sterne, Rechenaufgaben und Erfolge in diesem Browser gespeichert.</p>
  <form id="anm"><input id="nm" maxlength="30" placeholder="Dein Name" autocomplete="off"><button class="primary">Los geht's →</button></form>
- ${l.length?`<p class="matt">… oder weiterspielen als:</p><div class="spieler">${l.map(n=>`<button class="kn" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
- <p class="matt">Von einem anderen Gerät? <label class="link">Spielstand-Datei laden<input type="file" id="datei" accept=".txt,text/plain" hidden></label></p><div id="amsg"></div></div>
- <div class="hinweis kachel" style="--c:#b7950b"><b>Lernspiel</b><br>${HINWEIS_LERNSPIEL}</div><p class="foot">${URHEBER}</p></main>`;
+ ${l.length?`<p class="matt">… oder weitermachen als:</p><div class="spieler">${l.map(n=>`<button class="kn" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+ <p class="matt">Von einem anderen Gerät? <label class="link">Arbeitsstand-Datei laden<input type="file" id="datei" accept=".txt,text/plain" hidden></label></p><div id="amsg"></div></div>
+ <div class="hinweis kachel" style="--c:#b7950b"><b>Hinweis</b><br>${HINWEIS_LERNSPIEL}</div><p class="foot">${URHEBER}</p></main>`;
  kopfKnoepfe();const nm=$('#nm');nm.focus();
  $('#anm').onsubmit=e=>{e.preventDefault();if(!nm.value.trim()){$('#amsg').innerHTML='<p class="warn">Bitte gib einen Namen ein.</p>';return;}anmelden(nm.value);nachAnmeldung();};
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{anmelden(b.dataset.n);nachAnmeldung();});
  $('#datei').onchange=e=>dateiLaden(e.target.files[0],true);}
 function nachAnmeldung(){S.stufe=SP.d.stufe||'mittel';pruefeZaehler();home();}
 function dateiLaden(f,neu){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=entpacke(r.result);
-  if(neu||!SP.name){anmelden(d.name);}SP.d=zusammenfuehren(SP.d,d);speichern();infoToast('<b>Spielstand geladen</b><br>'+esc(d.name));nachAnmeldung();}
+  if(neu||!SP.name){anmelden(d.name);}SP.d=zusammenfuehren(SP.d,d);speichern();infoToast('<b>Arbeitsstand geladen</b><br>'+esc(d.name));nachAnmeldung();}
  catch(x){const t='Die Datei konnte nicht gelesen werden ('+x.message+').';if($('#amsg'))$('#amsg').innerHTML='<p class="warn">'+t+'</p>';else infoToast(t);}};r.readAsText(f);}
 
 // ------------------------------------------------ ÜBERSICHT
@@ -1504,8 +1504,8 @@ function home(){if(!SP.name){startbild();return;}S.lvl=null;document.body.datase
  <div class="grid">${sichtbar().map(L=>{const i=LEVELS.indexOf(L),p=sterneVon(L.id),A=aufgabenFuer(L),r=(SP.d.rechnen[L.id])||{},n=A.filter(a=>r[a.id]&&r[a.id].geloest).length;
   return `<button class="lcard kachel" style="--c:${L.color}" data-i="${i}"><div class="em">${L.emoji}</div><div class="ln">${L.name}</div><div class="ls">${L.slots.length} Komponenten · ${L.params.length} Parameter · ${A.length} Aufgaben</div>
  <div class="st ${gebaut(L.id)?'fertig':''}">${gebaut(L.id)?sterneZeile(p):'noch nicht gebaut'}</div><div class="st">${A.length?`Rechnen: ${n} / ${A.length} gelöst`:''}</div></button>`}).join('')}</div>
- <div class="hinweis kachel" style="--c:#b7950b"><b>Lernspiel</b><br>${HINWEIS_LERNSPIEL}</div>
- <p class="foot">${URHEBER} · <button class="link" id="wechsel">Spieler wechseln</button></p></main>`;
+ <div class="hinweis kachel" style="--c:#b7950b"><b>Hinweis</b><br>${HINWEIS_LERNSPIEL}</div>
+ <p class="foot">${URHEBER} · <button class="link" id="wechsel">Namen wechseln</button></p></main>`;
  kopfKnoepfe();document.querySelectorAll('.lcard').forEach(b=>b.onclick=()=>openLevel(+b.dataset.i));$('#wechsel').onclick=()=>{SP.name=null;SP.d=null;startbild();};}
 
 // ---- Stufen (Einstellungen in texte.js: STUFEN) ----
@@ -1535,7 +1535,7 @@ const LEGEND=[['steam','Dampf'],['water','Wasser'],['cool','Kühlwasser'],['hot'
 function legendHTML(L){const used=new Set(L.pipes.map(p=>p[0]==='primary'?'hot':p[0]));return `<div class="legend">${LEGEND.filter(l=>used.has(l[0])).map(l=>`<span><i class="pipe-sw ${l[0]}"></i>${l[1]}</span>`).join('')}</div>`;}
 
 function renderLevel(){const L=LEVELS[S.lvl],ok=frei();
- $('#app').innerHTML=kopf('',MODUS==='bauen'?'':`<nav class="tabs"><button class="kn ${S.phase==='build'||S.phase==='quiz1'?'on':''}" id="tb1">1 · Bauen</button><button class="kn ${S.phase==='run'||S.phase==='quiz2'?'on':''} ${ok?'':'gesperrt'}" id="tb2">2 · Betreiben ${ok?'':'🔒'}</button><button class="kn ${S.phase==='rechnen'?'on':''} ${ok?'':'gesperrt'}" id="tb3">3 · Rechnen ${ok?'':'🔒'}</button></nav>`)+`<div class="farbbalken" style="background:${L.color}"></div>
+ $('#app').innerHTML=kopf('',MODUS!=='voll'?'':`<nav class="tabs"><button class="kn ${S.phase==='build'||S.phase==='quiz1'?'on':''}" id="tb1">1 · Bauen</button><button class="kn ${S.phase==='run'||S.phase==='quiz2'?'on':''} ${ok?'':'gesperrt'}" id="tb2">2 · Betreiben ${ok?'':'🔒'}</button><button class="kn ${S.phase==='rechnen'?'on':''} ${ok?'':'gesperrt'}" id="tb3">3 · Rechnen ${ok?'':'🔒'}</button></nav>`)+`<div class="farbbalken" style="background:${L.color}"></div>
  <div id="body"></div>`;kopfKnoepfe();
  if($('#tb1'))$('#tb1').onclick=()=>{S.phase=done()&&!S.quizBau&&S.quiz?'quiz1':'build';renderLevel();};
  if($('#tb2')){$('#tb2').onclick=()=>{if(frei()){S.phase='run';renderLevel();}else gesperrt();};$('#tb3').onclick=()=>{if(frei()){S.phase='rechnen';renderLevel();}else gesperrt();};}
@@ -1683,12 +1683,12 @@ function erfolgeFenster(){const m=modal();const d=SP.d,w=zaehlerWerte();
  const sicht=ERFOLGE.filter(e=>!e.lvl||sichtbar().some(L=>L.id===e.lvl));
  m.innerHTML=`<div class="mbox kachel breit" style="--c:#f5c542"><div class="mkopf"><b>Erfolge von ${esc(SP.name)} · ${Object.keys(d.erfolge).length} von ${ERFOLGE.length}</b><button class="kn" id="mzu">Schließen</button></div>
  <div class="egrid">${sicht.filter(e=>e.art!=='pech').map(karte).join('')}</div><h4>Zweifelhafte Ehren</h4><div class="egrid">${sicht.filter(e=>e.art==='pech').map(karte).join('')}</div>
- <div class="refbox"><button class="kn" id="dl">⬇ Spielstand herunterladen</button><label class="kn">⬆ Spielstand laden<input type="file" id="ul" accept=".txt,text/plain" hidden></label><button class="kn" id="sw">Spieler wechseln</button></div>
- <p class="small">Der Spielstand wird automatisch in diesem Browser gespeichert. Mit der Datei kannst du ihn auf ein anderes Gerät mitnehmen; beim Laden wird jeweils das Bessere übernommen.</p></div>`;
+ <div class="refbox"><button class="kn" id="dl">⬇ Arbeitsstand herunterladen</button><label class="kn">⬆ Arbeitsstand laden<input type="file" id="ul" accept=".txt,text/plain" hidden></label><button class="kn" id="sw">Namen wechseln</button></div>
+ <p class="small">Der Arbeitsstand wird automatisch in diesem Browser gespeichert. Mit der Datei kannst du ihn auf ein anderes Gerät mitnehmen; beim Laden wird jeweils das Bessere übernommen.</p></div>`;
  $('#mzu').onclick=()=>m.style.display='none';$('#sw').onclick=()=>{m.style.display='none';SP.name=null;SP.d=null;startbild();};
  $('#dl').onclick=async()=>{const name='Kraftwerks-Baukasten_'+SP.name.replace(/[^\wäöüÄÖÜß-]/g,'_')+'.txt',text=verpacke(SP.d);
   try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;      // auf claude.ai nur über diese Schnittstelle
-   if(dl){await dl.save({filename:name,data:text});return;}}catch(x){infoToast('Spielstand wurde nicht gespeichert.');return;}
+   if(dl){await dl.save({filename:name,data:text});return;}}catch(x){infoToast('Arbeitsstand wurde nicht gespeichert.');return;}
   try{const b=new Blob([text],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(x){infoToast('Herunterladen ist hier nicht möglich.');}};
  $('#ul').onchange=e=>{m.style.display='none';dateiLaden(e.target.files[0],false);};}
 

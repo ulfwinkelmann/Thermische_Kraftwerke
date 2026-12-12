@@ -1347,8 +1347,8 @@ function renderQuiz(L){const Q=S.quiz,n=Q.z.length;
 // ---- Experimente im Betrieb ----
 function expZustand(L){S.exp=S.exp&&S.exp.lvl===L.id?S.exp:{lvl:L.id,k:0,an:{},z:{},fertig:{}};return S.exp;}
 function renderExperiment(L){const box=$('#exp');if(!box)return;const hatFragen=fragenFuer(L,'betrieb').length>0;
- box.innerHTML=`<h3>Weiter</h3><p class="small">Probiere die Regler frei aus und beobachte Kennwerte und Diagramme.</p>${hatFragen?'<button class="primary weiter" id="zuq2">Abschlussfragen zum Betrieb →</button>':''}<button class="${hatFragen?'ghost':'primary'} weiter" id="zu3">Weiter zu 3 · Rechnen →</button>`;
- if($('#zuq2'))$('#zuq2').onclick=()=>{quizStart(L,'betrieb');S.phase='quiz2';renderLevel();};$('#zu3').onclick=()=>{S.phase='rechnen';renderLevel();};}
+ box.innerHTML=`<h3>Weiter</h3><p class="small">Probiere die Regler frei aus und beobachte Kennwerte und Diagramme.</p>${hatFragen?'<button class="primary weiter" id="zuq2">Abschlussfragen zum Betrieb →</button>':''}${MODUS==='voll'?`<button class="${hatFragen?'ghost':'primary'} weiter" id="zu3">Weiter zu 3 · Rechnen →</button>`:''}`;
+ if($('#zuq2'))$('#zuq2').onclick=()=>{quizStart(L,'betrieb');S.phase='quiz2';renderLevel();};if($('#zu3'))$('#zu3').onclick=()=>{S.phase='rechnen';renderLevel();};}
 function experimentBeobachten(L,R){}
 // ===== tutorial.js =====
 // ===================== TUTORIAL (wie in der Schaltzentrale: Bereich hervorheben, kurz erklären) =====================
