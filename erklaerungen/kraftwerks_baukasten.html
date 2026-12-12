@@ -201,7 +201,7 @@ Promise.all([window.TK_SICHT,window.TK_STAND]).then(function(v){var s=v[0],aus=!
   document.querySelectorAll('h2.kap').forEach(function(h){var e=h.nextElementSibling,teil=[],karten=0,offen=0;while(e&&!(e.matches&&e.matches('h2.kap'))){teil.push(e);if(e.matches('.card[id^="ab"]')){karten++;if(!e.classList.contains('tk-weg'))offen++;}e=e.nextElementSibling;}
    if(karten&&!offen){weg(h);teil.forEach(weg);document.querySelectorAll('.kn a[href="#'+h.id+'"]').forEach(weg);}});}
  };
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();});})();</script></head><body><div class="sn"><a class="home" href="../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg" title="Kapitel 1: Aufbau des Kraftwerks"><span class="kl">K1</span><a class="abn" href="ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg" title="Kapitel 2: Grundlagen der Thermodynamik"><span class="kl">K2</span><a class="abn" href="ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg" title="Kapitel 3: Diagramme zur Prozessanalyse"><span class="kl">K3</span><a class="abn" href="ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="ab7.html" title="AB 7: Technische Arbeit und Wirkungsgrad aus dem T-s-Diagramm">7</a><a class="abn" href="ab8.html" title="AB 8: Mehr Strom aus derselben Kohle">8</a></span><span class="kg" title="Kapitel 4: Wirkungsgrad in der Praxis"><span class="kl">K4</span><a class="abn" href="ab9.html" title="AB 9: Vom Brennstoff zur Steckdose">9</a><a class="abn" href="ab10.html" title="AB 10: Kraftwerke in der Region">10</a></span><span class="kg" title="Kapitel 5: Umwelt und Bewertung"><span class="kl">K5</span><a class="abn" href="ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div><header class="abh"><div class="k">Kapitel 6 · freiwillig · passt zu AB 10</div><h1>Kraftwerks-Baukasten</h1><div class="frei"><b>Bauen, betreiben, rechnen.</b> Bauen Sie ein Kraftwerk aus seinen Komponenten zusammen, nehmen Sie es in Betrieb und verändern Sie Druck, Temperatur, Kühlwasser oder Brennstoff: Wirkungsgrad, Leistung, Brennstoffbedarf und CO₂-Ausstoß rechnen live mit. Zum Schluss lösen Sie Rechenaufgaben wie auf den Arbeitsblättern – auch mit den Werten Ihres eigenen Kraftwerks. Ihr Spielstand bleibt in diesem Browser gespeichert.</div></header><div id="app"></div><div class="fn"><a href="zusatz.html">← Zusatzmaterial</a><a href="../index.html">Übersicht</a><a href="ab10.html">AB 10: Kraftwerke in der Region →</a></div><footer>Lernspiel: Manches ist vereinfacht dargestellt (z. B. Dampfkraftprozess ohne Speisewasservorwärmung).<br><small>Erstellt von Dr.-Ing. Ulf Winkelmann mit Claude Opus 5.5</small></footer>
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();});})();</script></head><body><div class="sn"><a class="home" href="../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg" title="Kapitel 1: Aufbau des Kraftwerks"><span class="kl">K1</span><a class="abn" href="ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg" title="Kapitel 2: Grundlagen der Thermodynamik"><span class="kl">K2</span><a class="abn" href="ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg" title="Kapitel 3: Diagramme zur Prozessanalyse"><span class="kl">K3</span><a class="abn" href="ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn" href="ab7.html" title="AB 7: Technische Arbeit und Wirkungsgrad aus dem T-s-Diagramm">7</a><a class="abn" href="ab8.html" title="AB 8: Mehr Strom aus derselben Kohle">8</a></span><span class="kg" title="Kapitel 4: Wirkungsgrad in der Praxis"><span class="kl">K4</span><a class="abn" href="ab9.html" title="AB 9: Vom Brennstoff zur Steckdose">9</a><a class="abn" href="ab10.html" title="AB 10: Kraftwerke in der Region">10</a></span><span class="kg" title="Kapitel 5: Umwelt und Bewertung"><span class="kl">K5</span><a class="abn" href="ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn on" href="zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div><header class="abh"><div class="k">Kapitel 6 · freiwillig · passt zu AB 10</div><h1>Kraftwerks-Baukasten</h1><div class="frei"><b>Bauen, betreiben, rechnen.</b> Bauen Sie ein Kraftwerk aus seinen Komponenten zusammen, nehmen Sie es in Betrieb und verändern Sie Druck, Temperatur, Kühlwasser oder Brennstoff: Wirkungsgrad, Leistung, Brennstoffbedarf und CO₂-Ausstoß rechnen live mit. Zum Schluss lösen Sie Rechenaufgaben wie auf den Arbeitsblättern – auch mit den Werten Ihres eigenen Kraftwerks. Ihr Arbeitsstand bleibt in diesem Browser gespeichert.</div></header><div id="app"></div><div class="fn"><a href="zusatz.html">← Zusatzmaterial</a><a href="../index.html">Übersicht</a><a href="ab10.html">AB 10: Kraftwerke in der Region →</a></div><footer>Vereinfachtes Modell (z. B. Dampfkraftprozess ohne Speisewasservorwärmung).<br><small>Erstellt von Dr.-Ing. Ulf Winkelmann mit Claude Opus 5.5</small></footer>
 <script>
 // ===== texte.js =====
 // ===================== TEXTE (ohne Programmierkenntnisse änderbar) =====================
@@ -210,7 +210,7 @@ const VERSION='202610301056';   // wird von bauen.py gesetzt (JJJJMMTTHHMM)
 const URHEBER='Erstellt von Dr.-Ing. Ulf Winkelmann mit Claude Opus 5.5 von Anthropic';
 const KONTAKT_MAIL='u.winkelmann@hvk-bochum.de';
 const KONTAKT_LINKEDIN='https://www.linkedin.com/in/ulfwinkelmann/';
-const HINWEIS_LERNSPIEL='Der Kraftwerks-Baukasten ist ein Lernspiel, aber eben auch ein Spiel: Manches ist vereinfacht oder anders dargestellt als in der Wirklichkeit. Prüfe Zahlen und Aussagen aus dem Spiel an anderen Quellen nach, bevor du sie weiterverwendest.';
+const HINWEIS_LERNSPIEL='Der Kraftwerks-Baukasten ist ein vereinfachtes Modell: Manches ist anders dargestellt als in der Wirklichkeit. Prüfe Zahlen und Aussagen aus dem Baukasten an anderen Quellen nach, bevor du sie weiterverwendest.';
 
 // Welche Kraftwerke auf der Startseite zu sehen sind. Ein 14-facher Klick auf den Titel „KRAFTWERKS-BAUKASTEN“
 // blendet alle ein (und mit weiteren 14 Klicks wieder aus) – nur bis zum Neuladen der Seite.
@@ -245,14 +245,14 @@ const HILFE=[
   <tr><td>ⓘ an einem Diagramm</td><td>erklärt, wie man das Diagramm liest</td></tr>
   <tr><td>Prüfen / Enter</td><td>prüft deine Ergebnisse in Schritt 3; richtige Teile werden grün</td></tr>
   <tr><td>💡 Tipp</td><td>zeigt die nötige Formel (dann gibt es keinen ★ für „ohne Tipp“)</td></tr>
-  <tr><td>Spielstand herunterladen</td><td>im Fenster „Erfolge“: nimmt deinen Spielstand als Datei auf ein anderes Gerät mit</td></tr>
+  <tr><td>Arbeitsstand herunterladen</td><td>im Fenster „Erfolge“: nimmt deinen Arbeitsstand als Datei auf ein anderes Gerät mit</td></tr>
   <tr><td>Esc</td><td>schließt ein Fenster</td></tr></table>`},
  {name:'Diagramme',text:`<p><b>Zustandsdiagramme</b> (T-s, h-s/Mollier, p-v, h-T): Beim Kohle- und Kernkraftwerk kannst du oben rechts am Diagramm umschalten. <b>T-s-Diagramm:</b> Nach rechts die spezifische Entropie s, nach oben die Temperatur T. Unter der grauen Glockenkurve liegt das Nassdampfgebiet (Wasser und Dampf gemischt). Die vom Kreisprozess umschlossene Fläche entspricht der gewonnenen Arbeit je kg, die Fläche unter der Wärmezufuhr der zugeführten Wärme. Je höher die Wärme zugeführt und je tiefer sie abgegeben wird, desto besser der Wirkungsgrad. <b>h-s-Diagramm (Mollier):</b> Senkrechte Strecken sind Arbeit bzw. Wärme je kg – so liest man die Turbinenarbeit direkt ab. <b>p-v-Diagramm:</b> zeigt Druck und Volumen (logarithmisch), etwa die riesige Volumenzunahme beim Verdampfen. <b>h-T-Diagramm:</b> zeigt, bei welcher Temperatur wie viel Enthalpie zugeführt wird.</p>
   <p><b>Energiefluss:</b> Links steht die eingesetzte Energie (100 %). Rote Balken sind Verluste, grüne Balken der nutzbare Strom.</p>
   <p><b>Kennlinien:</b> Der rote Punkt zeigt immer den aktuellen Betriebspunkt.</p>`},
  {name:'Hinweis',text:()=>`<p>${HINWEIS_LERNSPIEL}</p>
   <p>Vereinfachungen u. a.: Dampfkraftprozess ohne Speisewasservorwärmung, Wasserdampf-Stoffwerte aus Dampftafeln interpoliert, Gasturbine mit konstanter Wärmekapazität, Wirkungsgrade von Wasserturbinen und Windrotor als typische Kennlinien, PV-Modul als Ein-Dioden-Modell.</p>
-  <p>Der Spielstand wird in diesem Browser gespeichert (absichtlich nicht lesbar). Über „Erfolge“ lässt er sich als Datei herunterladen und auf einem anderen Gerät wieder laden.</p><p>Die Rechenaufgaben orientieren sich an den Arbeitsblättern „Energieumwandlung“ (Stromtag, zdi-Zentrum IST.Bochum.NRW) und an Klausuraufgaben des Technikunterrichts.</p>
+  <p>Der Arbeitsstand wird in diesem Browser gespeichert (absichtlich nicht lesbar). Über „Erfolge“ lässt er sich als Datei herunterladen und auf einem anderen Gerät wieder laden.</p><p>Die Rechenaufgaben orientieren sich an den Arbeitsblättern „Energieumwandlung“ (Stromtag, zdi-Zentrum IST.Bochum.NRW) und an Klausuraufgaben des Technikunterrichts.</p>
   <p>${URHEBER}.<br>Kontakt: ${KONTAKT_MAIL}<br>LinkedIn: <a href="${KONTAKT_LINKEDIN}" target="_blank" rel="noopener">${KONTAKT_LINKEDIN}</a></p>
   <p class="matt">Version ${VERSION}</p>`}
 ];
@@ -849,10 +849,10 @@ const LEVELS=[
 
 // ===== spieler.js =====
 // ===================== SPIELER, SPIELSTAND, ERFOLGE =====================
-// Jeder Spieler hat einen eigenen Spielstand im localStorage dieses Browsers:
+// Jeder Spieler hat einen eigenen Arbeitsstand im localStorage dieses Browsers:
 //   kraftwerk-baukasten.spieler        Liste der Namen
-//   kraftwerk-baukasten.datei.<Name>   Spielstand, absichtlich nicht lesbar (wie in der Schaltzentrale)
-// Über „Spielstand herunterladen“ / „Spielstand laden“ wandert er als Datei auf ein anderes Gerät.
+//   kraftwerk-baukasten.datei.<Name>   Arbeitsstand, absichtlich nicht lesbar (wie in der Schaltzentrale)
+// Über „Arbeitsstand herunterladen“ / „Arbeitsstand laden“ wandert er als Datei auf ein anderes Gerät.
 const SPK='kraftwerk-baukasten';
 const MARKE='KRAFTWERKS-BAUKASTEN-SPIELSTAND-1';
 const _SCHLUESSEL='HvK-Bochum-Kraftwerke-2026';
@@ -900,8 +900,8 @@ function _maske(bytes){let x=_h32(_SCHLUESSEL,2166136261)||1;const out=new Uint8
  for(let i=0;i<bytes.length;i++){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;out[i]=bytes[i]^(x&255);}return out;}
 function verpacke(inhalt){const json=JSON.stringify(inhalt);const pr=_h32(_SCHLUESSEL+json,2166136261).toString(16).padStart(8,'0');
  const roh=new TextEncoder().encode(pr+json);const m=_maske(roh);let bin='';m.forEach(b=>bin+=String.fromCharCode(b));const t=btoa(bin);
- return 'Kraftwerks-Baukasten – Spielstand von '+inhalt.name+' (bitte nicht von Hand ändern)\n'+MARKE+'\n'+t.match(/.{1,76}/g).join('\n');}
-function entpacke(text){const s=text.indexOf(MARKE);if(s<0)throw new Error('keine Spielstand-Datei');
+ return 'Kraftwerks-Baukasten – Arbeitsstand von '+inhalt.name+' (bitte nicht von Hand ändern)\n'+MARKE+'\n'+t.match(/.{1,76}/g).join('\n');}
+function entpacke(text){const s=text.indexOf(MARKE);if(s<0)throw new Error('keine Arbeitsstand-Datei');
  const bin=atob(text.slice(s+MARKE.length).replace(/\s/g,''));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);
  const roh=new TextDecoder().decode(_maske(b));const pr=roh.slice(0,8),json=roh.slice(8);
  if(_h32(_SCHLUESSEL+json,2166136261).toString(16).padStart(8,'0')!==pr)throw new Error('Datei wurde verändert');return JSON.parse(json);}
@@ -920,7 +920,7 @@ function anmelden(name){name=name.trim().slice(0,30);if(!name)return false;SP.na
  ['sterne','erfolge','rechnen','zaehler'].forEach(k=>SP.d[k]=SP.d[k]||{});SP.d.gelesen=SP.d.gelesen||[];
  lsSet(SPK+'.zuletzt',name);speichern();return true;}
 function spielerLoeschen(name){lsSet(SPK+'.spieler',JSON.stringify(spielerListe().filter(n=>n!==name)));try{localStorage.removeItem(SPK+'.datei.'+name)}catch(e){}}
-function zusammenfuehren(a,b){ // Spielstand b (Datei) in a übernehmen: jeweils das Bessere
+function zusammenfuehren(a,b){ // Arbeitsstand b (Datei) in a übernehmen: jeweils das Bessere
  for(const l in b.sterne){a.sterne[l]=a.sterne[l]||{};for(const k in b.sterne[l]){const v=b.sterne[l][k];if(typeof v==='number')a.sterne[l][k]=Math.max(a.sterne[l][k]||0,v);else if(v)a.sterne[l][k]=v;}}
  for(const e in b.erfolge)a.erfolge[e]=Math.max(a.erfolge[e]||0,b.erfolge[e]);
  a.gelesen=[...new Set([...(a.gelesen||[]),...(b.gelesen||[])])];
@@ -1473,19 +1473,19 @@ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 
 // ------------------------------------------------ STARTBILD (Anmeldung)
 function startbild(){S.lvl=null;document.body.dataset.view='home';const l=spielerListe();
- $('#app').innerHTML=kopf()+`<main class="home"><div class="anmeldung kachel" style="--c:#1f5fbf"><h2>Wer spielt?</h2>
+ $('#app').innerHTML=kopf()+`<main class="home"><div class="anmeldung kachel" style="--c:#1f5fbf"><h2>Anmelden</h2>
  <p class="lead">Gib deinen Namen ein (er muss nicht echt sein). Unter diesem Namen werden deine Sterne, Rechenaufgaben und Erfolge in diesem Browser gespeichert.</p>
  <form id="anm"><input id="nm" maxlength="30" placeholder="Dein Name" autocomplete="off"><button class="primary">Los geht's →</button></form>
- ${l.length?`<p class="matt">… oder weiterspielen als:</p><div class="spieler">${l.map(n=>`<button class="kn" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
- <p class="matt">Von einem anderen Gerät? <label class="link">Spielstand-Datei laden<input type="file" id="datei" accept=".txt,text/plain" hidden></label></p><div id="amsg"></div></div>
- <div class="hinweis kachel" style="--c:#b7950b"><b>Lernspiel</b><br>${HINWEIS_LERNSPIEL}</div><p class="foot">${URHEBER}</p></main>`;
+ ${l.length?`<p class="matt">… oder weitermachen als:</p><div class="spieler">${l.map(n=>`<button class="kn" data-n="${esc(n)}">${esc(n)}</button>`).join('')}</div>`:''}
+ <p class="matt">Von einem anderen Gerät? <label class="link">Arbeitsstand-Datei laden<input type="file" id="datei" accept=".txt,text/plain" hidden></label></p><div id="amsg"></div></div>
+ <div class="hinweis kachel" style="--c:#b7950b"><b>Hinweis</b><br>${HINWEIS_LERNSPIEL}</div><p class="foot">${URHEBER}</p></main>`;
  kopfKnoepfe();const nm=$('#nm');nm.focus();
  $('#anm').onsubmit=e=>{e.preventDefault();if(!nm.value.trim()){$('#amsg').innerHTML='<p class="warn">Bitte gib einen Namen ein.</p>';return;}anmelden(nm.value);nachAnmeldung();};
  document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{anmelden(b.dataset.n);nachAnmeldung();});
  $('#datei').onchange=e=>dateiLaden(e.target.files[0],true);}
 function nachAnmeldung(){S.stufe=SP.d.stufe||'mittel';pruefeZaehler();home();}
 function dateiLaden(f,neu){if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=entpacke(r.result);
-  if(neu||!SP.name){anmelden(d.name);}SP.d=zusammenfuehren(SP.d,d);speichern();infoToast('<b>Spielstand geladen</b><br>'+esc(d.name));nachAnmeldung();}
+  if(neu||!SP.name){anmelden(d.name);}SP.d=zusammenfuehren(SP.d,d);speichern();infoToast('<b>Arbeitsstand geladen</b><br>'+esc(d.name));nachAnmeldung();}
  catch(x){const t='Die Datei konnte nicht gelesen werden ('+x.message+').';if($('#amsg'))$('#amsg').innerHTML='<p class="warn">'+t+'</p>';else infoToast(t);}};r.readAsText(f);}
 
 // ------------------------------------------------ ÜBERSICHT
@@ -1494,8 +1494,8 @@ function home(){if(!SP.name){startbild();return;}S.lvl=null;document.body.datase
  <div class="grid">${sichtbar().map(L=>{const i=LEVELS.indexOf(L),p=sterneVon(L.id),A=aufgabenFuer(L),r=(SP.d.rechnen[L.id])||{},n=A.filter(a=>r[a.id]&&r[a.id].geloest).length;
   return `<button class="lcard kachel" style="--c:${L.color}" data-i="${i}"><div class="em">${L.emoji}</div><div class="ln">${L.name}</div><div class="ls">${L.slots.length} Komponenten · ${L.params.length} Parameter · ${A.length} Aufgaben</div>
  <div class="st ${gebaut(L.id)?'fertig':''}">${gebaut(L.id)?sterneZeile(p):'noch nicht gebaut'}</div><div class="st">${A.length?`Rechnen: ${n} / ${A.length} gelöst`:''}</div></button>`}).join('')}</div>
- <div class="hinweis kachel" style="--c:#b7950b"><b>Lernspiel</b><br>${HINWEIS_LERNSPIEL}</div>
- <p class="foot">${URHEBER} · <button class="link" id="wechsel">Spieler wechseln</button></p></main>`;
+ <div class="hinweis kachel" style="--c:#b7950b"><b>Hinweis</b><br>${HINWEIS_LERNSPIEL}</div>
+ <p class="foot">${URHEBER} · <button class="link" id="wechsel">Namen wechseln</button></p></main>`;
  kopfKnoepfe();document.querySelectorAll('.lcard').forEach(b=>b.onclick=()=>openLevel(+b.dataset.i));$('#wechsel').onclick=()=>{SP.name=null;SP.d=null;startbild();};}
 
 // ---- Stufen (Einstellungen in texte.js: STUFEN) ----
@@ -1673,12 +1673,12 @@ function erfolgeFenster(){const m=modal();const d=SP.d,w=zaehlerWerte();
  const sicht=ERFOLGE.filter(e=>!e.lvl||sichtbar().some(L=>L.id===e.lvl));
  m.innerHTML=`<div class="mbox kachel breit" style="--c:#f5c542"><div class="mkopf"><b>Erfolge von ${esc(SP.name)} · ${Object.keys(d.erfolge).length} von ${ERFOLGE.length}</b><button class="kn" id="mzu">Schließen</button></div>
  <div class="egrid">${sicht.filter(e=>e.art!=='pech').map(karte).join('')}</div><h4>Zweifelhafte Ehren</h4><div class="egrid">${sicht.filter(e=>e.art==='pech').map(karte).join('')}</div>
- <div class="refbox"><button class="kn" id="dl">⬇ Spielstand herunterladen</button><label class="kn">⬆ Spielstand laden<input type="file" id="ul" accept=".txt,text/plain" hidden></label><button class="kn" id="sw">Spieler wechseln</button></div>
- <p class="small">Der Spielstand wird automatisch in diesem Browser gespeichert. Mit der Datei kannst du ihn auf ein anderes Gerät mitnehmen; beim Laden wird jeweils das Bessere übernommen.</p></div>`;
+ <div class="refbox"><button class="kn" id="dl">⬇ Arbeitsstand herunterladen</button><label class="kn">⬆ Arbeitsstand laden<input type="file" id="ul" accept=".txt,text/plain" hidden></label><button class="kn" id="sw">Namen wechseln</button></div>
+ <p class="small">Der Arbeitsstand wird automatisch in diesem Browser gespeichert. Mit der Datei kannst du ihn auf ein anderes Gerät mitnehmen; beim Laden wird jeweils das Bessere übernommen.</p></div>`;
  $('#mzu').onclick=()=>m.style.display='none';$('#sw').onclick=()=>{m.style.display='none';SP.name=null;SP.d=null;startbild();};
  $('#dl').onclick=async()=>{const name='Kraftwerks-Baukasten_'+SP.name.replace(/[^\wäöüÄÖÜß-]/g,'_')+'.txt',text=verpacke(SP.d);
   try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;      // auf claude.ai nur über diese Schnittstelle
-   if(dl){await dl.save({filename:name,data:text});return;}}catch(x){infoToast('Spielstand wurde nicht gespeichert.');return;}
+   if(dl){await dl.save({filename:name,data:text});return;}}catch(x){infoToast('Arbeitsstand wurde nicht gespeichert.');return;}
   try{const b=new Blob([text],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();}catch(x){infoToast('Herunterladen ist hier nicht möglich.');}};
  $('#ul').onchange=e=>{m.style.display='none';dateiLaden(e.target.files[0],false);};}
 
