@@ -1,5 +1,5 @@
 <?php
-/* Passwortabfrage für geschützte Bereiche (Kraftwerke, Schaltzentrale).
+/* Passwortabfrage für geschützte Bereiche (Kraftwerke, Schaltzentrale, Photovoltaik).
    Die .htaccess im Bereichsordner leitet ohne passendes Cookie hierher (?b=bereich&ziel=pfad). */
 require __DIR__ . '/api.php';   // Funktionen und Konstanten, ohne die JSON-Schnittstelle auszuführen
 header('Cache-Control: no-store');

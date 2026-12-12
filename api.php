@@ -4,7 +4,7 @@
    - zugang.php      Name + Passwort-Hash der Lehrkraft (beim ersten Einrichten angelegt)
    - sitzungen.php   Anmeldungen (Hash des Tokens + Ablauf)
    - fehlversuche.php Bremse gegen Durchprobieren
-   - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale) + Cookie-Token
+   - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale, Photovoltaik) + Cookie-Token
    - stand.json      öffentlich lesbar, von den Seiten gelesen:
                      modus{n: gesperrt|papier|digital|beides}, erkl{n: bool}, sicht{n: bool}, digital{n: bool}, loes{n: bool},
                      ausblenden (bool: nicht sichtbare ABs ganz ausblenden statt ausgrauen)
@@ -49,6 +49,7 @@ function bereich_liste() {
   return [
     'kraftwerke' => ['name' => 'Thermische Kraftwerke', 'ordner' => __DIR__, 'url' => wurzel_pfad() . '/' . eigener_ordner()],
     'schaltzentrale' => ['name' => 'Schaltzentrale', 'ordner' => dirname(__DIR__) . '/schaltzentrale', 'url' => wurzel_pfad() . '/schaltzentrale'],
+    'photovoltaik' => ['name' => 'Photovoltaik', 'ordner' => dirname(__DIR__) . '/photovoltaik', 'url' => wurzel_pfad() . '/photovoltaik'],
   ];
 }
 function bereich_cookie_setzen($id, $token, $ablauf) {
