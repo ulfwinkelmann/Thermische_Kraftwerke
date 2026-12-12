@@ -13,8 +13,19 @@ Ausnahme AB 8 (11.12.2026, von Ulf freigegeben): Eingabebereich, Prüfdaten und 
 Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre Bearbeitung“, Prüfdaten `SOL`, Speicher-Schlüssel). Was dort deshalb nicht mehr zur Aufgabenstellung passt, hier notieren (AB, Aufgabe, was fehlt):
 
 - AB 7, Aufgabe 5 ist seit 07.12.2026 Zusatzaufgabe (Text und Überschrift auf der Website angepasst). Im Eingabebereich hat der Kasten zu Aufgabe 5 noch nicht die Klasse `za`, und die Prüfdaten `SOL` behandeln Aufgabe 5 evtl. noch als Pflichtaufgabe (Punktzählung, „Fertig?“).
+- AB 9, Aufgabe 4 (12.12.2026): Text fragt jetzt zusätzlich „Nennen Sie Verluste, die im idealen Kreisprozess fehlen …“ (Verweis E3). Die eingebettete Musterlösung `SOL.ml[4]` nennt noch nicht: Turbine nicht isentrop (Gütegrad 85–90 %), Arbeit der Speisepumpe, Rohrleitungsverluste, Zahlen (Kessel 90–94 %, Generator 98–99 %, Eigenbedarf 5–8 %) und die andere Bezugsgröße (Wärme im Dampf statt Energie in der Kohle). Bei Freigabe ergänzen.
 
 ## Offen
+
+### AB 9 – Änderungen vom 12.12.2026 (Website, Commit „AB 9: Verluste des realen Kreisprozesses in E3“)
+- **Erklärungen E3 „Verluste nacheinander“** (`ab9.html`; Papier-/PDF-Fassung der Erklärungen, falls vorhanden, z. B. `09_…_Erklaerungen.pdf`, entsprechend):
+  - Kessel: „… Nur etwa 90–94 % der Brennstoffenergie kommen im Dampf an (η_Kessel).“
+  - Kreisprozess: Zusatz „Im realen Kreisprozess kommen Verluste dazu, die das ideale T-s-Diagramm aus AB 7 und AB 8 nicht zeigt:“ mit drei Unterpunkten – Turbine (entspannt nicht senkrecht/isentrop, Reibung und Verwirbelung, Gütegrad 85–90 %, gut ein Zehntel von |w_t| fehlt), Speisepumpe (braucht Arbeit, im idealen Prozess weggelassen; bei 100 bar wenig, bei 200–300 bar 1–2 Prozentpunkte), Rohrleitungen (Druck- und Wärmeverluste).
+  - Turbine und Generator: „Lagerreibung und elektrische Verluste im Generator (η_TG, Generator allein etwa 98–99 %).“
+  - Eigenbedarf: „… etwa 5–8 % der Bruttoleistung: Kohlemühlen, Gebläse, Pumpen, Rauchgasreinigung und Kühlturm.“
+  - Neuer Kasten „Andere Bezugsgröße“: η_th = |w_t|/q_zu (Wärme, die im Dampf ankommt) vs. η_netto = P_el,netto/P_zu (Energie in der Kohle); Kessel, Generator, Eigenbedarf liegen dazwischen; reales Kraftwerk mit unseren Daten (100 bar, 550 °C, ohne ZÜ, ideal ≈ 43 %) nur etwa 32–35 % netto.
+  - Symboltabelle: η_th = „thermischer Wirkungsgrad des realen Kreisprozesses (mit Turbinen-, Pumpen- und Rohrleitungsverlusten)“, η_TG = „… (mechanische und elektrische Verluste)“.
+- **`09_Vom_Brennstoff_zur_Steckdose.docx`, Aufgabe 4:** neuer Wortlaut „Unser ideales Beispielkraftwerk erreicht im Kreisprozess η = 43,1 % (AB 4). Nennen Sie Verluste, die im idealen Kreisprozess fehlen, und begründen Sie, warum der Nettowirkungsgrad eines realen Kraftwerks nicht direkt mit diesem Wert vergleichbar ist (E3).“ Lösungsdatei AB 9 (falls vorhanden) zu Aufgabe 4 um dieselben Punkte ergänzen.
 
 ### AB 8 – Änderungen vom 12.12.2026 (Website, Commit „AB 8: Blatt A rechnet 3/4 wie Blatt B“)
 - **`08_…_A.docx` und `08_…_B.docx`, Aufgabe 2:** letzten Satz streichen („Hinweis: Der Dampfgehalt x₂ am Turbinenende sollte nicht unter etwa 0,88 sinken, sonst tragen Wassertröpfchen die letzten Turbinenschaufeln ab.“).
