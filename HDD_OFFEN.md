@@ -16,6 +16,19 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 ## Offen
 
+### AB 8 – Änderungen vom 12.12.2026 (Website, Commit „AB 8: Blatt A rechnet 3/4 wie Blatt B“)
+- **`08_…_A.docx` und `08_…_B.docx`, Aufgabe 2:** letzten Satz streichen („Hinweis: Der Dampfgehalt x₂ am Turbinenende sollte nicht unter etwa 0,88 sinken, sonst tragen Wassertröpfchen die letzten Turbinenschaufeln ab.“).
+- **`08_…_B.docx`, Aufgabe 3:** letzten Satz streichen („Hinweis: x₂ sollte nicht unter etwa 0,88 sinken.“).
+- **`08_…_A.docx`, Aufgaben 3–4 neu** (Blatt A rechnet jetzt dieselben Fälle wie Blatt B, nur mit Kästchen statt Enthalpien; Überschrift „Blatt A: Aufgaben 3–4 (ca. 12 min)“):
+  - Infokasten: „Werte aus AB 7 (unser Kraftwerk, 100 bar, 550 °C, 0,05 bar): q_zu ≈ 135 Kästchen ≙ 3364 kJ/kg, |w_t| ≈ 58 Kästchen ≙ 1442 kJ/kg, η = 42,9 %. 1 Kästchen ≙ 25 kJ/kg.“
+  - 3. Frischdampfdruck 200 bar (550 °C, Kondensation bei 0,05 bar, M 1): a) Markieren Sie in M 1 die technische Arbeit |w_t| (Fläche, die der Kreisprozess umschließt) und die abgeführte Wärme |q_ab| (Rechteck unter 2 → 3 bis 0 K). b) Bestimmen Sie beide Flächen in Kästchen. Berechnen Sie q_zu = |w_t| + |q_ab| und η. Bewerten Sie den Dampfgehalt x₂ am Turbinenende (M 1).
+  - 4. Frischdampfdruck 200 bar **mit Zwischenüberhitzung** (M 2): Nach der HD-Turbine (A, 20 bar) wird der Dampf auf 550 °C erhitzt (B) und dann bis 0,05 bar entspannt (2). a) Markieren Sie in M 2 die zusätzlich zugeführte Wärme q_ZÜ (Fläche unter A → B bis 0 K) und die zusätzlich abgeführte Wärme Δ|q_ab| (Rechteck unter der Strecke von „2 ohne ZÜ“ bis 2, bis 0 K). b) Bestimmen Sie beide Flächen in Kästchen. Berechnen Sie mit Ihren Werten aus Aufgabe 3 |w_t| = |w_t|,A3 + q_ZÜ − Δ|q_ab|, q_zu = q_zu,A3 + q_ZÜ und η. Vergleichen Sie η und x₂ mit Aufgabe 3.
+  - Die alte Aufgabe 3 (Zwischenüberhitzung bei 100 bar) entfällt. Zusatzaufgaben umnummeriert: 4 → **5** (Kondensator 0,02 bar, jetzt mit M 3), 5 → 6, 6 → 7, 7 → 8 (damit Zusatz 5 auf A und B dasselbe ist).
+  - Material: **M 1 neu** „Unser Kraftwerk mit 200 bar Frischdampfdruck“ (Bildunterschrift: „Frischdampf 200 bar, 823 K, Kondensation bei 0,05 bar. Am Turbinenende (Punkt 2): x₂ = 0,74. 1 Kästchen = …“); **M 2** = dasselbe Bild wie M 2 auf Blatt B („200 bar mit Zwischenüberhitzung bei 20 bar“, Unterschrift mit „x₂ = 0,90“); **M 3** = altes M 2 (Kondensator 0,02 bar), nur Titel im Bild „M 3“. Das alte M 1 (ZÜ bei 100 bar) entfällt. Die Bilder stecken als PNG in `erklaerungen/ab8_aufgaben.html` (Abschnitte `#m1`–`#m3`) und lassen sich dort herausziehen.
+- **`08_…_Loesungen.docx/.pdf`, Teil Blatt A:** Aufgabe 3 und 4 neu wie auf der Lösungsseite (3: |w_t| ≈ 58,6 K., |q_ab| ≈ 71,8 K., q_zu ≈ 130,4 K., η = 44,9 %, x₂ = 0,74 zu nass; 4: q_ZÜ ≈ 31,2 K., Δ|q_ab| ≈ 15,1 K., |w_t| ≈ 74,7 K., q_zu ≈ 161,6 K., η = 46,3 %, x₂ = 0,90), mit neuen Musterlösungsbildern; Zusatz 4–7 → 5–8. Blatt B: nur die zwei gestrichenen Hinweise betreffen die Aufgabentexte, Lösungen unverändert.
+- **Hilfekarten AB 8 Blatt A** (falls vorhanden): auf die neuen Aufgaben 3/4 (200 bar ohne/mit ZÜ) prüfen und anpassen.
+- Digital: Blatt A Eingabebereich, Prüfwerte und Musterlösungsbilder für 3–5 neu gebaut (von Ulf für AB 8 freigegeben, 12.12.2026), neue Speicher-Schlüssel `tk-ab8av3` / `tk-ab8av3-zk` (Fotos `ab8a3-…`). Nichts offen.
+
 ### AB 8 – noch offen nach dem Abgleich vom 12.12.2026
 - **Präsentation** `08_…_Praesentation.pptx` ist noch auf dem alten Stand (Kraftwerk B, 27 % → 43 %, alte Aufgaben 1–4). Nicht angefasst – Ulf entscheidet, ob neu (Vorlage: AB 7).
 - Verlaufsplan AB 8: braucht Ulf nicht (12.12.2026), entfällt.
