@@ -9,6 +9,7 @@ Letzter Abgleich mit der Festplatte: 12.12.2026 (AB 8 neu: `08_…_A.docx/.pdf` 
 ## Digital offen (Eingabebereich der Aufgabenseiten)
 
 Ausnahme AB 8 (11.12.2026, von Ulf freigegeben): Eingabebereich, Prüfdaten und Speicher für Blatt A (`tk-ab8av1`) und Blatt B (`tk-ab8bv1`) neu gebaut; nichts offen.
+Ausnahme AB 8 (14.12.2026, von Ulf freigegeben): Aufgaben 4/5 getauscht – Eingabebereich, Prüfdaten `SOL` (f, ml, mi) und Speicher-Schlüssel neu (`tk-ab8av4`, `tk-ab8av4-zk`, `tk-ab8bv3`); nichts offen.
 
 Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre Bearbeitung“, Prüfdaten `SOL`, Speicher-Schlüssel). Was dort deshalb nicht mehr zur Aufgabenstellung passt, hier notieren (AB, Aufgabe, was fehlt):
 
@@ -16,6 +17,14 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 - AB 9, Aufgabe 4 (12.12.2026): Text fragt jetzt zusätzlich „Nennen Sie Verluste, die im idealen Kreisprozess fehlen …“ (Verweis E3). Die eingebettete Musterlösung `SOL.ml[4]` nennt noch nicht: Turbine nicht isentrop (Gütegrad 85–90 %), Arbeit der Speisepumpe, Rohrleitungsverluste, Zahlen (Kessel 90–94 %, Generator 98–99 %, Eigenbedarf 5–8 %) und die andere Bezugsgröße (Wärme im Dampf statt Energie in der Kohle). Bei Freigabe ergänzen.
 
 ## Offen
+
+### AB 8 – Reihenfolge Aufgaben 3–5 (14.12.2026, Website und PDFs A/B schon angepasst)
+Auf beiden Blättern werden jetzt dieselben drei Zustände untersucht, A mit Flächen, B mit der Dampftafel. PDFs `08_…_A.pdf` und `08_…_B.pdf` auf der Website sind neu (aus Arbeitskopien der docx erzeugt, enthalten auch alle älteren Punkte zu A/B unten); die docx auf der Festplatte sind noch alt.
+- **`08_…_A.docx` und `08_…_B.docx`:** Überschrift „Blatt A/B: Aufgaben 3–5 (ca. 15 min)“; 3 = 200 bar (wie bisher), **4 = Kondensatordruck 0,02 bar** (bisher Zusatz 5, jetzt Pflicht), **5 = 200 bar mit Zwischenüberhitzung** (bisher 4); „Zusatzaufgaben“ erst ab 6 (A: 6–8, B: 6–9, Nummern unverändert).
+- **Nur A:** Material neu nummeriert: M 1 = 200 bar, **M 2 = Kondensator 0,02 bar**, **M 3 = 200 bar mit ZÜ** (Titel auch im Bild geändert; Bilder in `erklaerungen/ab8_aufgaben.html` `#m2`/`#m3`). Aufgabe 4 verweist auf M 2, Aufgabe 5 auf M 3.
+- **`08_…_Loesungen.docx/.pdf`:** in A und B Abschnitte tauschen: „Aufgabe 4: Kondensatordruck 0,02 bar“, „Aufgabe 5: 200 bar mit Zwischenüberhitzung“; in A die Musterlösungsbilder mit Titel „Lösung M 2“ (Kondensator) bzw. „Lösung M 3“ (ZÜ) wie auf der Lösungsseite.
+- **`08_…_Hilfekarten.docx/.pdf`:** Nummern der Karten zu A4/A5 bzw. Zusatz 5 angleichen.
+- **Verlaufsplan AB 8:** Arbeitsphase Blatt A/B jetzt Aufgaben 3–5, ca. 15 min statt 12 min.
 
 ### AB 8 – falscher Dokumenttitel in den Erklärungen (14.12.2026)
 - **`08_Mehr_Strom_aus_derselben_Kohle_Erklaerungen.docx`:** Datei → Eigenschaften → Titel steht noch auf „AB 7 · Erklärungen (Papierfassung)“ (aus der Vorlage AB 7 übernommen). Ändern in „AB 8 · Erklärungen (Papierfassung)“, damit ein neu erzeugtes PDF nicht wieder „AB 7“ im Browser-Tab zeigt. Das PDF auf der Website ist schon korrigiert (14.12.2026, nur Titel geändert).
@@ -31,7 +40,7 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 - **`09_Vom_Brennstoff_zur_Steckdose.docx`, Aufgabe 4:** neuer Wortlaut „Unser ideales Beispielkraftwerk erreicht im Kreisprozess η = 43,1 % (AB 4). Nennen Sie Verluste, die im idealen Kreisprozess fehlen, und begründen Sie, warum der Nettowirkungsgrad eines realen Kraftwerks nicht direkt mit diesem Wert vergleichbar ist (E3).“ Lösungsdatei AB 9 (falls vorhanden) zu Aufgabe 4 um dieselben Punkte ergänzen.
 
 ### AB 8 – Änderungen vom 12.12.2026 (Website, Commit „AB 8: Blatt A rechnet 3/4 wie Blatt B“)
-- **Stand 14.12.2026:** `08_…_A.pdf` auf der Website ist schon neu (aus einer Arbeitskopie der docx mit allen Punkten zu Blatt A unten erzeugt). Die docx auf der Festplatte ist noch alt; Blatt B, Lösungen und Hilfekarten ebenfalls noch offen.
+- **Stand 14.12.2026:** `08_…_A.pdf` und `08_…_B.pdf` auf der Website enthalten diese Punkte schon; docx, Lösungen und Hilfekarten auf der Festplatte noch alt.
 - **`08_…_A.docx` und `08_…_B.docx`, Aufgabe 2:** letzten Satz streichen („Hinweis: Der Dampfgehalt x₂ am Turbinenende sollte nicht unter etwa 0,88 sinken, sonst tragen Wassertröpfchen die letzten Turbinenschaufeln ab.“).
 - **`08_…_B.docx`, Aufgabe 3:** letzten Satz streichen („Hinweis: x₂ sollte nicht unter etwa 0,88 sinken.“).
 - **`08_…_A.docx`, Aufgaben 3–4 neu** (Blatt A rechnet jetzt dieselben Fälle wie Blatt B, nur mit Kästchen statt Enthalpien; Überschrift „Blatt A: Aufgaben 3–4 (ca. 12 min)“):
