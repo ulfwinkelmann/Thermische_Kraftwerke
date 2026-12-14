@@ -19,6 +19,12 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 ## Offen
 
+### AB 1–9 – Zeitangaben entfernt (14.12.2026)
+In den Überschriften der Aufgabenblöcke steht keine Zeit mehr (z. B. „Zu zweit: Aufgaben 1–4“ statt „… (ca. 25 min)“). Website: alle Aufgabenseiten AB 1–9 inkl. AB 8 A/B. PDFs auf der Website **neu für AB 1–6 und 9** (aus Arbeitskopien der docx, sonst unverändert); AB 7 hatte im PDF schon keine Zeit.
+- **Word auf der Festplatte:** in `01_…` (30 min), `02_…` (28), `03_…` (24), `04_…` (25), `05_…` (25), `06_…` (26), `09_…` (25) jeweils „ (ca. N min)“ in der Blocküberschrift löschen.
+- **AB 8 A/B:** `08_…_A.docx` und `08_…_B.docx` sind noch auf altem Stand (siehe Punkte zu AB 8 oben); die PDFs `08_…_A.pdf`/`08_…_B.pdf` auf der Website zeigen deshalb **noch** „(ca. 15 min)“ zweimal. Beim Angleichen von AB 8 beide Zeitangaben („Zu zweit: Aufgaben 1–2“, „Blatt A/B: Aufgaben 3–5“) weglassen und PDFs neu erzeugen.
+- Verlaufspläne behalten ihre Zeiten (dort gehören sie hin).
+
 ### AB 9 – neue Aufgaben 7–10 zur Auswahl (14.12.2026, Website und PDF `09_…pdf` schon angepasst)
 Neuer Block nach Zusatz 6: „Aufgaben 7–10: Wirkungsgrad und Kohlebedarf eines Kraftwerks (neu, zur Auswahl)“. Ulf wählt aus; danach Nummern/Überschriften anpassen. Das PDF auf der Website (4 Seiten) wurde aus einer Arbeitskopie der docx erzeugt und enthält auch den neuen Wortlaut von Aufgabe 4 (Punkt vom 12.12.2026); die docx auf der Festplatte ist noch alt.
 - **`09_Vom_Brennstoff_zur_Steckdose.docx`:** Block mit 7–10 wie auf der Website (Wortlaut 1:1 aus `ab9_aufgaben.html`, Teilaufgaben a)–d) als eigene eingerückte Absätze).
