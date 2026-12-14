@@ -15,8 +15,24 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 - AB 7, Aufgabe 5 ist seit 07.12.2026 Zusatzaufgabe (Text und Überschrift auf der Website angepasst). Im Eingabebereich hat der Kasten zu Aufgabe 5 noch nicht die Klasse `za`, und die Prüfdaten `SOL` behandeln Aufgabe 5 evtl. noch als Pflichtaufgabe (Punktzählung, „Fertig?“).
 - AB 9, Aufgabe 4 (12.12.2026): Text fragt jetzt zusätzlich „Nennen Sie Verluste, die im idealen Kreisprozess fehlen …“ (Verweis E3). Die eingebettete Musterlösung `SOL.ml[4]` nennt noch nicht: Turbine nicht isentrop (Gütegrad 85–90 %), Arbeit der Speisepumpe, Rohrleitungsverluste, Zahlen (Kessel 90–94 %, Generator 98–99 %, Eigenbedarf 5–8 %) und die andere Bezugsgröße (Wärme im Dampf statt Energie in der Kohle). Bei Freigabe ergänzen.
+- AB 9, Aufgaben 7–10 (14.12.2026, neu, Ulf wählt noch aus): nur Aufgabentext (`<!--NEU9:START-->…<!--NEU9:END-->` in `ab9_aufgaben.html`), ohne `.tseg`, ohne Eingabekasten, ohne Prüfwerte in `SOL`. Nach Ulfs Auswahl: übernommene Aufgaben in `.tseg` mit Eingabebereich (z. B. η, P_zu, ṁ, Masse, Wagen), `SOL.f`/`ml` ergänzen, nicht gewählte löschen, ggf. umnummerieren.
 
 ## Offen
+
+### AB 9 – neue Aufgaben 7–10 zur Auswahl (14.12.2026, Website und PDF `09_…pdf` schon angepasst)
+Neuer Block nach Zusatz 6: „Aufgaben 7–10: Wirkungsgrad und Kohlebedarf eines Kraftwerks (neu, zur Auswahl)“. Ulf wählt aus; danach Nummern/Überschriften anpassen. Das PDF auf der Website (4 Seiten) wurde aus einer Arbeitskopie der docx erzeugt und enthält auch den neuen Wortlaut von Aufgabe 4 (Punkt vom 12.12.2026); die docx auf der Festplatte ist noch alt.
+- **`09_Vom_Brennstoff_zur_Steckdose.docx`:** Block mit 7–10 wie auf der Website (Wortlaut 1:1 aus `ab9_aufgaben.html`, Teilaufgaben a)–d) als eigene eingerückte Absätze).
+  - 7 Neurath F (BoA 2): Kette η_Kessel 0,92 · η_th 0,47 · η_TG 0,98, Eigenbedarf 6 %, 1100 MW brutto; η, P_zu, Sankey (100 % ≙ 10 cm), ṁ bei H_u = 9 MJ/kg.
+  - 8 Datteln 4: 1050 MW netto, η_netto 45 %, H_u 25 MJ/kg; P_zu, ṁ, Kohle/Tag, Güterwagen (60 t), Kohlezüge (40 Wagen).
+  - 9 Datteln 4 mit Fahrplan (16 h Volllast 45 %, 8 h Teillast 525 MW mit 42 %): Energie, Kohle, Wagen, η über den Tag, Auslastung, Vergleich.
+  - 10 Duisburg-Walsum 10 (725 MW netto): 1,4 Mio. t Kohle, 4,5 TWh brutto, 4,2 TWh netto; η_brutto/netto, Eigenbedarf, Volllaststunden, Auslastung, Wagen/Jahr und /Tag.
+- **Lösungsdatei AB 9** (und spätere Lösungsseite `ab9_loesungen.html`, gibt es noch nicht): Ergebnisse
+  - 7: η_brutto = 0,92·0,47·0,98 = 0,4238 ≈ 42,4 %; η_netto = 0,4238·0,94 ≈ 39,8 %; P_zu = 1100 MW/0,4238 ≈ 2596 MW; Eigenbedarf 66 MW; netto 1034 MW. Sankey: Kesselverlust (Abgas) 8,0 % (0,8 cm) → Dampf 92,0 % (9,2 cm) → Abwärme Kondensator 48,8 % (4,9 cm), mechanisch 43,2 % (4,3 cm) → Verlust Turbine/Generator 0,9 % (0,1 cm), brutto 42,4 % (4,2 cm) → Eigenbedarf 2,5 % (0,3 cm), netto 39,8 % (4,0 cm). ṁ = 2596/9 ≈ 288 kg/s ≈ 1038 t/h.
+  - 8: P_zu = 1050/0,45 ≈ 2333 MW; ṁ ≈ 93,3 kg/s = 336 t/h; 336 t/h · 24 h = 8064 t; 8064/60 = 134,4 → 135 Wagen (aufrunden, sonst fehlt Kohle); 135/40 = 3,4 → 4 Züge (oder 3 volle Züge + 15 Wagen).
+  - 9: E_Voll = 1050 MW · 16 h = 16 800 MWh, E_Teil = 525 MW · 8 h = 4200 MWh, E = 21 000 MWh; E_zu,Voll = 16 800/0,45 ≈ 37 333 MWh → 5376 t; E_zu,Teil = 4200/0,42 = 10 000 MWh → 1440 t; zusammen 47 333 MWh, 6816 t, 113,6 → 114 Wagen; η_Tag = 21 000/47 333 ≈ 44,4 %; Auslastung 21 000/25 200 ≈ 83,3 %; mit 45 % nur 46 667 MWh → 6720 t, also 96 t (≈ 1,6 Wagen, +1,4 %) mehr wegen Teillast.
+  - 10: E_zu = 1,4·10⁹ kg · 25 MJ/kg = 3,5·10¹⁰ MJ ≈ 9,72 TWh; η_brutto = 4,5/9,72 ≈ 46,3 %; η_netto = 4,2/9,72 ≈ 43,2 %; Eigenbedarf 0,3 TWh = 6,7 % der Bruttoerzeugung; Volllaststunden 4,2·10⁶ MWh/725 MW ≈ 5793 h; Auslastung ≈ 66 %; Gründe z. B. Vorrang Wind/PV, Revision/Wartung, Teillast nachts und am Wochenende, hohe CO₂-Preise; 1,4·10⁶ t/60 t ≈ 23 333 Wagen, ≈ 64 Wagen pro Tag.
+- **Hilfekarten AB 9:** ggf. für die gewählten Aufgaben ergänzen (z. B. Rechenweg P_zu → ṁ → Masse → Wagen; MWh ↔ MJ).
+- **Verlaufsplan AB 9:** nach Ulfs Auswahl Aufgaben/Zeiten nachtragen.
 
 ### AB 8 – Reihenfolge Aufgaben 3–5 (14.12.2026, Website und PDFs A/B schon angepasst)
 Auf beiden Blättern werden jetzt dieselben drei Zustände untersucht, A mit Flächen, B mit der Dampftafel. PDFs `08_…_A.pdf` und `08_…_B.pdf` auf der Website sind neu (aus Arbeitskopien der docx erzeugt, enthalten auch alle älteren Punkte zu A/B unten); die docx auf der Festplatte sind noch alt.
