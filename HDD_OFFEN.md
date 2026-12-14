@@ -31,6 +31,7 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 - **`09_Vom_Brennstoff_zur_Steckdose.docx`, Aufgabe 4:** neuer Wortlaut „Unser ideales Beispielkraftwerk erreicht im Kreisprozess η = 43,1 % (AB 4). Nennen Sie Verluste, die im idealen Kreisprozess fehlen, und begründen Sie, warum der Nettowirkungsgrad eines realen Kraftwerks nicht direkt mit diesem Wert vergleichbar ist (E3).“ Lösungsdatei AB 9 (falls vorhanden) zu Aufgabe 4 um dieselben Punkte ergänzen.
 
 ### AB 8 – Änderungen vom 12.12.2026 (Website, Commit „AB 8: Blatt A rechnet 3/4 wie Blatt B“)
+- **Stand 14.12.2026:** `08_…_A.pdf` auf der Website ist schon neu (aus einer Arbeitskopie der docx mit allen Punkten zu Blatt A unten erzeugt). Die docx auf der Festplatte ist noch alt; Blatt B, Lösungen und Hilfekarten ebenfalls noch offen.
 - **`08_…_A.docx` und `08_…_B.docx`, Aufgabe 2:** letzten Satz streichen („Hinweis: Der Dampfgehalt x₂ am Turbinenende sollte nicht unter etwa 0,88 sinken, sonst tragen Wassertröpfchen die letzten Turbinenschaufeln ab.“).
 - **`08_…_B.docx`, Aufgabe 3:** letzten Satz streichen („Hinweis: x₂ sollte nicht unter etwa 0,88 sinken.“).
 - **`08_…_A.docx`, Aufgaben 3–4 neu** (Blatt A rechnet jetzt dieselben Fälle wie Blatt B, nur mit Kästchen statt Enthalpien; Überschrift „Blatt A: Aufgaben 3–4 (ca. 12 min)“):
