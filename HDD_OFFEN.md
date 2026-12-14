@@ -1,7 +1,7 @@
 # Offen für die Festplatte (Word, PDF, Verlaufspläne)
 
-Diese Liste wird von den Website-Skills geführt und von `/website-update-hdd` abgearbeitet.
-Seit Dez. 2026 werden Word-Dateien, PDFs und Verlaufspläne auf Ulfs Rechner **nur** mit `/website-update-hdd` angeglichen.
+Diese Liste wird vom Skill `/website` geführt und – wenn ein Blatt fertig ist und Ulf zustimmt – auch von `/website` abgearbeitet (Abschnitt C).
+Seit 14.12.2026 werden HTML-Seite und PDF auf der Website immer zusammen geändert; Word-Dateien, Lösungsdateien, Hilfekarten und Verlaufspläne auf Ulfs Rechner nur auf Nachfrage mit `/website`.
 Die PDFs auf der Website (`erklaerungen/pdf/`) hinken bis dahin hinterher.
 
 Letzter Abgleich mit der Festplatte: 12.12.2026 (AB 8 neu: `08_…_A.docx/.pdf` und `08_…_B.docx/.pdf` ersetzen `08_Mehr_Strom_aus_derselben_Kohle.docx/.pdf` (alte Fassung in `_archive/2026-12-12_vor_HDD-Update_AB8`); Hilfekarten und Lösungen neu; Erklärungen jetzt als Papierfassung wie AB 7: neue `08_…_Erklaerungen.docx` (E1 mit sechs Diagrammen + Text, E2 Flächen/Tafel), PDF daraus; PDF-Links auf A/B umgestellt. Vorher: 09.12.2026 Word-Update AB 7)
@@ -21,7 +21,7 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 ### AB 8 – Reihenfolge Aufgaben 3–5 (14.12.2026, Website und PDFs A/B schon angepasst)
 Auf beiden Blättern werden jetzt dieselben drei Zustände untersucht, A mit Flächen, B mit der Dampftafel. PDFs `08_…_A.pdf` und `08_…_B.pdf` auf der Website sind neu (aus Arbeitskopien der docx erzeugt, enthalten auch alle älteren Punkte zu A/B unten); die docx auf der Festplatte sind noch alt.
 - **`08_…_A.docx` und `08_…_B.docx`:** Überschrift „Blatt A/B: Aufgaben 3–5 (ca. 15 min)“; 3 = 200 bar (wie bisher), **4 = Kondensatordruck 0,02 bar** (bisher Zusatz 5, jetzt Pflicht), **5 = 200 bar mit Zwischenüberhitzung** (bisher 4); „Zusatzaufgaben“ erst ab 6 (A: 6–8, B: 6–9, Nummern unverändert).
-- **Nur B, Aufgabe 4 (Kondensator):** letzten Satz „Vergleichen Sie mit E1.“ streichen (Website und PDF B schon ohne).
+- **A und B, Aufgabe 4 (Kondensator):** letzten Satz „Vergleichen Sie mit E1.“ streichen (Website und PDFs A/B schon ohne).
 - **Nur A:** Material neu nummeriert: M 1 = 200 bar, **M 2 = Kondensator 0,02 bar**, **M 3 = 200 bar mit ZÜ** (Titel auch im Bild geändert; Bilder in `erklaerungen/ab8_aufgaben.html` `#m2`/`#m3`). Aufgabe 4 verweist auf M 2, Aufgabe 5 auf M 3.
 - **`08_…_Loesungen.docx/.pdf`:** in A und B Abschnitte tauschen: „Aufgabe 4: Kondensatordruck 0,02 bar“, „Aufgabe 5: 200 bar mit Zwischenüberhitzung“; in A die Musterlösungsbilder mit Titel „Lösung M 2“ (Kondensator) bzw. „Lösung M 3“ (ZÜ) wie auf der Lösungsseite.
 - **`08_…_Hilfekarten.docx/.pdf`:** Nummern der Karten zu A4/A5 bzw. Zusatz 5 angleichen.
