@@ -17,6 +17,9 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 ## Offen
 
+### AB 8 – falscher Dokumenttitel in den Erklärungen (14.12.2026)
+- **`08_Mehr_Strom_aus_derselben_Kohle_Erklaerungen.docx`:** Datei → Eigenschaften → Titel steht noch auf „AB 7 · Erklärungen (Papierfassung)“ (aus der Vorlage AB 7 übernommen). Ändern in „AB 8 · Erklärungen (Papierfassung)“, dann PDF neu erzeugen und `erklaerungen/pdf/08_Mehr_Strom_aus_derselben_Kohle_Erklaerungen.pdf` ersetzen. Der Browser-Tab zeigt sonst beim Öffnen des PDFs „AB 7“. Der Seiteninhalt ist richtig.
+
 ### AB 9 – Änderungen vom 12.12.2026 (Website, Commit „AB 9: Verluste des realen Kreisprozesses in E3“)
 - **Erklärungen E3 „Verluste nacheinander“** (`ab9.html`; Papier-/PDF-Fassung der Erklärungen, falls vorhanden, z. B. `09_…_Erklaerungen.pdf`, entsprechend):
   - Kessel: „… Nur etwa 90–94 % der Brennstoffenergie kommen im Dampf an (η_Kessel).“
