@@ -4,7 +4,7 @@ Diese Liste wird vom Skill `/website` geführt und – wenn ein Blatt fertig ist
 Seit 14.12.2026 werden HTML-Seite und PDF auf der Website immer zusammen geändert; Word-Dateien, Lösungsdateien, Hilfekarten und Verlaufspläne auf Ulfs Rechner nur auf Nachfrage mit `/website`.
 Die PDFs auf der Website (`erklaerungen/pdf/`) hinken bis dahin hinterher.
 
-Letzter Abgleich mit der Festplatte: 12.12.2026 (AB 8 neu: `08_…_A.docx/.pdf` und `08_…_B.docx/.pdf` ersetzen `08_Mehr_Strom_aus_derselben_Kohle.docx/.pdf` (alte Fassung in `_archive/2026-12-12_vor_HDD-Update_AB8`); Hilfekarten und Lösungen neu; Erklärungen jetzt als Papierfassung wie AB 7: neue `08_…_Erklaerungen.docx` (E1 mit sechs Diagrammen + Text, E2 Flächen/Tafel), PDF daraus; PDF-Links auf A/B umgestellt. Vorher: 09.12.2026 Word-Update AB 7)
+Letzter Abgleich mit der Festplatte: 15.12.2026 nur AB 8 (`08_…_A`, `_B`, `_Hilfekarten`, `_Loesungen` neu aus der Website erzeugt: Aufgaben 3–5 = 200 bar / 0,02 bar / 200 bar mit ZÜ, Zusatz A 6–8, B 6–9, M 1–3 auf Blatt A, ohne Zeitangaben; `_Erklaerungen` nur Dokumenttitel AB 8; alte Fassungen in `_archive/2026-12-15_vor_HDD-Update_AB8`). Davor: 12.12.2026 AB 8 neu
 
 ## Digital offen (Eingabebereich der Aufgabenseiten)
 
@@ -22,7 +22,6 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 ### AB 1–9 – Zeitangaben entfernt (14.12.2026)
 In den Überschriften der Aufgabenblöcke steht keine Zeit mehr (z. B. „Zu zweit: Aufgaben 1–4“ statt „… (ca. 25 min)“). Website: alle Aufgabenseiten AB 1–9 inkl. AB 8 A/B. PDFs auf der Website **neu für AB 1–6 und 9** (aus Arbeitskopien der docx, sonst unverändert); AB 7 hatte im PDF schon keine Zeit.
 - **Word auf der Festplatte:** in `01_…` (30 min), `02_…` (28), `03_…` (24), `04_…` (25), `05_…` (25), `06_…` (26), `09_…` (25) jeweils „ (ca. N min)“ in der Blocküberschrift löschen.
-- **AB 8 A/B:** `08_…_A.docx` und `08_…_B.docx` sind noch auf altem Stand (siehe Punkte zu AB 8 oben); die PDFs `08_…_A.pdf`/`08_…_B.pdf` auf der Website zeigen deshalb **noch** „(ca. 15 min)“ zweimal. Beim Angleichen von AB 8 beide Zeitangaben („Zu zweit: Aufgaben 1–2“, „Blatt A/B: Aufgaben 3–5“) weglassen und PDFs neu erzeugen.
 - Verlaufspläne behalten ihre Zeiten (dort gehören sie hin).
 
 ### AB 9 – neue Aufgaben 7–10 zur Auswahl (14.12.2026, Website und PDF `09_…pdf` schon angepasst)
@@ -40,18 +39,6 @@ Neuer Block nach Zusatz 6: „Aufgaben 7–10: Wirkungsgrad und Kohlebedarf eine
 - **Hilfekarten AB 9:** ggf. für die gewählten Aufgaben ergänzen (z. B. Rechenweg P_zu → ṁ → Masse → Wagen; MWh ↔ MJ).
 - **Verlaufsplan AB 9:** nach Ulfs Auswahl Aufgaben/Zeiten nachtragen.
 
-### AB 8 – Reihenfolge Aufgaben 3–5 (14.12.2026, Website und PDFs A/B schon angepasst)
-Auf beiden Blättern werden jetzt dieselben drei Zustände untersucht, A mit Flächen, B mit der Dampftafel. PDFs `08_…_A.pdf` und `08_…_B.pdf` auf der Website sind neu (aus Arbeitskopien der docx erzeugt, enthalten auch alle älteren Punkte zu A/B unten); die docx auf der Festplatte sind noch alt.
-- **`08_…_A.docx` und `08_…_B.docx`:** Überschrift „Blatt A/B: Aufgaben 3–5 (ca. 15 min)“; 3 = 200 bar (wie bisher), **4 = Kondensatordruck 0,02 bar** (bisher Zusatz 5, jetzt Pflicht), **5 = 200 bar mit Zwischenüberhitzung** (bisher 4); „Zusatzaufgaben“ erst ab 6 (A: 6–8, B: 6–9, Nummern unverändert).
-- **A und B, Aufgabe 4 (Kondensator):** letzten Satz „Vergleichen Sie mit E1.“ streichen (Website und PDFs A/B schon ohne).
-- **Nur A:** Material neu nummeriert: M 1 = 200 bar, **M 2 = Kondensator 0,02 bar**, **M 3 = 200 bar mit ZÜ** (Titel auch im Bild geändert; Bilder in `erklaerungen/ab8_aufgaben.html` `#m2`/`#m3`). Aufgabe 4 verweist auf M 2, Aufgabe 5 auf M 3.
-- **`08_…_Loesungen.docx/.pdf`:** in A und B Abschnitte tauschen: „Aufgabe 4: Kondensatordruck 0,02 bar“, „Aufgabe 5: 200 bar mit Zwischenüberhitzung“; in A die Musterlösungsbilder mit Titel „Lösung M 2“ (Kondensator) bzw. „Lösung M 3“ (ZÜ) wie auf der Lösungsseite.
-- **`08_…_Hilfekarten.docx/.pdf`:** Nummern der Karten zu A4/A5 bzw. Zusatz 5 angleichen.
-- **Verlaufsplan AB 8:** Arbeitsphase Blatt A/B jetzt Aufgaben 3–5, ca. 15 min statt 12 min.
-
-### AB 8 – falscher Dokumenttitel in den Erklärungen (14.12.2026)
-- **`08_Mehr_Strom_aus_derselben_Kohle_Erklaerungen.docx`:** Datei → Eigenschaften → Titel steht noch auf „AB 7 · Erklärungen (Papierfassung)“ (aus der Vorlage AB 7 übernommen). Ändern in „AB 8 · Erklärungen (Papierfassung)“, damit ein neu erzeugtes PDF nicht wieder „AB 7“ im Browser-Tab zeigt. Das PDF auf der Website ist schon korrigiert (14.12.2026, nur Titel geändert).
-
 ### AB 9 – Änderungen vom 12.12.2026 (Website, Commit „AB 9: Verluste des realen Kreisprozesses in E3“)
 - **Erklärungen E3 „Verluste nacheinander“** (`ab9.html`; Papier-/PDF-Fassung der Erklärungen, falls vorhanden, z. B. `09_…_Erklaerungen.pdf`, entsprechend):
   - Kessel: „… Nur etwa 90–94 % der Brennstoffenergie kommen im Dampf an (η_Kessel).“
@@ -62,21 +49,7 @@ Auf beiden Blättern werden jetzt dieselben drei Zustände untersucht, A mit Fl�
   - Symboltabelle: η_th = „thermischer Wirkungsgrad des realen Kreisprozesses (mit Turbinen-, Pumpen- und Rohrleitungsverlusten)“, η_TG = „… (mechanische und elektrische Verluste)“.
 - **`09_Vom_Brennstoff_zur_Steckdose.docx`, Aufgabe 4:** neuer Wortlaut „Unser ideales Beispielkraftwerk erreicht im Kreisprozess η = 43,1 % (AB 4). Nennen Sie Verluste, die im idealen Kreisprozess fehlen, und begründen Sie, warum der Nettowirkungsgrad eines realen Kraftwerks nicht direkt mit diesem Wert vergleichbar ist (E3).“ Lösungsdatei AB 9 (falls vorhanden) zu Aufgabe 4 um dieselben Punkte ergänzen.
 
-### AB 8 – Änderungen vom 12.12.2026 (Website, Commit „AB 8: Blatt A rechnet 3/4 wie Blatt B“)
-- **Stand 14.12.2026:** `08_…_A.pdf` und `08_…_B.pdf` auf der Website enthalten diese Punkte schon; docx, Lösungen und Hilfekarten auf der Festplatte noch alt.
-- **`08_…_A.docx` und `08_…_B.docx`, Aufgabe 2:** letzten Satz streichen („Hinweis: Der Dampfgehalt x₂ am Turbinenende sollte nicht unter etwa 0,88 sinken, sonst tragen Wassertröpfchen die letzten Turbinenschaufeln ab.“).
-- **`08_…_B.docx`, Aufgabe 3:** letzten Satz streichen („Hinweis: x₂ sollte nicht unter etwa 0,88 sinken.“).
-- **`08_…_A.docx`, Aufgaben 3–4 neu** (Blatt A rechnet jetzt dieselben Fälle wie Blatt B, nur mit Kästchen statt Enthalpien; Überschrift „Blatt A: Aufgaben 3–4 (ca. 12 min)“):
-  - Infokasten: „Werte aus AB 7 (unser Kraftwerk, 100 bar, 550 °C, 0,05 bar): q_zu ≈ 135 Kästchen ≙ 3364 kJ/kg, |w_t| ≈ 58 Kästchen ≙ 1442 kJ/kg, η = 42,9 %. 1 Kästchen ≙ 25 kJ/kg.“
-  - 3. Frischdampfdruck 200 bar (550 °C, Kondensation bei 0,05 bar, M 1): a) Markieren Sie in M 1 die technische Arbeit |w_t| (Fläche, die der Kreisprozess umschließt) und die abgeführte Wärme |q_ab| (Rechteck unter 2 → 3 bis 0 K). b) Bestimmen Sie beide Flächen in Kästchen. Berechnen Sie q_zu = |w_t| + |q_ab| und η. Bewerten Sie den Dampfgehalt x₂ am Turbinenende (M 1).
-  - 4. Frischdampfdruck 200 bar **mit Zwischenüberhitzung** (M 2): Nach der HD-Turbine (A, 20 bar) wird der Dampf auf 550 °C erhitzt (B) und dann bis 0,05 bar entspannt (2). a) Markieren Sie in M 2 die zusätzlich zugeführte Wärme q_ZÜ (Fläche unter A → B bis 0 K) und die zusätzlich abgeführte Wärme Δ|q_ab| (Rechteck unter der Strecke von „2 ohne ZÜ“ bis 2, bis 0 K). b) Bestimmen Sie beide Flächen in Kästchen. Berechnen Sie mit Ihren Werten aus Aufgabe 3 |w_t| = |w_t|,A3 + q_ZÜ − Δ|q_ab|, q_zu = q_zu,A3 + q_ZÜ und η. Vergleichen Sie η und x₂ mit Aufgabe 3.
-  - Die alte Aufgabe 3 (Zwischenüberhitzung bei 100 bar) entfällt. Zusatzaufgaben umnummeriert: 4 → **5** (Kondensator 0,02 bar, jetzt mit M 3), 5 → 6, 6 → 7, 7 → 8 (damit Zusatz 5 auf A und B dasselbe ist).
-  - Material: **M 1 neu** „Unser Kraftwerk mit 200 bar Frischdampfdruck“ (Bildunterschrift: „Frischdampf 200 bar, 823 K, Kondensation bei 0,05 bar. Am Turbinenende (Punkt 2): x₂ = 0,74. 1 Kästchen = …“); **M 2** = dasselbe Bild wie M 2 auf Blatt B („200 bar mit Zwischenüberhitzung bei 20 bar“, Unterschrift mit „x₂ = 0,90“); **M 3** = altes M 2 (Kondensator 0,02 bar), nur Titel im Bild „M 3“. Das alte M 1 (ZÜ bei 100 bar) entfällt. Die Bilder stecken als PNG in `erklaerungen/ab8_aufgaben.html` (Abschnitte `#m1`–`#m3`) und lassen sich dort herausziehen.
-- **`08_…_Loesungen.docx/.pdf`, Teil Blatt A:** Aufgabe 3 und 4 neu wie auf der Lösungsseite (3: |w_t| ≈ 58,6 K., |q_ab| ≈ 71,8 K., q_zu ≈ 130,4 K., η = 44,9 %, x₂ = 0,74 zu nass; 4: q_ZÜ ≈ 31,2 K., Δ|q_ab| ≈ 15,1 K., |w_t| ≈ 74,7 K., q_zu ≈ 161,6 K., η = 46,3 %, x₂ = 0,90), mit neuen Musterlösungsbildern; Zusatz 4–7 → 5–8. Blatt B: nur die zwei gestrichenen Hinweise betreffen die Aufgabentexte, Lösungen unverändert.
-- **Hilfekarten AB 8 Blatt A** (falls vorhanden): auf die neuen Aufgaben 3/4 (200 bar ohne/mit ZÜ) prüfen und anpassen.
-- Digital: Blatt A Eingabebereich, Prüfwerte und Musterlösungsbilder für 3–5 neu gebaut (von Ulf für AB 8 freigegeben, 12.12.2026), neue Speicher-Schlüssel `tk-ab8av3` / `tk-ab8av3-zk` (Fotos `ab8a3-…`). Nichts offen.
-
-### AB 8 – noch offen nach dem Abgleich vom 12.12.2026
+### AB 8 – noch offen (Stand 15.12.2026)
 - **Präsentation** `08_…_Praesentation.pptx` ist noch auf dem alten Stand (Kraftwerk B, 27 % → 43 %, alte Aufgaben 1–4). Nicht angefasst – Ulf entscheidet, ob neu (Vorlage: AB 7).
 - Verlaufsplan AB 8: braucht Ulf nicht (12.12.2026), entfällt.
 - Lösungszettel AB 8 entfällt (12.12.2026): Ulf nutzt nur `08_…_Loesungen.docx/.pdf`; alter Zettel liegt in `_archive/2026-12-12_vor_HDD-Update_AB8/`.
