@@ -19,6 +19,10 @@ Seit 06.12.2026 ändert kein Skill den digitalen Eingabebereich (Kästen „Ihre
 
 ## Offen
 
+### AB 12 – Erklärungen E1, Satz zum Rheinischen Revier ergänzt (23.12.2026, Website und PDF schon angepasst)
+- Nach „… können als systemrelevant in eine Reserve überführt werden.“ neu: „Ob drei Braunkohleblöcke im Rheinischen Revier nach 2030 noch bis längstens Ende 2033 in Reserve bleiben, hat die Bundesregierung noch nicht entschieden (Stand: Dezember 2026).“ Falls es `12_…_Erklaerungen` auf der Festplatte gibt: dort ebenso (PDF auf der Website wird direkt aus der Seite gedruckt).
+- Der Satz veraltet: Sobald der Bund entschieden hat (laut Presse 2027), Seite und PDF anpassen.
+
 ### AB 1–9 – Zeitangaben entfernt (14.12.2026)
 In den Überschriften der Aufgabenblöcke steht keine Zeit mehr (z. B. „Zu zweit: Aufgaben 1–4“ statt „… (ca. 25 min)“). Website: alle Aufgabenseiten AB 1–9 inkl. AB 8 A/B. PDFs auf der Website **neu für AB 1–6 und 9** (aus Arbeitskopien der docx, sonst unverändert); AB 7 hatte im PDF schon keine Zeit.
 - **Word auf der Festplatte:** in `01_…` (30 min), `02_…` (28), `03_…` (24), `04_…` (25), `05_…` (25), `06_…` (26), `09_…` (25) jeweils „ (ca. N min)“ in der Blocküberschrift löschen.
