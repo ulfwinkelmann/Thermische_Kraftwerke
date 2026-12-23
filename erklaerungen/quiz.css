@@ -1,0 +1,20 @@
+/* Quiz-Seiten abN_quiz.html (Baustein quiz.js, Zeichnungen quizbild.js) */
+.scr{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px;margin:8px 0}.scr svg{display:block;width:100%;height:auto}.scr text{font-family:"Source Sans 3","Segoe UI",system-ui,sans-serif}
+.bl{cursor:pointer;outline:none}.bl .hit{fill:transparent;stroke:transparent;stroke-width:2}.bl:focus-visible .hit{stroke:#1f5fbf}
+@media(hover:hover){.bl:hover .hit{fill:rgba(31,95,191,.1)}}
+/* ===== Q: Quiz (quiz.js) ===== */
+:root{--cQ:#0b7285}.tQ b{background:var(--cQ)}.tQ.on{border-color:var(--cQ);background:#e6f4f6}
+#quiz{max-width:720px;margin:0 auto}#quiz p,#quiz li{text-align:left}
+.qk{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--mut);white-space:nowrap}.qb{flex:1;height:8px;border-radius:4px;background:#dfe6ee;overflow:hidden}.qb i{display:block;height:100%;background:var(--cQ)}
+.qf{font-size:21px;font-weight:700;line-height:1.35;margin:16px 0 12px}.qw{font-size:13px;background:#fdf1e4;color:#8a4500;border-radius:5px;padding:2px 8px;vertical-align:3px}
+.qa{display:grid;gap:8px}.qo{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font-size:17px;line-height:1.35;padding:11px 14px;min-height:48px;border:1px solid #b9c6d6;border-radius:8px;color:var(--ink)}@media(hover:hover){.qo:hover:enabled{border-color:#5b6675}}.qo:disabled{color:var(--ink);cursor:default}
+.qo.gut{border-color:#1e8449;background:#eaf5ee;box-shadow:inset 4px 0 #1e8449}.qo.falsch{border-color:#c0392b;background:#fbeeec;box-shadow:inset 4px 0 #c0392b}
+.qz{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid #b9c6d6;display:grid;place-items:center;font-weight:700;font-size:15px}.qo.gut .qz{background:#1e8449;border-color:#1e8449;color:#fff}
+.qr{margin-top:12px;min-height:130px}.qr p{margin:0 0 10px;padding:10px 14px;border-radius:4px}.qr.gut p{background:#eaf5ee;border-left:5px solid #1e8449}.qr.falsch p{background:#fbeeec;border-left:5px solid #c0392b}
+.qn,#quiz .btns .on{background:var(--ink);color:#fff;font-weight:700;padding:9px 20px}
+.qbild{max-width:440px;width:100%;margin:0 auto!important}.qbild::before{display:none!important}.qbild svg{min-width:0!important}.qbild.fertig .teil{cursor:default}.qbild .teil.gut .hit{fill:rgba(30,132,73,.3);stroke:#1e8449;stroke-width:3}.qbild .teil.falsch .hit{fill:rgba(192,57,43,.28);stroke:#c0392b;stroke-width:3}
+.qe{display:flex;flex-direction:column;align-items:center;margin:10px 0 18px}.qe b{font-size:44px;line-height:1.1;color:var(--cQ)}
+.qo.an{border-color:var(--cQ);background:#e6f4f6}.qo.an .qz{background:var(--cQ);border-color:var(--cQ);color:#fff}.qo.falsch .qz{background:#c0392b;border-color:#c0392b;color:#fff}.qa .qn{justify-self:start;margin-top:4px}.qn:disabled{opacity:.35;cursor:default}
+.qf,.qo,.qr p{overflow-wrap:anywhere;hyphens:auto}.qbild{max-width:500px}.bl .hit.lin{fill:none;stroke-width:24;stroke-linecap:round;stroke-linejoin:round}.bl:focus-visible .hit.lin{stroke:rgba(31,95,191,.35)}
+@media(hover:hover){.bl:hover .hit.lin{fill:none;stroke:rgba(31,95,191,.14)}}
+.qbild .teil.gut .hit.lin{fill:none;stroke:rgba(30,132,73,.45);stroke-width:14}.qbild .teil.falsch .hit.lin{fill:none;stroke:rgba(192,57,43,.45);stroke-width:14}

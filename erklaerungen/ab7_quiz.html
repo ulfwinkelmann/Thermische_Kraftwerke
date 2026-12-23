@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de"><head><script>/*umzug*/(function(){if(/\.github\.io$/i.test(location.hostname)){var p=location.pathname.replace(/^\/[^\/]+/,"");location.replace("https://ulfwinkelmann.de/kraftwerke"+(p||"/")+location.search+location.hash)}})();</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AB 7 Quiz</title><style>
+:root{color-scheme:light;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--acc:#c0392b;--blue:#1f5fbf;--bg:#ffffff;--soft:#f4f7fa}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3","Segoe UI",system-ui,sans-serif}
+.pg{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:8px max(5vw,16px);font-size:14px;background:#f3f5f8;border-bottom:1px solid var(--line)}.pg a{color:var(--ink);text-decoration:none;font-weight:600}.pg a:hover{text-decoration:underline}
+header{padding:22px max(5vw,16px) 14px;border-bottom:3px solid var(--ink)}
+header .k{color:var(--mut);font-size:14px}.dls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dl{display:inline-block;padding:7px 14px;border:1px solid var(--ink);border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px;font-weight:600}.dl:hover{background:var(--ink);color:#fff}h1{margin:4px 0 0;font-size:clamp(26px,4vw,38px);line-height:1.1}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:2}
+nav a{color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:4px;padding:6px 10px;font-size:15px}nav a:hover{border-color:var(--ink)}
+main{max-width:980px;margin:0 auto;padding:10px max(4vw,14px) 60px}
+section{padding:22px 0;border-bottom:1px solid var(--line)}h2{font-size:24px;margin:0 0 10px}h2 span{color:var(--acc)}
+.f{font-weight:700;background:var(--soft);border-left:4px solid var(--acc);padding:8px 12px;margin:10px 0;display:inline-block}
+table.t{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0}table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}table.t th{background:var(--soft)}
+.w{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:14px;margin:14px 0}
+canvas.fig{width:100%;display:block;background:#fff;border-radius:4px;margin-top:8px;touch-action:none}
+.rg{display:grid;grid-template-columns:minmax(140px,1fr) 2fr auto;gap:10px;align-items:center;margin:6px 0;font-weight:600}
+.rg input{width:100%;accent-color:var(--acc);height:28px}.rg output{min-width:110px;text-align:right;font-variant-numeric:tabular-nums}
+.btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 12px;border:1px solid var(--ink);background:#fff;border-radius:4px;cursor:pointer}button.on{background:var(--ink);color:#fff}
+.ck{display:inline-flex;gap:6px;align-items:center;font-weight:600;margin-right:12px}.ck input{width:20px;height:20px}
+.kp{margin-top:10px;font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:15px}.bad{color:#b03a2e}.ok{color:#1e8449}.plus{color:#1e8449;font-weight:700}.minus{color:#b03a2e;font-weight:700}
+.bar{position:relative;height:30px;background:#fff;border:1px solid var(--line);border-radius:4px;margin:10px 0}.bar div{height:100%;background:var(--acc);opacity:.8;border-radius:4px 0 0 4px}.bar span{position:absolute;left:10px;top:4px;font-weight:700;color:#fff;text-shadow:0 0 3px #000}
+footer{color:var(--mut);font-size:13px;text-align:center;padding:20px}
+@media(max-width:600px){.rg{grid-template-columns:1fr auto}.rg input{grid-column:1/3}table.t{font-size:13px}}
+ul.fl{margin:8px 0 10px;padding-left:22px}ul.fl li{margin:3px 0}.hinweis{background:#fff8e6;border:1px solid #f0d28c;border-radius:6px;padding:8px 12px;margin:10px 0;font-size:15px}</style><style id="reihe-nav">
+:root{--cA:#c0392b;--cM:#1f5fbf;--cE:#1e8449;--ink:#1d2430;--mut:#5b6675;--line:#d5dde7;--soft:#f4f7fa}
+.sn{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:8px max(4vw,14px);background:#1d2430;color:#fff;font:14px/1.3 "Segoe UI",system-ui,sans-serif}
+.sn a{color:#fff;text-decoration:none}.sn .home{font-weight:700;margin-right:6px}
+.snk{display:flex;flex-wrap:wrap;gap:6px 14px}.kg{display:inline-flex;align-items:center;gap:4px}
+.kl{font-size:12px;color:#b9c6d6;margin-right:2px}
+.abn{display:inline-block;min-width:28px;text-align:center;padding:3px 6px;border:1px solid #5b6675;border-radius:5px}
+.abn:hover{border-color:#fff}.abn.on{background:#fff;color:#1d2430!important;font-weight:700}
+header.abh{padding:18px max(5vw,16px) 12px;border-bottom:none}
+header.abh .k{color:var(--mut);font-size:14px}header.abh h1{margin:4px 0 8px}
+.lz{background:#eef2f6;border-left:5px solid #1d2430;padding:8px 12px;border-radius:4px;max-width:980px;font-size:16px}
+.tabbar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 2px 4px rgba(0,0,0,.04)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px max(4vw,14px) 6px}
+.tab{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;color:var(--ink)!important;text-decoration:none!important;font-size:15px;font-weight:600;background:#fff}
+.tab b{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:4px;color:#fff;font-size:13px}
+.tA b{background:var(--cA)}.tM b{background:var(--cM)}.tE b{background:var(--cE)}
+.tA.on{border-color:var(--cA);background:#fbeeec}.tE.on{border-color:var(--cE);background:#eaf5ee}.tM.on{border-color:var(--cM);background:#ebf1fb}
+.tab:hover{border-color:var(--ink)}.grow{flex:1}.tx{font-weight:500;font-size:14px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;padding:0 max(4vw,14px) 8px;font-size:14px}
+.chip{display:inline-block;padding:3px 9px;border-radius:12px;text-decoration:none!important;border:1px solid var(--line);color:var(--ink)!important;background:#fff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{border-color:var(--ink)}.chip.cA{border-color:var(--cA)}.chip.cM{border-color:var(--cM)}.chip.cE{border-color:var(--cE)}
+.chip .k{font-weight:700}.cA .k{color:var(--cA)}.cM .k{color:var(--cM)}.cE .k{color:var(--cE)}
+.jl{color:var(--mut);align-self:center;margin-right:2px}
+.fn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px max(4vw,14px);background:#f3f5f8;border-top:1px solid var(--line);font-size:15px}
+.fn a{color:var(--ink);text-decoration:none;font-weight:600}.fn a:hover{text-decoration:underline}
+.weiter{display:block;max-width:980px;margin:18px auto 0;padding:14px 16px;border:2px solid var(--cA);border-radius:8px;text-decoration:none!important;color:var(--ink)!important;font-weight:700;background:#fbeeec;text-align:center}
+section[id]{scroll-margin-top:110px}
+section[id^="e"] h2 span{color:var(--cE)}section[id^="m"] h2{border-left:5px solid var(--cM);padding-left:10px}
+.hint{margin:14px 0 0;color:#5b6675;font-size:15px;text-align:left!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+@media(max-width:700px){.tabbar{position:static}.jump{display:none}.tab{padding:5px 9px;font-size:14px}section[id]{scroll-margin-top:10px}}
+@media print{.sn,.tabbar,.fn,.weiter,.hint{display:none}}
+</style><style id="zusatz-css">
+.zl{display:flex;gap:10px;align-items:flex-start;margin:14px 0;padding:10px 12px;border:1px dashed #8e44ad;border-radius:8px;background:#f8f3fb;font-size:15px}
+.zl .zb{flex:none;background:#8e44ad;color:#fff;font-weight:700;border-radius:5px;padding:1px 7px;font-size:13px}.zl a{color:#6c3483;font-weight:600}
+</style><!--GATE:START--><style>.gw main,.gw .tabbar{visibility:hidden}
+.gate{max-width:640px;margin:40px auto;padding:22px 24px;border:2px solid #1d2430;border-radius:10px;background:#f6f8fb;text-align:center;font-size:17px}
+.gate .ic{font-size:42px}.gate h2{margin:6px 0 8px}.gate p{text-align:center!important}.gate a{color:#1f5fbf}</style><script data-rel="../">(function(){var R=document.currentScript.getAttribute('data-rel')||'';
+window.TK_STAND=fetch(R+"daten/stand.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});window.TK_SICHT=window.TK_STAND.then(function(st){if(st&&st.sicht){var s={},n;for(n in st.sicht)if(st.sicht[n])s[+n]=1;return s;}return fetch(R+"sichtbar.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():"";}).then(function(t){
+ t=(t||"").replace(/#.*$/mg,"").trim().split(/\n/)[0]||"";if(!t||/alle/i.test(t))return null;var s={};
+ t.replace(/(\d+)\s*[-–]\s*(\d+)|(\d+)/g,function(m,a,b,c){if(c)s[+c]=1;else for(var i=+a;i<=+b;i++)s[i]=1;});return s;}).catch(function(){return null;});});
+Promise.all([window.TK_SICHT,window.TK_STAND]).then(function(v){var s=v[0],aus=!!(v[1]&&v[1].ausblenden);if(!s)return;var go=function(){
+ if(!document.getElementById('tk-zu-css')){var st=document.createElement('style');st.id='tk-zu-css';st.textContent='.tk-zu{opacity:.45;filter:grayscale(1)}a.tk-zl,.tk-zu a{pointer-events:none;cursor:default;text-decoration:none}a.tk-zl{opacity:.4;filter:grayscale(1)}.tk-zu a.tk-zl{opacity:1;filter:none}.abn.tk-zl{border-style:dashed!important}.tk-badge{margin-left:10px;font-size:13px;font-weight:600;color:#5b6675;background:#eef1f5;border:1px solid #b9c3cf;border-radius:12px;padding:1px 9px;vertical-align:3px;white-space:nowrap}';document.head.appendChild(st);}
+ var zu=function(l){if(l.tagName!=='A')return;if(l.hasAttribute('href')){l.setAttribute('data-href',l.getAttribute('href'));l.removeAttribute('href');}l.removeAttribute('download');l.setAttribute('aria-disabled','true');l.setAttribute('tabindex','-1');l.classList.add('tk-zl');l.title='Noch nicht freigegeben';};
+ document.querySelectorAll('.abn,.fn a').forEach(function(e){var m=(e.getAttribute('href')||e.getAttribute('data-href')||'').match(/ab(\d+)/);if(m&&!s[+m[1]])zu(e);});
+ document.querySelectorAll('.card[id^="ab"]').forEach(function(c){var m=c.id.match(/ab(\d+)/);if(!m||s[+m[1]])return;c.classList.add('tk-zu');c.querySelectorAll('a').forEach(zu);var h=c.querySelector('h3');if(h&&!h.querySelector('.tk-badge')){var b=document.createElement('span');b.className='tk-badge';b.textContent='🔒 noch nicht freigegeben';h.appendChild(b);}});
+ document.querySelectorAll('[data-abs]').forEach(function(e){if(e.getAttribute('data-abs').split(',').some(function(k){return s[+k];}))return;e.classList.add('tk-zu');if(e.tagName==='A')zu(e);else e.querySelectorAll('a').forEach(zu);});
+ if(aus){/*ausblenden*/var weg=function(e){e.style.display='none';e.classList.add('tk-weg');};
+  document.querySelectorAll('.tk-zu,a.tk-zl').forEach(weg);
+  document.querySelectorAll('.kg').forEach(function(g){if(!g.querySelector('a.abn:not(.tk-weg)'))weg(g);});
+  document.querySelectorAll('h2.kap').forEach(function(h){var e=h.nextElementSibling,teil=[],karten=0,offen=0;while(e&&!(e.matches&&e.matches('h2.kap'))){teil.push(e);if(e.matches('.card[id^="ab"]')){karten++;if(!e.classList.contains('tk-weg'))offen++;}e=e.nextElementSibling;}
+   if(karten&&!offen){weg(h);teil.forEach(weg);document.querySelectorAll('.kn a[href="#'+h.id+'"]').forEach(weg);}});}
+ };
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();});})();</script><script>(function(){var AB="7",P="e",D=document.documentElement;D.classList.add("gw");var fertig=false;
+/* Freigabe + Bearbeitungsart. Quelle: daten/stand.json (Lehrkraft-Login auf der Übersicht): modus = gesperrt|papier|digital|beides, erkl = Erklärungen frei.
+   Ohne stand.json: alter Weg (papier.txt, status.json). Ohne Netz: zuletzt bekannter Stand, sonst Papier. */
+try{localStorage.removeItem("tk-papier-ab"+AB);}catch(e){}
+var LS="tk-stand",kc=null;try{kc=JSON.parse(localStorage.getItem(LS)||"null");}catch(e){}
+function mod(st){if(!st)return null;if(st.modus&&st.modus[AB])return st.modus[AB];if(st.digital&&(AB in st.digital))return st.digital[AB]?"digital":"papier";return null;}
+function wahl(){try{return localStorage.getItem("tk-wahl-ab"+AB)||"digital";}catch(e){return "digital";}}
+function bereit(f){if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",f);else f();}
+function setz(m){if(P!=="a")return;D.classList.toggle("papier",!m||m==="papier"||m==="gesperrt"||(m==="beides"&&wahl()==="papier"));bereit(function(){leiste(m==="beides");});}
+function leiste(an){var s=document.getElementById("aufgaben"),b=document.getElementById("tkwahl");if(!an||!s){if(b)b.remove();return;}
+ if(!document.getElementById("tkwahl-css")){var c=document.createElement("style");c.id="tkwahl-css";c.textContent="#tkwahl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;padding:10px 12px;border:1px solid #d5dde7;border-radius:8px;background:#f4f7fa;font-weight:600}#tkwahl button{padding:5px 12px;border:1px solid #b9c3cf;border-radius:16px;background:#fff;font:inherit;font-weight:600;cursor:pointer}#tkwahl button.on{background:#1e8449;border-color:#1e8449;color:#fff}@media print{#tkwahl{display:none}}";document.head.appendChild(c);}
+ if(!b){b=document.createElement("div");b.id="tkwahl";s.insertBefore(b,s.firstChild);}var w=wahl();
+ b.innerHTML='Wie bearbeiten Sie die Aufgaben? <button type="button" data-w="papier" class="'+(w==="papier"?"on":"")+'">📝 auf Papier</button><button type="button" data-w="digital" class="'+(w==="digital"?"on":"")+'">💻 digital</button>';
+ b.querySelectorAll("button").forEach(function(x){x.onclick=function(){try{localStorage.setItem("tk-wahl-ab"+AB,x.getAttribute("data-w"));}catch(e){}setz("beides");};});}
+if(P==="a")setz(mod(kc));
+function frei(){if(fertig)return;fertig=true;D.classList.remove("gw");}setTimeout(frei,4000);
+function sperre(msg){fertig=true;var run=function(){var m=document.querySelector("main");if(m)m.innerHTML='<div class="gate"><div class="ic">🔒</div><h2>Zurzeit gesperrt</h2><p>Dieser Teil von AB '+AB+' ist im Moment nicht freigegeben.</p>'+(msg?'<p><b>'+msg.replace(/[<>&]/g,"")+'</b></p>':"")+'<p><a href="../index.html">Zur Übersicht</a></p></div>';document.querySelectorAll(".tabbar,.weiter,.fn").forEach(function(e){e.remove();});D.classList.remove("gw");};bereit(run);}
+function zu(st){return P==="a"?mod(st)==="gesperrt":!!(st&&st.erkl&&st.erkl[AB]===false);}
+Promise.all([fetch("../status.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}),window.TK_SICHT,window.TK_STAND||null]).then(function(v){if(fertig)return;var s=v[0],vi=v[1],st=v[2],a=s&&s.ab&&s.ab[AB];
+ if(vi&&!vi[+AB]){sperre("Dieses Arbeitsblatt ist noch nicht freigegeben.");return;}
+ var ende=function(z){if(z||(a&&a[P]===false))sperre((st&&st.msg)||(s&&s.msg)||"");else frei();};
+ if(st){try{localStorage.setItem(LS,JSON.stringify(st));}catch(e){}setz(mod(st));ende(zu(st));return;}
+ return fetch("../papier.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("x");return r.text();}).then(function(t){t=(t||"").toLowerCase().replace(/#.*$/mg,"");var p=/\balle\b/.test(t)||(t.match(/\d+/g)||[]).indexOf(AB)>=0||(a&&a.a==="papier");setz(p?"papier":"digital");ende(false);}).catch(function(){setz(mod(kc));ende(zu(kc));});
+}).catch(frei);})();</script><!--GATE:END--><link rel="stylesheet" href="quiz.css?v=1"></head><body>
+<!--NAV:START--><div class="sn"><a class="home" href="../index.html">⌂ Thermische Kraftwerke</a><div class="snk"><span class="kg" title="Kapitel 1: Aufbau des Kraftwerks"><span class="kl">K1</span><a class="abn" href="ab1.html" title="AB 1: Vom Kohleflöz zur Steckdose">1</a><a class="abn" href="ab2.html" title="AB 2: Das Kraftwerk auf einen Blick">2</a></span><span class="kg" title="Kapitel 2: Grundlagen der Thermodynamik"><span class="kl">K2</span><a class="abn" href="ab3.html" title="AB 3: Die Sprache der Thermodynamik">3</a><a class="abn" href="ab4.html" title="AB 4: Die Hauptsätze anwenden">4</a></span><span class="kg" title="Kapitel 3: Diagramme zur Prozessanalyse"><span class="kl">K3</span><a class="abn" href="ab5.html" title="AB 5: Die Landkarte T-s-Diagramm">5</a><a class="abn" href="ab6.html" title="AB 6: Unser Kraftwerk im T-s-Diagramm">6</a><a class="abn on" href="ab7.html" title="AB 7: Technische Arbeit und Wirkungsgrad aus dem T-s-Diagramm">7</a><a class="abn" href="ab8.html" title="AB 8: Mehr Strom aus derselben Kohle">8</a></span><span class="kg" title="Kapitel 4: Wirkungsgrad in der Praxis"><span class="kl">K4</span><a class="abn" href="ab9.html" title="AB 9: Vom Brennstoff zur Steckdose">9</a><a class="abn" href="ab10.html" title="AB 10: Kraftwerke in der Region">10</a></span><span class="kg" title="Kapitel 5: Umwelt und Bewertung"><span class="kl">K5</span><a class="abn" href="ab11.html" title="AB 11: Was passiert mit dem Rauchgas?">11</a><a class="abn" href="ab12.html" title="AB 12: Auslaufmodell oder Brückentechnologie?">12</a><a class="abn" href="ab13.html" title="AB 13: Was kostet Strom?">13</a></span><span class="kg"><a class="abn" href="zusatz.html" title="Zusatzmaterial (freiwillig)">+ Zusatz</a></span></div></div><header class="abh"><div class="k">Kapitel 3 · Diagramme zur Prozessanalyse · AB 7 von 13</div><h1>AB 7: Technische Arbeit und Wirkungsgrad aus dem T-s-Diagramm</h1><div class="lz"><b>Lernziel:</b> Sie können die technische Arbeit und den Wirkungsgrad unseres Kraftwerks durch Auszählen von Flächen im T-s-Diagramm bestimmen.</div></header><div class="tabbar"><div class="tabs"><a class="tab tE" href="ab7.html"><b>E</b> Erklärungen</a><a class="tab tA" href="ab7_aufgaben.html"><b>A</b> Aufgaben</a><a class="tab tM" href="ab7_aufgaben.html#m1"><b>M</b> Material</a><a class="tab tQ on" href="ab7_quiz.html"><b style="background:#0b7285">Q</b> Quiz</a><span class="grow"></span><a class="tab tx" href="pdf/07_Technische_Arbeit_aus_dem_T-s-Diagramm.pdf" download>⬇ PDF A + M</a><a class="tab tx" href="pdf/07_Technische_Arbeit_aus_dem_T-s-Diagramm_Erklaerungen.pdf" download>⬇ PDF E</a><a class="tab tx" href="ab7_loesungen.html" title="Lösungen (Lehrkraft)">🔒 Lösungen</a></div></div><!--NAV:END--><main><section><div id="quiz"></div><noscript>Für das Quiz muss JavaScript eingeschaltet sein.</noscript></section></main>
+<!--FN:START--><div class="fn"><a href="ab6.html">← AB 6: Unser Kraftwerk im T-s-Diagramm</a><a href="../index.html">Übersicht</a><a href="ab8.html">AB 8: Mehr Strom aus derselben Kohle →</a></div><!--FN:END--><footer>Die Antworten bleiben nur in diesem Browser. Werte: Dampftafel nach IAPWS-IF97, vereinfachtes Modell.<br><small>Erstellt mit Claude Opus 5.6</small></footer>
+<script src="quizbild.js?v=1"></script><script src="quiz.js?v=1"></script>
+<script>
+var E1=['ab7.html#e1','E1'],E2=['ab7.html#e2','E2'];
+QUIZ({key:'tk-q7',fragen:[
+{id:"fwt",f:"Tippen Sie auf die Fläche der technischen Arbeit |w<sub>t</sub>|.",art:"flaechen",bild:0,w:"Es ist die Fläche, die der Kreisprozess umschließt.",l:E1},
+{id:"fqab",f:"Tippen Sie auf die Fläche der abgeführten Wärme |q<sub>ab</sub>|.",art:"flaechen",bild:1,w:"Es ist das Rechteck unter der Kondensation 2 → 3 bis 0 K.",l:E1},
+{id:"qzu",f:"Welche Fläche entspricht der zugeführten Wärme q<sub>zu</sub>?",a:["die ganze Fläche unter 4 → 1 bis 0 K", "nur die Fläche, die der Prozess umschließt", "nur das Rechteck unter 2 → 3 bis 0 K", "die Fläche oberhalb der Linie 4 → 1"],w:"q<sub>zu</sub> besteht aus beiden Teilflächen: |w<sub>t</sub>| und |q<sub>ab</sub>|.",l:E1},
+{id:"turbflaeche",f:"Unter der senkrechten Turbinenlinie 1 → 2 liegt keine Fläche. Was heißt das?",a:["In der Turbine wird keine Wärme übertragen.", "In der Turbine wird keine Arbeit abgegeben.", "In der Turbine bleibt die Temperatur gleich.", "In der Turbine bleibt der Druck gleich."],w:"Flächen unter einer Linie stehen für Wärme. Die Arbeit ergibt sich erst aus der Differenz der Wärmen.",l:E1},
+{id:"wert",f:"Wie viel Wärme steht für ein Kästchen, das 0,5 kJ/(kg·K) breit und 50 K hoch ist?",a:["25 kJ/kg", "50 kJ/kg", "100 kJ/kg", "2,5 kJ/kg"],w:"0,5 kJ/(kg·K) · 50 K = 25 kJ/kg.",l:E2},
+{id:"anteil",f:"Eine Linie schneidet ein Kästchen durch. Wie zählen Sie es?",a:["Ich schätze den Anteil und zähle ihn mit.", "Ich zähle es immer als ganzes Kästchen.", "Ich lasse es immer weg.", "Ich zähle es doppelt."],w:"So gleichen sich kleine Schätzfehler meistens aus.",l:E2},
+{id:"diff",f:"Sie zählen q<sub>zu</sub> = 120 und |q<sub>ab</sub>| = 72 Kästchen. Wie viele Kästchen hat |w<sub>t</sub>|?",a:["48", "192", "72", "60"],w:"|w<sub>t</sub>| = q<sub>zu</sub> − |q<sub>ab</sub>| = 120 − 72 = 48 Kästchen.",l:E1},
+{id:"kj",f:"|w<sub>t</sub>| hat 48 Kästchen zu je 25 kJ/kg. Wie viel ist das?",a:["1200 kJ/kg", "480 kJ/kg", "73 kJ/kg", "2400 kJ/kg"],w:"48 · 25 kJ/kg = 1200 kJ/kg.",l:E2},
+{id:"eta",f:"|w<sub>t</sub>| hat 48 Kästchen, q<sub>zu</sub> hat 120 Kästchen. Wie groß ist der Wirkungsgrad?",a:["40 %", "48 %", "60 %", "25 %"],w:"η = 48 / 120 = 0,40. Man darf direkt mit den Kästchen rechnen.",l:E1},
+{id:"betrag",f:"Warum rechnet man bei den Flächen mit Beträgen?",a:["Flächen sind immer positiv.", "Die Entropie ist immer negativ.", "Kästchen haben keine Einheit.", "Kelvin-Werte sind immer negativ."],w:"Nach der Vorzeichenregel wären q<sub>ab</sub> und w<sub>t</sub> negativ, weil das Wasser sie abgibt.",l:E1},
+{id:"carnot",f:"Warum bleibt unser Kraftwerk unter dem Carnot-Wirkungsgrad?",a:["Es nimmt viel Wärme schon bei niedriger Temperatur auf.", "Es gibt im Kondensator überhaupt keine Wärme ab.", "Es arbeitet mit Wasser statt mit einem Gas.", "Es nimmt die ganze Wärme bei der höchsten Temperatur auf."],w:"Carnot gilt für eine gedachte Maschine, die alle Wärme bei der höchsten Temperatur aufnimmt. Im Kessel beginnt das Erwärmen aber schon bei 306 K.",l:["ab4.html#e2", "AB 4, E2"]}
+]});
+</script><script>/*loesfrei*/window.TK_LFREI=function(st){var l=(st&&st.loes)||{};document.querySelectorAll('a[href*="_loesungen.html"],a[data-h*="_loesungen.html"]').forEach(function(a){var m=(a.getAttribute("href")||a.getAttribute("data-h")||"").match(/ab(\d+)_loesungen/);if(!m)return;if(!a.hasAttribute("data-t"))a.setAttribute("data-t",a.textContent);var t=a.getAttribute("data-t");if(l[m[1]]){a.textContent=t.replace("🔒","✅").replace(" (Lehrkraft)","");a.title="Lösungen (freigegeben)";}else{a.textContent=t;a.title="Lösungen (Lehrkraft)";}});};(window.TK_STAND||Promise.resolve(null)).then(function(st){if(st)window.TK_LFREI(st);}).catch(function(){});</script></body></html>
