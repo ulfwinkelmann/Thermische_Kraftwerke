@@ -1,5 +1,6 @@
 <?php
-/* Lehrkraft-Login für ulfwinkelmann.de/kraftwerke/
+/* Lehrkraft-Login der ganzen Website. Oberfläche: ulfwinkelmann.de/verwaltung/ (Repo website, Ordner verwaltung/).
+   Auch mathe/konten.php (Schülerkonten) bindet diese Datei ein und nutzt angemeldet(). Cookie tk_lk gilt deshalb für die ganze Domain.
    Dateien in daten/ (nur auf dem Server, nicht im Repo):
    - zugang.php      Name + Passwort-Hash der Lehrkraft (beim ersten Einrichten angelegt)
    - sitzungen.php   Anmeldungen (Hash des Tokens + Ablauf)
@@ -76,7 +77,9 @@ function alle_bereichs_cookies() {   // Lehrkraft bekommt Zugang zu allen gesch�
 
 /* ---------- Anmeldung ---------- */
 function cookie_setzen($wert, $ablauf) {
-  setcookie(COOKIE, $wert, ['expires' => $ablauf, 'path' => dirname($_SERVER['SCRIPT_NAME']) . '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Strict']);
+  $o = ['secure' => true, 'httponly' => true, 'samesite' => 'Strict'];
+  setcookie(COOKIE, '', ['expires' => time() - 3600, 'path' => dirname($_SERVER['SCRIPT_NAME']) . '/'] + $o);   // altes Cookie (galt bis 26.12.2026 nur für /kraftwerke/) entfernen
+  setcookie(COOKIE, $wert, ['expires' => $ablauf, 'path' => wurzel_pfad() . '/'] + $o);
 }
 function angemeldet() {
   $t = $_COOKIE[COOKIE] ?? '';
@@ -140,7 +143,7 @@ function normalisieren($s) {
 /* ---------- Lösungsseiten ---------- */
 function loesung_daten($n) {     // {s, i, c} aus erklaerungen/abN_loesungen.html oder null (Platzhalterseite)
   $t = @file_get_contents(__DIR__ . '/erklaerungen/ab' . (int)$n . '_loesungen.html');
-  if (!$t || !preg_match('/const D=(\{[^;]*?\});/', $t, $m)) return null;
+  if (!$t || !preg_match('/const D=(\{[^;}]*+\});/', $t, $m)) return null;
   $d = json_decode($m[1], true); return (is_array($d) && isset($d['s'], $d['i'], $d['c'])) ? $d : null;
 }
 function loesung_da($n) { static $c = []; return $c[$n] ?? ($c[$n] = loesung_daten($n) !== null); }
@@ -196,7 +199,8 @@ try {
   if ($_SERVER['REQUEST_METHOD'] === 'GET') {
     $an = is_file(ZUGANG) && angemeldet();
     $r = ['ok' => true, 'eingerichtet' => is_file(ZUGANG), 'angemeldet' => $an];
-    if ($an) { $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info();
+    if ($an) { cookie_setzen($_COOKIE[COOKIE], (lade_php(SITZ) ?: [])[hash('sha256', $_COOKIE[COOKIE])] ?? time() + DAUER);
+      $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info();
       $r['loes_da'] = []; $r['loes_key'] = []; $ks = lade_php(LOES) ?: [];
       for ($n = 1; $n <= ABS; $n++) if (loesung_da($n)) { $r['loes_da'][] = $n;
         if (!empty($ks[(string)$n]) && schluessel_passt($n, base64_decode($ks[(string)$n]))) $r['loes_key'][] = $n; } }
