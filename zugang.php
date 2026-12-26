@@ -72,4 +72,5 @@ button{margin-top:16px;width:100%;padding:10px;border:none;border-radius:7px;bac
 </form>
 <a class="lk" href="<?= $selbst ?>&amp;lehrkraft">Lehrkraft</a>
 <?php endif; ?>
+<p style="margin:14px 0 0;text-align:center;font-size:13px"><a href="../impressum/" style="color:inherit">Impressum</a></p>
 </div></body></html>
