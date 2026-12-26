@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   try {
     verzeichnis();
     if ($lehrkraft) {
-      pruefe_lehrkraft((string)($_POST['name'] ?? ''), (string)($_POST['passwort'] ?? ''));
+      pruefe_lehrkraft((string)($_POST['name'] ?? ''), (string)($_POST['passwort'] ?? ''), (string)($_POST['code'] ?? ''));
       anmelden_ok();                                              // setzt auch alle Bereichs-Cookies
       header('Location: ' . $weiter, true, 303); exit;
     }
@@ -59,6 +59,7 @@ button{margin-top:16px;width:100%;padding:10px;border:none;border-radius:7px;bac
 <form method="post" action="<?= $selbst ?>&amp;lehrkraft">
 <label for="n">Name</label><input id="n" name="name" autocomplete="username" required autofocus>
 <label for="p">Passwort</label><input id="p" name="passwort" type="password" autocomplete="current-password" required>
+<?php if (zweifaktor_an()): ?><label for="c">Code aus der App (oder Notfallcode)</label><input id="c" name="code" autocomplete="one-time-code" maxlength="12" required><?php endif; ?>
 <button>Anmelden</button>
 <?php if ($fehler): ?><div class="err"><?= $h($fehler) ?></div><?php endif; ?>
 </form>

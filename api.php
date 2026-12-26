@@ -2,7 +2,8 @@
 /* Lehrkraft-Login der ganzen Website. Oberfläche: ulfwinkelmann.de/verwaltung/ (Repo website, Ordner verwaltung/).
    Auch mathe/konten.php (Schülerkonten) bindet diese Datei ein und nutzt angemeldet(). Cookie tk_lk gilt deshalb für die ganze Domain.
    Dateien in daten/ (nur auf dem Server, nicht im Repo):
-   - zugang.php      Name + Passwort-Hash der Lehrkraft (beim ersten Einrichten angelegt)
+   - zugang.php      Name + Passwort-Hash der Lehrkraft (beim ersten Einrichten angelegt), zweiter Faktor (tf, tf_z, nc)
+   - schloss.php     leer, nur Dateisperre für die Anmeldung
    - sitzungen.php   Anmeldungen (Hash des Tokens + Ablauf)
    - fehlversuche.php Bremse gegen Durchprobieren
    - bereiche.php    Passwörter für ganze Bereiche (Kraftwerke, Schaltzentrale, Photovoltaik) + Cookie-Token
@@ -93,18 +94,63 @@ function anmelden_ok() {
   $s[hash('sha256', $t)] = $jetzt + DAUER; schreibe_php(SITZ, $s);
   cookie_setzen($t, $jetzt + DAUER); alle_bereichs_cookies();
 }
-/* Name + Passwort prüfen, mit Bremse: nach 5 Fehlversuchen 10 Minuten Pause. Gibt Name zurück oder wirft. */
-function pruefe_lehrkraft($name, $pw) {
+/* ---------- Zweiter Faktor (seit 26.12.2026): Einmalcode aus einer Authenticator-App (TOTP, RFC 6238: SHA-1, 30 s, 6 Stellen) ----------
+   Steht in zugang.php: tf = Geheimnis (Base32), tf_z = zuletzt benutzter Zeitschritt (jeder Code gilt nur einmal),
+   nc = Hashes der Notfallcodes (je einmal gültig), tf_neu = [Geheimnis, Zeit] während der Einrichtung. */
+const B32 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function b32_zufall($n) { $r = ''; for ($i = 0; $i < $n; $i++) $r .= B32[random_int(0, 31)]; return $r; }
+function b32_roh($t) { $r = ''; $w = 0; $b = 0;
+  foreach (str_split($t) as $c) { $w = ($w << 5) | strpos(B32, $c); $b += 5; if ($b >= 8) { $b -= 8; $r .= chr(($w >> $b) & 255); $w &= (1 << $b) - 1; } }
+  return $r; }
+function totp($geheim, $schritt) {
+  $h = hash_hmac('sha1', pack('J', $schritt), b32_roh($geheim), true); $o = ord($h[19]) & 15;
+  return str_pad((string)((unpack('N', substr($h, $o, 4))[1] & 0x7fffffff) % 1000000), 6, '0', STR_PAD_LEFT);
+}
+/* Passender Zeitschritt (jetzt, 30 s früher oder später) nach $nach, sonst 0 */
+function totp_schritt($geheim, $code, $nach = 0) {
+  $j = intdiv(time(), 30);
+  for ($s = $j - 1; $s <= $j + 1; $s++) if ($s > $nach && hash_equals(totp($geheim, $s), $code)) return $s;
+  return 0;
+}
+function zweifaktor_an() { return !empty((lade_php(ZUGANG) ?: [])['tf']); }
+function notfallcodes(&$z) { $klar = []; $z['nc'] = [];
+  for ($i = 0; $i < 8; $i++) { $c = b32_zufall(10); $z['nc'][] = hash('sha256', $c); $klar[] = substr($c, 0, 5) . '-' . substr($c, 5); }
+  return $klar; }
+/* Prüft App- oder Notfallcode und verbraucht ihn in $z */
+function code_einloesen(&$z, $code) {
+  $c = strtoupper(preg_replace('/[^A-Za-z0-9]/', '', $code));
+  if (preg_match('/^\d{6}$/D', $c)) { $s = totp_schritt($z['tf'], $c, $z['tf_z'] ?? 0); if (!$s) return false; $z['tf_z'] = $s; return true; }
+  if (strlen($c) !== 10) return false;
+  $h = hash('sha256', $c);
+  foreach ($z['nc'] ?? [] as $i => $n) if (hash_equals($n, $h)) { unset($z['nc'][$i]); $z['nc'] = array_values($z['nc']); return true; }
+  return false;
+}
+function nur_diese_sitzung() {   // alle anderen Geräte abmelden
+  $h = hash('sha256', $_COOKIE[COOKIE] ?? ''); $s = lade_php(SITZ) ?: []; schreibe_php(SITZ, array_intersect_key($s, [$h => 1]));
+}
+
+/* Name + Passwort und, falls eingerichtet, den zweiten Faktor prüfen. Bremse: nach 5 Fehlversuchen 10 Minuten Pause.
+   Gibt den Namen zurück oder wirft (428 = Passwort stimmt, Code fehlt noch). Ein Schloss verhindert, dass
+   gleichzeitige Anfragen die Bremse umgehen oder einen Code doppelt benutzen. $aendern darf den Zugang danach ändern. */
+function pruefe_lehrkraft($name, $pw, $code = '', $mitcode = true, $aendern = null) {
+  $schloss = fopen(DIR . '/schloss.php', 'c'); if (!$schloss || !flock($schloss, LOCK_EX)) throw new RuntimeException('Der Server ist gerade beschäftigt.', 503);
   $z = lade_php(ZUGANG);
   if (!$z) throw new RuntimeException('Der Zugang ist noch nicht eingerichtet.', 409);
-  $f = lade_php(SPERRE) ?: ['n' => 0, 'bis' => 0];
+  $f = (lade_php(SPERRE) ?: []) + ['n' => 0, 'bis' => 0];
   if ($f['bis'] > time()) throw new RuntimeException('Zu viele Fehlversuche. Bitte in ein paar Minuten noch einmal versuchen.', 429);
-  if (mb_strtolower(trim($name)) === mb_strtolower($z['name']) && password_verify($pw, $z['hash'])) {
-    schreibe_php(SPERRE, ['n' => 0, 'bis' => 0]); return $z['name'];
+  $ok = mb_strtolower(trim($name)) === mb_strtolower($z['name']) && password_verify($pw, $z['hash']); $text = 'Name oder Passwort stimmt nicht.';
+  if ($ok && $mitcode && !empty($z['tf'])) {
+    if (trim($code) === '') throw new RuntimeException('Bitte den Code aus der Authenticator-App eingeben.', 428);
+    $ok = code_einloesen($z, $code); $text = 'Der Code stimmt nicht oder wurde schon benutzt. Bitte den nächsten Code abwarten.';
+    if ($ok) schreibe_php(ZUGANG, $z);
   }
-  $f['n']++; if ($f['n'] >= 5) $f = ['n' => 0, 'bis' => time() + 600];
-  schreibe_php(SPERRE, $f); sleep(1);
-  throw new RuntimeException('Name oder Passwort stimmt nicht.', 401);
+  if ($ok) {
+    if ($aendern) { $aendern($z); schreibe_php(ZUGANG, $z); }
+    schreibe_php(SPERRE, ['n' => 0, 'bis' => 0] + $f); return $z['name'];
+  }
+  $f['n']++; if ($f['n'] >= 5) { $f['n'] = 0; $f['bis'] = time() + 600; }
+  schreibe_php(SPERRE, $f); flock($schloss, LOCK_UN); sleep(1);
+  throw new RuntimeException($text, 401);
 }
 
 /* ---------- Stand der Schalter ---------- */
@@ -201,6 +247,7 @@ try {
     $r = ['ok' => true, 'eingerichtet' => is_file(ZUGANG), 'angemeldet' => $an];
     if ($an) { cookie_setzen($_COOKIE[COOKIE], (lade_php(SITZ) ?: [])[hash('sha256', $_COOKIE[COOKIE])] ?? time() + DAUER);
       $r['name'] = (lade_php(ZUGANG) ?: [])['name'] ?? ''; $r['stand'] = stand_laden(); $r['bereiche'] = bereiche_info();
+      $z = lade_php(ZUGANG) ?: []; $r['zweifaktor'] = !empty($z['tf']); $r['notfallcodes'] = count($z['nc'] ?? []);
       $r['loes_da'] = []; $r['loes_key'] = []; $ks = lade_php(LOES) ?: [];
       for ($n = 1; $n <= ABS; $n++) if (loesung_da($n)) { $r['loes_da'][] = $n;
         if (!empty($ks[(string)$n]) && schluessel_passt($n, base64_decode($ks[(string)$n]))) $r['loes_key'][] = $n; } }
@@ -224,7 +271,7 @@ try {
     antwort(['ok' => true, 'name' => $name]);
   }
   if ($aktion === 'anmelden') {
-    $name = pruefe_lehrkraft((string)($in['name'] ?? ''), (string)($in['passwort'] ?? ''));
+    $name = pruefe_lehrkraft((string)($in['name'] ?? ''), (string)($in['passwort'] ?? ''), (string)($in['code'] ?? ''), !angemeldet());   // schon angemeldet: Passwort genügt
     anmelden_ok(); antwort(['ok' => true, 'name' => $name]);
   }
   if ($aktion === 'abmelden') {
@@ -272,6 +319,28 @@ try {
     $d[$id] = ['pw' => $pw, 'token' => $token]; schreibe_php(BEREICHE, $d);
     bereich_cookie_setzen($id, $token, time() + BDAUER);   // Lehrkraft selbst bleibt drin
     antwort(['ok' => true, 'bereiche' => bereiche_info()]);
+  }
+  /* Zweiter Faktor. Einrichten: zf_start (Passwort) → Geheimnis, zf_an (Code) → aktiv + Notfallcodes. zf_codes und zf_aus brauchen Passwort + Code. */
+  if (in_array($aktion, ['zf_start', 'zf_an', 'zf_codes', 'zf_aus'], true)) {
+    $z = lade_php(ZUGANG) ?: []; $an = !empty($z['tf']); $pw = (string)($in['passwort'] ?? ''); $code = (string)($in['code'] ?? ''); $klar = [];
+    if ($an !== in_array($aktion, ['zf_codes', 'zf_aus'], true)) fehler($an ? 'Der zweite Faktor ist schon eingeschaltet.' : 'Der zweite Faktor ist nicht eingeschaltet.', 409);
+    if ($aktion === 'zf_start') {
+      $g = b32_zufall(32);
+      pruefe_lehrkraft($z['name'], $pw, '', false, function (&$z) use ($g) { $z['tf_neu'] = [$g, time()]; });
+      antwort(['ok' => true, 'geheim' => $g, 'name' => $z['name']]);
+    }
+    if ($aktion === 'zf_an') {
+      if (empty($z['tf_neu']) || $z['tf_neu'][1] < time() - 1800) fehler('Die Einrichtung ist abgelaufen. Bitte neu beginnen.', 409);
+      $s = totp_schritt($z['tf_neu'][0], preg_replace('/\D/', '', $code)); if (!$s) fehler('Der Code stimmt nicht. Bitte den aktuellen Code aus der App eingeben.');
+      $z['tf'] = $z['tf_neu'][0]; $z['tf_z'] = $s; unset($z['tf_neu']); $klar = notfallcodes($z); schreibe_php(ZUGANG, $z);
+      nur_diese_sitzung(); antwort(['ok' => true, 'codes' => $klar]);
+    }
+    if ($aktion === 'zf_codes') {
+      pruefe_lehrkraft($z['name'], $pw, $code, true, function (&$z) use (&$klar) { $klar = notfallcodes($z); });
+      antwort(['ok' => true, 'codes' => $klar]);
+    }
+    pruefe_lehrkraft($z['name'], $pw, $code, true, function (&$z) { unset($z['tf'], $z['tf_z'], $z['nc'], $z['tf_neu']); });
+    antwort(['ok' => true]);
   }
   fehler('Unbekannte Aktion.');
 } catch (RuntimeException $e) {
